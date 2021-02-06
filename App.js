@@ -1,21 +1,232 @@
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useState, useReducer, useEffect } from "react";
+import { View, StyleSheet } from "react-native";
+import HomeScreen from "./Screens/HomeScreen";
+import SetupGameScreen from "./Screens/SetupGameScreen";
+import CategoryScreen from "./Screens/CategoryScreen";
+import GameScreen from "./Screens/GameScreen";
+import VotingScreen from "./Screens/VotingScreen";
+import Colors from "./constants/colors";
+import AnimalesOptions from "./constants/answers/animales";
+import ComidaOptions from "./constants/answers/comida";
+import RopaOptions from "./constants/answers/ropa";
+import { GameContext } from "./context/PlayerContext";
+import * as Font from "expo-font";
+import AppLoading from "expo-app-loading";
+
+const fetchFonts = () => {
+  return Font.loadAsync({
+    "nexaRust-Slab": require("./assets/fonts/NexaRustSlab-BlackShadow01.otf"),
+    "nexaRust-Sans": require("./assets/fonts/NexaRustSans-Black.otf"),
+    "nexaRust-Handmade": require("./assets/fonts/NexaRustHandmade-Extended.otf"),
+    "open-sans": require("./assets/fonts/OpenSans-Regular.ttf"),
+    "OpenSans-Bold": require("./assets/fonts/OpenSans-Bold.ttf"),
+  });
+};
 
 export default function App() {
+  const [screenMode, setScreenMode] = useState("home");
+  const [category, setCategory] = useState("");
+  const [players, setPlayers] = useState([]);
+  const [hiddenTrue, setHiddenTrue] = useState("");
+  const [liar, setLiar] = useState("");
+  const [errMsg, setErrMsg] = useState("");
+  const [modalToStartGameVisible, setModalToStartGameVisible] = useState(false);
+  const [loadedFonts, setLoadedFonts] = useState(false);
+
+  useEffect(() => {
+    console.log(players);
+  }, []);
+
+  // const [_, forceUpdate] = useReducer((x) => x + 1, 0);
+
+  if (!loadedFonts) {
+    return (
+      <AppLoading
+        startAsync={fetchFonts}
+        onFinish={() => setLoadedFonts(true)}
+        onError={(err) => console.log(err)}
+      />
+    );
+  }
+
+  const setScreenToHome = () => {
+    setScreenMode("home");
+  };
+
+  const addPlayersToGame = (newPlayer) => {
+    const newPlayerObj = {
+      name: newPlayer,
+      score: 0,
+      totalScore: 0,
+      isLiar: false,
+      key: Math.random().toString(),
+      hasAsked: false,
+      wasAsked: false,
+      showSecret: false,
+      hasSeenSecret: false,
+      voted: false,
+      votesReceived: 0,
+    };
+    if (players.length > 7) {
+      return setErrMsg("Máximo 8 Jugadores!");
+    }
+    setPlayers([...players, newPlayerObj]);
+  };
+
+  const setScreenToSetupGameScreen = () => {
+    setScreenMode("setupGame");
+  };
+
+  const setScreenToVotingScreen = () => {
+    setScreenMode("voting");
+  };
+
+  const setScreenToCategoryScreen = () => {
+    setScreenMode("category");
+    setErrMsg("");
+  };
+
+  const resetGame = () => {
+    setScreenMode("home");
+    setCategory("");
+    setLiar("");
+    setPlayers([]);
+    setHiddenTrue("");
+  };
+
+  const startGame = () => {
+    let theLiar = players[Math.floor(Math.random() * players.length)];
+    theLiar.isLiar = true;
+    theLiar.score = players.length * 25 - 25;
+    theLiar.totalScore = players.length * 25 - 25;
+    let actualTrue;
+    setLiar(theLiar);
+    if (category === "animales") {
+      actualTrue =
+        AnimalesOptions[Math.floor(Math.random() * AnimalesOptions.length)];
+    }
+    if (category === "comida") {
+      actualTrue =
+        ComidaOptions[Math.floor(Math.random() * ComidaOptions.length)];
+    }
+    if (category === "ropa") {
+      actualTrue = RopaOptions[Math.floor(Math.random() * RopaOptions.length)];
+    }
+    setHiddenTrue(actualTrue);
+  };
+
+  const setScreenToGameScreen = () => {
+    setScreenMode("game");
+    startGame();
+    // console.log(hiddenTrue);
+  };
+
+  const setScreenToHomeScreen = () => {
+    let player = players.filter((player) => player);
+    player.hasAsked = false;
+    player.hasSeenSecret = false;
+    player.score = 0;
+    player.showSecret = false;
+    player.voted = false;
+    player.votesReceived = false;
+    player.wasAsked = false;
+    setScreenMode("home");
+    setCategory("");
+    setLiar("");
+  };
+
+  const deletePlayer = (playerIndex) => {
+    const indexOfPlayer = players.filter(
+      (player) => player.key !== playerIndex
+    );
+    setPlayers(indexOfPlayer);
+    setErrMsg("");
+    // console.log(players);
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <GameContext.Provider
+      value={{
+        screenMode,
+        category,
+        players,
+        hiddenTrue,
+        liar,
+        resetGame,
+        setScreenToVotingScreen,
+        setScreenToHomeScreen,
+      }}
+    >
+      <View
+        style={{
+          ...styles.container,
+          backgroundColor:
+            screenMode === "game"
+              ? "black"
+              : screenMode === "voting"
+              ? "black"
+              : Colors.background,
+        }}
+      >
+        {screenMode === "home" ? (
+          <HomeScreen setScreenToSetupGameScreen={setScreenToSetupGameScreen} />
+        ) : screenMode === "setupGame" ? (
+          <SetupGameScreen
+            addPlayersToGame={addPlayersToGame}
+            setScreenToHome={setScreenToHome}
+            players={players}
+            deletePlayer={deletePlayer}
+            setScreenToCategoryScreen={setScreenToCategoryScreen}
+            category={category}
+            setScreenToGameScreen={setScreenToGameScreen}
+            modalToStartGameVisible={modalToStartGameVisible}
+            setModalToStartGameVisible={setModalToStartGameVisible}
+            errMsg={errMsg}
+          />
+        ) : screenMode === "category" ? (
+          <CategoryScreen
+            setScreenToCategoryScreen={setScreenToCategoryScreen}
+            setScreenToSetupGameScreen={setScreenToSetupGameScreen}
+            setScreenToHome={setScreenToHome}
+            category={category}
+            setCategory={setCategory}
+            setModalToStartGameVisible={setModalToStartGameVisible}
+          />
+        ) : screenMode === "game" ? (
+          <GameScreen
+            players={players}
+            category={category}
+            liar={liar}
+            setLiar={setLiar}
+            hiddenTrue={hiddenTrue}
+            resetGame={resetGame}
+          />
+        ) : screenMode === "voting" ? (
+          <VotingScreen />
+        ) : (
+          <SetupGameScreen
+            addPlayersToGame={addPlayersToGame}
+            setScreenToHome={setScreenToHome}
+            players={players}
+            deletePlayer={deletePlayer}
+            setScreenToCategoryScreen={setScreenToCategoryScreen}
+            category={category}
+            setScreenToGameScreen={setScreenToGameScreen}
+            modalToStartGameVisible={modalToStartGameVisible}
+            setModalToStartGameVisible={setModalToStartGameVisible}
+            errMsg={errMsg}
+          />
+        )}
+      </View>
+    </GameContext.Provider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    // justifyContent: "center",
+    padding: 20,
   },
 });
