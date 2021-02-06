@@ -35,7 +35,7 @@ export default function App() {
 
   useEffect(() => {
     console.log(players);
-  }, []);
+  }, [players]);
 
   // const [_, forceUpdate] = useReducer((x) => x + 1, 0);
 
@@ -122,15 +122,63 @@ export default function App() {
   };
 
   const setScreenToHomeScreen = () => {
-    let player = players.filter((player) => player);
-    player.hasAsked = false;
-    player.hasSeenSecret = false;
-    player.score = 0;
-    player.showSecret = false;
-    player.voted = false;
-    player.votesReceived = false;
-    player.wasAsked = false;
+    setPlayers(
+      players.map(
+        ({
+          hasAsked,
+          hasSeenSecret,
+          score,
+          showSecret,
+          voted,
+          votesReceived,
+          wasAsked,
+          isLiar,
+          ...rest
+        }) => ({
+          ...rest,
+          isLiar: false,
+          hasAsked: false,
+          hasSeenSecret: false,
+          score: 0,
+          showSecret: false,
+          voted: false,
+          votesReceived: 0,
+          wasAsked: false,
+        })
+      )
+    );
     setScreenMode("home");
+    setCategory("");
+    setLiar("");
+  };
+
+  const playAgain = () => {
+    setPlayers(
+      players.map(
+        ({
+          hasAsked,
+          hasSeenSecret,
+          score,
+          showSecret,
+          voted,
+          votesReceived,
+          wasAsked,
+          isLiar,
+          ...rest
+        }) => ({
+          ...rest,
+          isLiar: false,
+          hasAsked: false,
+          hasSeenSecret: false,
+          score: 0,
+          showSecret: false,
+          voted: false,
+          votesReceived: 0,
+          wasAsked: false,
+        })
+      )
+    );
+    setScreenMode("setupGame");
     setCategory("");
     setLiar("");
   };
@@ -141,7 +189,6 @@ export default function App() {
     );
     setPlayers(indexOfPlayer);
     setErrMsg("");
-    // console.log(players);
   };
 
   return (
@@ -155,6 +202,8 @@ export default function App() {
         resetGame,
         setScreenToVotingScreen,
         setScreenToHomeScreen,
+        setPlayers,
+        playAgain,
       }}
     >
       <View

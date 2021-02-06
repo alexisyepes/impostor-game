@@ -56,10 +56,10 @@ const VotingScreen = () => {
 
       if (votedFor.isLiar) {
         voterToUpdate.score = 25;
-        voterToUpdate.totalScore = 25;
+        // voterToUpdate.totalScore = 25;
         let findLiar = gameContext.players.find((player) => player.isLiar);
         findLiar.score = findLiar.score - 25;
-        findLiar.totalScore = findLiar.totalScore - 25;
+        // findLiar.totalScore = findLiar.totalScore - 25;
       }
 
       // console.log(gameContext.players);

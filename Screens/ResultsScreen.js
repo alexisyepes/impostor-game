@@ -5,21 +5,11 @@ import Colors from "../constants/colors";
 
 const ResultsScreen = () => {
   const gameContext = useContext(GameContext);
-  const [players, setPlayers] = useState([]);
-
-  useEffect(() => {
-    let player = gameContext.players.filter((player) => player);
-    player.totalScore = player.totalScore + player.score;
-    const playersSorted = gameContext.players.sort((a, b) => {
-      return b.score - a.score;
-    });
-
-    setPlayers(playersSorted);
-
-    return () => {
-      console.log("hello");
-    };
-  }, [players]);
+  const [players, setPlayers] = useState(
+    gameContext.players.sort((a, b) => {
+      return b.totalScore - a.totalScore;
+    })
+  );
 
   return (
     <View>
@@ -73,12 +63,12 @@ const ResultsScreen = () => {
                 fontFamily: "nexaRust-Slab",
               }}
             >
-              {player.score}
+              {player.totalScore}
             </Text>
           </View>
         );
       })}
-      <TouchableOpacity>
+      <TouchableOpacity onPress={gameContext.playAgain}>
         <Text
           style={{
             color: "white",
@@ -123,7 +113,7 @@ const ResultsScreen = () => {
             borderRadius: 5,
           }}
         >
-          Reset
+          Reiniciar Juego
         </Text>
       </TouchableOpacity>
     </View>

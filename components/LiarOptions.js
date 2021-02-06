@@ -92,7 +92,6 @@ const LiarOptions = () => {
     if (gameContext.category === "ropa") {
       setPossibleAnswers(ropaAnswers);
     }
-    // console.log(gameContext.players);
   }, [possibleAnswers, initialTime, startTimer, liarChoosing]);
 
   const checkLiarAnswer = () => {
@@ -100,12 +99,15 @@ const LiarOptions = () => {
     setInitialTime(5);
     setStartTimer(true);
     let findLiar = gameContext.players.find((player) => player.isLiar);
-    let findTheRestOfPlayers = gameContext.players.find((player) => player);
     if (chosenAnswer === gameContext.hiddenTrue) {
       findLiar.score = findLiar.score + 50;
     }
-    findTheRestOfPlayers.totalScore =
-      findTheRestOfPlayers.totalScore + findTheRestOfPlayers.score;
+    gameContext.setPlayers(
+      gameContext.players.map(({ totalScore, score, ...rest }) => ({
+        ...rest,
+        totalScore: totalScore + score,
+      }))
+    );
   };
 
   return (
