@@ -43,7 +43,6 @@ const VotingScreen = () => {
       return setErrVoter("No puedes votar por tí");
     } else {
       setVotedFor("");
-      // setShowAllPlayers(false);
       let voterToUpdate = gameContext.players.find(
         (player) => player.key === voter.key
       );
@@ -51,15 +50,11 @@ const VotingScreen = () => {
         (player) => player.key === votedFor.key
       );
       voterToUpdate.voted = true;
-
       votedForToUpdate.votesReceived = votedForToUpdate.votesReceived + 1;
 
       if (votedFor.isLiar) {
-        voterToUpdate.score = 25;
-        // voterToUpdate.totalScore = 25;
-        let findLiar = gameContext.players.find((player) => player.isLiar);
-        findLiar.score = findLiar.score - 25;
-        // findLiar.totalScore = findLiar.totalScore - 25;
+        voterToUpdate.score = voterToUpdate.score + 25;
+        voterToUpdate.totalScore = voterToUpdate.totalScore + 25;
       }
 
       // console.log(gameContext.players);

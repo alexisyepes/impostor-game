@@ -101,13 +101,11 @@ const LiarOptions = () => {
     let findLiar = gameContext.players.find((player) => player.isLiar);
     if (chosenAnswer === gameContext.hiddenTrue) {
       findLiar.score = findLiar.score + 50;
+      findLiar.totalScore = findLiar.totalScore + 50;
+    } else {
+      findLiar.score = findLiar.score;
+      findLiar.totalScore = findLiar.totalScore;
     }
-    gameContext.setPlayers(
-      gameContext.players.map(({ totalScore, score, ...rest }) => ({
-        ...rest,
-        totalScore: totalScore + score,
-      }))
-    );
   };
 
   return (
@@ -158,9 +156,6 @@ const LiarOptions = () => {
                   >
                     Y en realidad es...
                   </Text>
-                  <Text style={styles.chosenAnswer}>
-                    {gameContext.hiddenTrue}
-                  </Text>
                   <Image
                     style={{
                       ...styles.image,
@@ -170,9 +165,12 @@ const LiarOptions = () => {
                     source={require("../assets/emoticonFinal.png")}
                     resizeMode="cover"
                   />
+                  <Text style={styles.chosenAnswer}>
+                    {gameContext.hiddenTrue}
+                  </Text>
                   <TouchableOpacity onPress={() => setScreenResults(true)}>
                     <Text style={{ ...styles.confirmBtn, marginTop: 10 }}>
-                      Ver resultados
+                      Ver Puntuación
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -236,6 +234,7 @@ const styles = StyleSheet.create({
     borderColor: "black",
     borderWidth: 1,
     paddingHorizontal: 2,
+    marginVertical: 20,
   },
   confirmBtn: {
     color: "black",

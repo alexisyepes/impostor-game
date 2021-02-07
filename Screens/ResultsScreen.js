@@ -11,6 +11,43 @@ const ResultsScreen = () => {
     })
   );
 
+  useEffect(() => {
+    gameContext.setPlayers(
+      gameContext.players.map(({ totalScore, score, ...rest }) => ({
+        ...rest,
+        totalScore: score + totalScore,
+      }))
+    );
+    return () => {
+      console.log("cleanup");
+      gameContext.setPlayers(
+        players.map(
+          ({
+            hasAsked,
+            hasSeenSecret,
+            score,
+            showSecret,
+            voted,
+            votesReceived,
+            wasAsked,
+            isLiar,
+            ...rest
+          }) => ({
+            ...rest,
+            isLiar: false,
+            hasAsked: false,
+            hasSeenSecret: false,
+            score: 0,
+            showSecret: false,
+            voted: false,
+            votesReceived: 0,
+            wasAsked: false,
+          })
+        )
+      );
+    };
+  }, []);
+
   return (
     <View>
       <Text

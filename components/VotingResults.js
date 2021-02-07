@@ -44,9 +44,13 @@ const VotingResults = () => {
 
   const findTheMostVotedPlayer = () => {
     setMostVoted(
-      gameContext.players.reduce((prev, current) =>
-        prev.votesReceived > current.votesReceived ? prev : current
-      )
+      gameContext.players.reduce((prev, current) => {
+        return prev.votesReceived > current.votesReceived
+          ? prev
+          : prev.votesReceived === current.votesReceived
+          ? "Es un empate"
+          : current;
+      })
     );
   };
 
@@ -141,7 +145,9 @@ const VotingResults = () => {
               ) : (
                 <View>
                   <Text style={styles.title}>La mayoría votó por</Text>
-                  <Text style={styles.subtitle}>{mostVoted.name}</Text>
+                  <Text style={styles.subtitle}>
+                    {typeof mostVoted === "object" ? mostVoted.name : mostVoted}
+                  </Text>
                   <Image
                     style={{
                       width: 250,

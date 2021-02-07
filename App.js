@@ -32,12 +32,13 @@ export default function App() {
   const [errMsg, setErrMsg] = useState("");
   const [modalToStartGameVisible, setModalToStartGameVisible] = useState(false);
   const [loadedFonts, setLoadedFonts] = useState(false);
-
-  useEffect(() => {
-    console.log(players);
-  }, [players]);
+  const [updateComponent, setUpdateComponent] = useState(0);
 
   // const [_, forceUpdate] = useReducer((x) => x + 1, 0);
+
+  useEffect(() => {
+    console.log("app");
+  }, [players]);
 
   if (!loadedFonts) {
     return (
@@ -48,6 +49,10 @@ export default function App() {
       />
     );
   }
+
+  const useForceUpdate = () => {
+    setUpdateComponent(updateComponent + 1);
+  };
 
   const setScreenToHome = () => {
     setScreenMode("home");
@@ -87,18 +92,17 @@ export default function App() {
   };
 
   const resetGame = () => {
-    setScreenMode("home");
+    setPlayers([]);
     setCategory("");
     setLiar("");
-    setPlayers([]);
     setHiddenTrue("");
+    setScreenMode("home");
+    useForceUpdate();
   };
 
   const startGame = () => {
     let theLiar = players[Math.floor(Math.random() * players.length)];
     theLiar.isLiar = true;
-    theLiar.score = players.length * 25 - 25;
-    theLiar.totalScore = players.length * 25 - 25;
     let actualTrue;
     setLiar(theLiar);
     if (category === "animales") {
