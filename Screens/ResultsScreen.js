@@ -1,5 +1,5 @@
 import React, { useContext, useState, useEffect } from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, ScrollView, Text, TouchableOpacity } from "react-native";
 import { GameContext } from "../context/PlayerContext";
 import Colors from "../constants/colors";
 
@@ -18,8 +18,14 @@ const ResultsScreen = () => {
         totalScore: score + totalScore,
       }))
     );
+
+    let theLiarArr = players.filter(
+      (player) => player.hasBeenLiarThisManyTimes < 2
+    );
+
     return () => {
       console.log("cleanup");
+      console.log(theLiarArr.length);
       gameContext.setPlayers(
         players.map(
           ({
@@ -31,6 +37,7 @@ const ResultsScreen = () => {
             votesReceived,
             wasAsked,
             isLiar,
+            hasBeenLiarThisManyTimes,
             ...rest
           }) => ({
             ...rest,
@@ -42,6 +49,8 @@ const ResultsScreen = () => {
             voted: false,
             votesReceived: 0,
             wasAsked: false,
+            hasBeenLiarThisManyTimes:
+              theLiarArr.length === 0 ? 0 : hasBeenLiarThisManyTimes,
           })
         )
       );
@@ -49,7 +58,7 @@ const ResultsScreen = () => {
   }, []);
 
   return (
-    <View>
+    <ScrollView contentContainerStyle={{ marginVertical: 20 }}>
       <Text
         style={{
           color: "yellow",
@@ -153,7 +162,7 @@ const ResultsScreen = () => {
           Reiniciar Juego
         </Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 };
 

@@ -12,6 +12,7 @@ import RopaOptions from "./constants/answers/ropa";
 import { GameContext } from "./context/PlayerContext";
 import * as Font from "expo-font";
 import AppLoading from "expo-app-loading";
+import LiarOptions from "./components/LiarOptions";
 
 const fetchFonts = () => {
   return Font.loadAsync({
@@ -37,8 +38,8 @@ export default function App() {
   // const [_, forceUpdate] = useReducer((x) => x + 1, 0);
 
   useEffect(() => {
-    console.log("app");
-  }, [players]);
+    console.log(players);
+  }, [players, LiarOptions]);
 
   if (!loadedFonts) {
     return (
@@ -71,6 +72,7 @@ export default function App() {
       hasSeenSecret: false,
       voted: false,
       votesReceived: 0,
+      hasBeenLiarThisManyTimes: 0,
     };
     if (players.length > 7) {
       return setErrMsg("Máximo 8 Jugadores!");
@@ -101,8 +103,17 @@ export default function App() {
   };
 
   const startGame = () => {
-    let theLiar = players[Math.floor(Math.random() * players.length)];
+    let theLiarArr = players.filter(
+      (player) =>
+        !player.isLiar &&
+        player.hasBeenLiarThisManyTimes >= 0 &&
+        player.hasBeenLiarThisManyTimes < 2
+    );
+
+    let theLiar = theLiarArr[Math.floor(Math.random() * theLiarArr.length)];
+
     theLiar.isLiar = true;
+    theLiar.hasBeenLiarThisManyTimes = theLiar.hasBeenLiarThisManyTimes + 1;
     let actualTrue;
     setLiar(theLiar);
     if (category === "animales") {

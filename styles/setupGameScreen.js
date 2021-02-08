@@ -118,6 +118,7 @@ const styles = StyleSheet.create({
     textAlign: "right",
   },
   closeBtn: {
+    // marginRight: 20,
     color: "white",
     fontSize: 14,
     backgroundColor: "grey",
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "right",
     marginTop: 15,
-    marginLeft: 300,
+    marginLeft: 260,
     borderRadius: 3,
     paddingHorizontal: 5,
   },

@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     color: "yellow",
     fontSize: 28,
     // fontWeight: "bold",
-    marginTop: 15,
+    marginTop: 5,
     fontFamily: "nexaRust-Slab",
   },
   namesAndQuestions: {
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 24,
     // fontWeight: "bold",
-    marginTop: 15,
+    marginTop: 5,
   },
   modalContainer: {
     backgroundColor: "rgba(0,0,0,0.96)",
