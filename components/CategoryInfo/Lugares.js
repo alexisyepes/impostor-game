@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import Colors from "../../constants/colors";
 import styles from "../../styles/categoryInfo";
 
@@ -14,14 +14,14 @@ const Lugares = () => {
           borderBottomWidth: 2,
         }}
       >
-        <Text style={styles.title}>Lugares</Text>
+        <Text style={styles.title}>Países</Text>
       </View>
       <View style={{ alignItems: "center", marginTop: 15 }}>
-        <MaterialIcons name="place" size={70} color="white" />
+        <Ionicons name="earth" size={70} color="white" />
       </View>
       <View style={{ padding: 10 }}>
         <Text style={styles.text}>
-          Cual parte del mundo se esconderá tras el misterioso secreto? Un
+          Cual país del mundo se esconderá tras el misterioso secreto? Un
           trabajo complicado para el impostor...
         </Text>
       </View>

@@ -80,17 +80,62 @@ const LiarOptions = () => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
-    if (gameContext.category === "deportes") {
-      setPossibleAnswers(deportesAnswers);
-    }
     if (gameContext.category === "frutas") {
-      setPossibleAnswers(frutasAnswers);
+      const filteredArr = frutasAnswers.filter(
+        (answer) => answer !== gameContext.hiddenTrue
+      );
+      const randomAnswer =
+        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+
+      if (possibleAnswers.length < 5) {
+        const checkForDuplicates = possibleAnswers.filter(
+          (answer) => answer !== randomAnswer
+        );
+        setPossibleAnswers([...checkForDuplicates, randomAnswer]);
+      }
     }
-    if (gameContext.category === "lugares") {
-      setPossibleAnswers(lugaresAnswers);
+    if (gameContext.category === "deportes") {
+      const filteredArr = deportesAnswers.filter(
+        (answer) => answer !== gameContext.hiddenTrue
+      );
+      const randomAnswer =
+        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+
+      if (possibleAnswers.length < 5) {
+        const checkForDuplicates = possibleAnswers.filter(
+          (answer) => answer !== randomAnswer
+        );
+        setPossibleAnswers([...checkForDuplicates, randomAnswer]);
+      }
+    }
+
+    if (gameContext.category === "países") {
+      const filteredArr = lugaresAnswers.filter(
+        (answer) => answer !== gameContext.hiddenTrue
+      );
+      const randomAnswer =
+        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+
+      if (possibleAnswers.length < 5) {
+        const checkForDuplicates = possibleAnswers.filter(
+          (answer) => answer !== randomAnswer
+        );
+        setPossibleAnswers([...checkForDuplicates, randomAnswer]);
+      }
     }
     if (gameContext.category === "ropa") {
-      setPossibleAnswers(ropaAnswers);
+      const filteredArr = ropaAnswers.filter(
+        (answer) => answer !== gameContext.hiddenTrue
+      );
+      const randomAnswer =
+        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+
+      if (possibleAnswers.length < 5) {
+        const checkForDuplicates = possibleAnswers.filter(
+          (answer) => answer !== randomAnswer
+        );
+        setPossibleAnswers([...checkForDuplicates, randomAnswer]);
+      }
     }
   }, [possibleAnswers, initialTime, startTimer, liarChoosing]);
 

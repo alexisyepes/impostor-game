@@ -8,6 +8,9 @@ import VotingScreen from "./Screens/VotingScreen";
 import Colors from "./constants/colors";
 import AnimalesOptions from "./constants/answers/animales";
 import ComidaOptions from "./constants/answers/comida";
+import DeportesOptions from "./constants/answers/deportes";
+import FrutasOptions from "./constants/answers/frutas";
+import LugaresOptions from "./constants/answers/lugares";
 import RopaOptions from "./constants/answers/ropa";
 import { GameContext } from "./context/PlayerContext";
 import * as Font from "expo-font";
@@ -38,7 +41,7 @@ export default function App() {
   // const [_, forceUpdate] = useReducer((x) => x + 1, 0);
 
   useEffect(() => {
-    console.log(players);
+    // console.log(players);
   }, [players, LiarOptions]);
 
   if (!loadedFonts) {
@@ -94,12 +97,10 @@ export default function App() {
   };
 
   const resetGame = () => {
-    setPlayers([]);
     setCategory("");
     setLiar("");
     setHiddenTrue("");
     setScreenMode("home");
-    useForceUpdate();
   };
 
   const startGame = () => {
@@ -123,6 +124,18 @@ export default function App() {
     if (category === "comida") {
       actualTrue =
         ComidaOptions[Math.floor(Math.random() * ComidaOptions.length)];
+    }
+    if (category === "deportes") {
+      actualTrue =
+        DeportesOptions[Math.floor(Math.random() * DeportesOptions.length)];
+    }
+    if (category === "frutas") {
+      actualTrue =
+        FrutasOptions[Math.floor(Math.random() * FrutasOptions.length)];
+    }
+    if (category === "países") {
+      actualTrue =
+        LugaresOptions[Math.floor(Math.random() * LugaresOptions.length)];
     }
     if (category === "ropa") {
       actualTrue = RopaOptions[Math.floor(Math.random() * RopaOptions.length)];
@@ -266,7 +279,7 @@ export default function App() {
             resetGame={resetGame}
           />
         ) : screenMode === "voting" ? (
-          <VotingScreen />
+          <VotingScreen players={players} />
         ) : (
           <SetupGameScreen
             addPlayersToGame={addPlayersToGame}
@@ -289,8 +302,5 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    // justifyContent: "center",
-    padding: 20,
   },
 });

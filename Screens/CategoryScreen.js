@@ -1,12 +1,19 @@
 import React, { useState } from "react";
-import { View, StyleSheet, Text, TouchableOpacity, Image } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+} from "react-native";
 import { AntDesign } from "@expo/vector-icons";
 import CategoryOptions from "../components/CategoryOptions";
 import Colors from "../constants/colors";
 
 const CategoryScreen = (props) => {
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.btnsContainer}>
         <TouchableOpacity onPress={props.setScreenToSetupGameScreen}>
           <AntDesign name="stepbackward" size={24} color="yellow" />
@@ -26,9 +33,9 @@ const CategoryScreen = (props) => {
           height: 400,
           position: "absolute",
           marginTop: -40,
-          top: 20,
+          top: 200,
           right: 0,
-          left: -10,
+          left: -40,
           bottom: 0,
           zIndex: 0,
         }}
@@ -43,7 +50,7 @@ const CategoryScreen = (props) => {
         setScreenToSetupGameScreen={props.setScreenToSetupGameScreen}
         setModalToStartGameVisible={props.setModalToStartGameVisible}
       />
-    </View>
+    </ScrollView>
   );
 };
 
@@ -51,21 +58,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.backgroundDarkest,
-    alignItems: "center",
-    // justifyContent: "center",
-    padding: 20,
-    marginBottom: -40,
+    paddingTop: 20,
   },
   fontHeading: {
     color: "white",
     fontSize: 20,
     textAlign: "center",
-    // fontWeight: "bold",
     marginTop: 10,
     fontFamily: "nexaRust-Slab",
   },
   btnsContainer: {
-    // flex: 1,
     zIndex: 1,
     marginTop: 15,
     flexDirection: "row",

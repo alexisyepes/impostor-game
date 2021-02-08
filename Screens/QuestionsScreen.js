@@ -11,6 +11,9 @@ import { GameContext } from "../context/PlayerContext";
 import Colors from "../constants/colors";
 import QuestionsAnimales from "../constants/questions/animales";
 import QuestionsComida from "../constants/questions/comida";
+import QuestionsDeportes from "../constants/questions/deportes";
+import QuestionsLugares from "../constants/questions/lugares";
+import QuestionsRopa from "../constants/questions/ropa";
 import CountDown from "../components/CountDown";
 import styles from "../styles/questionsScreen";
 
@@ -55,18 +58,18 @@ const QuestionsScreen = (props) => {
       case "comida":
         questionsSetTo = QuestionsComida;
         break;
-      // case "ropa":
-      //   questionsSetTo = QuestionsRopa;
-      //   break;
-      // case "lugares":
-      //   questionsSetTo = QuestionsLugares;
-      //   break;
-      // case "deportes":
-      //   questionsSetTo = QuestionsDeportes;
-      //   break;
-      // case "frutas":
-      //   questionsSetTo = QuestionsFrutas;
-      //   break;
+      case "ropa":
+        questionsSetTo = QuestionsRopa;
+        break;
+      case "países":
+        questionsSetTo = QuestionsLugares;
+        break;
+      case "deportes":
+        questionsSetTo = QuestionsDeportes;
+        break;
+      case "frutas":
+        questionsSetTo = QuestionsComida;
+        break;
       default:
         questionsSetTo = "animales";
     }

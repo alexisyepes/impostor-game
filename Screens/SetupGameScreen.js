@@ -20,7 +20,7 @@ const SetupGameScreen = (props) => {
   const [showsQuestions, setShowsQuestions] = useState(false);
 
   useEffect(() => {
-    console.log(gameContext.players);
+    // console.log(gameContext.players);
   }, [props.players, props.category]);
 
   const nameInputHandler = (inputText) => {

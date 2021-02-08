@@ -47,7 +47,6 @@ const CategoryOptions = (props) => {
         <View style={styles.singleBtnContainerAnimal}>
           <FontAwesome5
             onPress={() => toggleModal("animales")}
-            // onPress={() => setCategory("animales")}
             name="dog"
             backgroundColor={Colors.animalesBg}
             size={40}
@@ -55,7 +54,6 @@ const CategoryOptions = (props) => {
           />
           <Text
             onPress={() => toggleModal("animales")}
-            // onPress={() => setCategory("animales")}
             style={styles.textUnderBtns}
           >
             ANIMALES
@@ -80,18 +78,18 @@ const CategoryOptions = (props) => {
           </Text>
         </View>
         <View style={styles.singleBtnContainerLugares}>
-          <MaterialIcons
-            onPress={() => toggleModal("lugares")}
-            name="place"
+          <Ionicons
+            onPress={() => toggleModal("países")}
+            name="earth"
             size={40}
             color="white"
             backgroundColor={Colors.lugaresBg}
           />
           <Text
-            onPress={() => toggleModal("lugares")}
+            onPress={() => toggleModal("países")}
             style={styles.textUnderBtns}
           >
-            LUGARES
+            PAISES
           </Text>
         </View>
       </View>
@@ -141,7 +139,7 @@ const CategoryOptions = (props) => {
                   ? Colors.comidaBg
                   : category === "ropa"
                   ? Colors.ropaBg
-                  : category === "lugares"
+                  : category === "países"
                   ? Colors.lugaresBg
                   : category === "deportes"
                   ? Colors.deportesBg
@@ -181,7 +179,7 @@ const CategoryOptions = (props) => {
               <ComidaInfo />
             ) : category === "ropa" ? (
               <RopaInfo />
-            ) : category === "lugares" ? (
+            ) : category === "países" ? (
               <LugaresInfo />
             ) : category === "deportes" ? (
               <DeportesInfo />

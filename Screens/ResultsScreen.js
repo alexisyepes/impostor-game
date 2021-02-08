@@ -2,6 +2,7 @@ import React, { useContext, useState, useEffect } from "react";
 import { View, ScrollView, Text, TouchableOpacity } from "react-native";
 import { GameContext } from "../context/PlayerContext";
 import Colors from "../constants/colors";
+import { AntDesign } from "@expo/vector-icons";
 
 const ResultsScreen = () => {
   const gameContext = useContext(GameContext);
@@ -56,6 +57,11 @@ const ResultsScreen = () => {
       );
     };
   }, []);
+
+  const resetGame = () => {
+    gameContext.setPlayers([]);
+    gameContext.resetGame();
+  };
 
   return (
     <ScrollView contentContainerStyle={{ marginVertical: 20 }}>
@@ -117,13 +123,13 @@ const ResultsScreen = () => {
       <TouchableOpacity onPress={gameContext.playAgain}>
         <Text
           style={{
-            color: "white",
+            color: "black",
             fontFamily: "nexaRust-Slab",
             textAlign: "center",
             fontSize: 18,
             padding: 5,
             marginTop: 40,
-            backgroundColor: "green",
+            backgroundColor: Colors.limeGreen,
             borderRadius: 5,
           }}
         >
@@ -143,23 +149,7 @@ const ResultsScreen = () => {
             borderRadius: 5,
           }}
         >
-          Home
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={gameContext.resetGame}>
-        <Text
-          style={{
-            color: "white",
-            fontFamily: "nexaRust-Slab",
-            textAlign: "center",
-            fontSize: 18,
-            padding: 5,
-            marginTop: 10,
-            backgroundColor: Colors.delete,
-            borderRadius: 5,
-          }}
-        >
-          Reiniciar Juego
+          <AntDesign name="home" size={30} color="white" />
         </Text>
       </TouchableOpacity>
     </ScrollView>
