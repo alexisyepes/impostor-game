@@ -13,6 +13,7 @@ import InputName from "../components/InputNames";
 import { AntDesign, FontAwesome, Entypo, Feather } from "@expo/vector-icons";
 import styles from "../styles/setupGameScreen";
 import Colors from "../constants/colors";
+import { Video } from "expo-av";
 
 const SetupGameScreen = (props) => {
   const gameContext = useContext(GameContext);
@@ -58,6 +59,20 @@ const SetupGameScreen = (props) => {
   ) : (
     <View style={{ marginTop: 20 }}>
       <Text style={styles.noPlayersText}>No hay Jugadores aún</Text>
+
+      <Video
+        style={{
+          zIndex: 0,
+          width: 300,
+          height: 300,
+          alignSelf: "center",
+        }}
+        shouldPlay
+        source={require("../assets/handMoving.mp4")}
+        isLooping
+        resizeMode="cover"
+        rate={1.0}
+      />
     </View>
   );
 
