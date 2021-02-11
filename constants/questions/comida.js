@@ -39,13 +39,13 @@ export default [
   {
     language: {
       spanish: "Al jugador de tu derecha, que tanto le gusta?",
-      english: "How much do the player on your right like it?",
+      english: "How much does the player on your right like it?",
     },
   },
   {
     language: {
       spanish: "Al jugador de tu izquierda, que tanto le gusta?",
-      english: "How much do the player on your left like it?",
+      english: "How much does the player on your left like it?",
     },
   },
   {

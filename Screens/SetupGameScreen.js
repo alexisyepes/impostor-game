@@ -60,7 +60,7 @@ const SetupGameScreen = (props) => {
       <Text style={styles.noPlayersText}>
         {gameContext.language === "english"
           ? "No players yet"
-          : " No hay Jugadores aún"}
+          : " No hay Jugadores aun"}
       </Text>
 
       <Video

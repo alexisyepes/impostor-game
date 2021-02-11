@@ -5,7 +5,7 @@ const styles = StyleSheet.create({
   votingContainer: {
     backgroundColor: "black",
     flex: 1,
-    paddingTop: 40,
+    paddingTop: 20,
     alignContent: "center",
   },
   playerContainer: {

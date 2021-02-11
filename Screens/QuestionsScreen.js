@@ -53,28 +53,31 @@ const QuestionsScreen = (props) => {
     //define category
     switch (gameContext.category) {
       case "animales":
-        questionsSetTo = QuestionsAnimales;
-        break;
       case "animals":
         questionsSetTo = QuestionsAnimales;
         break;
       case "comida":
+      case "food":
         questionsSetTo = QuestionsComida;
         break;
       case "ropa":
+      case "clothing":
         questionsSetTo = QuestionsRopa;
         break;
       case "países":
+      case "countries":
         questionsSetTo = QuestionsLugares;
         break;
       case "deportes":
+      case "sports":
         questionsSetTo = QuestionsDeportes;
         break;
       case "frutas":
+      case "fruits":
         questionsSetTo = QuestionsComida;
         break;
       default:
-        questionsSetTo = "animales";
+        questionsSetTo = "comida";
     }
 
     setQuestionToAsk(
@@ -86,7 +89,7 @@ const QuestionsScreen = (props) => {
     );
 
     return () => {
-      console.log("ready");
+      // console.log("ready");
       // console.log(summary);
     };
   }, [gameContext.players, asker, updateComponent, summary]);

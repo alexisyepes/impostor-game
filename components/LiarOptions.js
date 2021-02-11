@@ -109,12 +109,27 @@ const LiarOptions = (props) => {
       }
     }
 
-    if (gameContext.category === "frutas") {
-      const filteredArr = frutasAnswers.filter(
-        (answer) => answer !== gameContext.hiddenTrue
-      );
-      const randomAnswer =
-        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+    if (
+      gameContext.category === "deportes" ||
+      gameContext.category === "sports"
+    ) {
+      let filteredArr;
+      let randomAnswer;
+      if (gameContext.language === "english") {
+        filteredArr = deportesAnswers.filter(
+          (answer) => answer.language.english !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .english;
+      } else {
+        filteredArr = deportesAnswers.filter(
+          (answer) => answer.language.spanish !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .spanish;
+      }
 
       if (possibleAnswers.length < 5) {
         const checkForDuplicates = possibleAnswers.filter(
@@ -123,8 +138,9 @@ const LiarOptions = (props) => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
-    if (gameContext.category === "deportes") {
-      const filteredArr = deportesAnswers.filter(
+
+    if (gameContext.category === "frutas") {
+      const filteredArr = frutasAnswers.filter(
         (answer) => answer !== gameContext.hiddenTrue
       );
       const randomAnswer =
@@ -227,12 +243,10 @@ const LiarOptions = (props) => {
       ) : (
         <ScrollView contentContainerStyle={styles.trueRevealedContainer}>
           {screenResults ? (
-            <View>
-              <ScreenResults
-                goToHomeScreen={props.goToHomeScreen}
-                goToSetupGameScreen={props.goToSetupGameScreen}
-              />
-            </View>
+            <ScreenResults
+              goToHomeScreen={props.goToHomeScreen}
+              goToSetupGameScreen={props.goToSetupGameScreen}
+            />
           ) : (
             <View>
               {showFinalSecret ? (

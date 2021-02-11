@@ -40,7 +40,7 @@ const VotingResults = (props) => {
     }
 
     console.log(gameContext.players);
-  }, [mostVoted, initialTime, startTimer, showAnswerOptions]);
+  }, [mostVoted, initialTime, startTimer]);
 
   const findTheMostVotedPlayer = () => {
     setMostVoted(
@@ -201,7 +201,7 @@ const VotingResults = (props) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 60,
+    marginTop: 10,
     justifyContent: "center",
     marginBottom: 20,
     // width: 400,
