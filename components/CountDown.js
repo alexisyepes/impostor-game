@@ -24,7 +24,11 @@ const CountDown = () => {
     <View style={{ alignSelf: "center", marginVertical: 20 }}>
       {!showImage ? (
         <Text
-          style={{ color: "white", fontSize: 80, fontFamily: "nexaRust-Slab" }}
+          style={{
+            color: "white",
+            fontSize: 120,
+            fontFamily: "Abstract-Groovy",
+          }}
         >
           {seconds}
         </Text>

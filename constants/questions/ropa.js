@@ -24,7 +24,7 @@ export default [
   "Le regalarías esta prenda a tu mejor amigo o amiga?",
   "Con cuanta frecuencia la usas?",
   "Cuantos likes en redes sociales recibiría una foto tuya con esta prenda?",
-  "Durante cual estación la usas mas?",
+  "Durante cual estación la usas más?",
   "Si le regalaras esta prenda al jugador de tu derecha, se pondría feliz?",
   "Se usa de la cintura hacia arriba o de la cintura hacia abajo?",
 ];

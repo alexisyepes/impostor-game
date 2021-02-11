@@ -6,11 +6,10 @@ import {
   TouchableOpacity,
   Keyboard,
   FlatList,
-  Alert,
   Modal,
 } from "react-native";
 import InputName from "../components/InputNames";
-import { AntDesign, FontAwesome, Entypo, Feather } from "@expo/vector-icons";
+import { AntDesign, FontAwesome, Feather, Entypo } from "@expo/vector-icons";
 import styles from "../styles/setupGameScreen";
 import Colors from "../constants/colors";
 import { Video } from "expo-av";
@@ -21,8 +20,8 @@ const SetupGameScreen = (props) => {
   const [showsQuestions, setShowsQuestions] = useState(false);
 
   useEffect(() => {
-    // console.log(gameContext.players);
-  }, [props.players, props.category]);
+    console.log(props);
+  }, [GameContext.players, GameContext.category]);
 
   const nameInputHandler = (inputText) => {
     setEnteredValue(inputText);
@@ -33,20 +32,20 @@ const SetupGameScreen = (props) => {
       return;
     }
 
-    props.addPlayersToGame(enteredValue.toUpperCase());
+    gameContext.addPlayersToGame(enteredValue.toUpperCase());
     setEnteredValue("");
     Keyboard.dismiss();
   };
 
-  const playersToPlay = props.players.length ? (
+  const playersToPlay = gameContext.players.length ? (
     <FlatList
-      data={props.players}
+      data={gameContext.players}
       renderItem={(itemData) => (
         <View style={styles.playerContainer}>
           <Text style={styles.playersNames}>
             {itemData.item.name}
             <TouchableOpacity
-              onPress={() => props.deletePlayer(itemData.item.key)}
+              onPress={() => gameContext.deletePlayer(itemData.item.key)}
             >
               <View style={styles.deleteBtn}>
                 <FontAwesome name="trash" size={12} color="white" />
@@ -58,7 +57,11 @@ const SetupGameScreen = (props) => {
     />
   ) : (
     <View style={{ marginTop: 20 }}>
-      <Text style={styles.noPlayersText}>No hay Jugadores aún</Text>
+      <Text style={styles.noPlayersText}>
+        {gameContext.language === "english"
+          ? "No players yet"
+          : " No hay Jugadores aún"}
+      </Text>
 
       <Video
         style={{
@@ -78,20 +81,27 @@ const SetupGameScreen = (props) => {
 
   return (
     <View style={styles.container}>
-      <TouchableOpacity onPress={props.setScreenToHome}>
-        <View style={styles.button}>
-          <AntDesign name="home" size={24} color="white" />
+      <TouchableOpacity
+        onPress={() => {
+          props.navigation.navigate({ routeName: "Home" });
+        }}
+      >
+        <View style={styles.buttonMenu}>
+          <Entypo name="home" size={30} color={Colors.primary2} />
         </View>
       </TouchableOpacity>
       <Text style={styles.fontHeading}>
-        Añade jugadores <Text style={{ fontFamily: "open-sans" }}>(</Text>max. 8
+        {gameContext.language === "english" ? "Add Players" : "Añade jugadores"}
+        <Text style={{ fontFamily: "open-sans" }}> (</Text>max. 8
         <Text style={{ fontFamily: "open-sans" }}>)</Text>
       </Text>
       <View style={{ alignItems: "center" }}>
         <AntDesign name="arrowdown" size={22} color="#79cdf8" />
       </View>
       <InputName
-        placeholder="escribe aca"
+        placeholder={
+          gameContext.language === "english" ? "type here" : "escribe aca"
+        }
         style={styles.input}
         blurOnSubmit={true}
         autoCapitalize="none"
@@ -104,61 +114,83 @@ const SetupGameScreen = (props) => {
       <TouchableOpacity onPress={() => addPlayersToGame(enteredValue)}>
         <View style={styles.button}>
           <Feather name="user-plus" size={22} color="white">
-            <Text style={{ fontFamily: "nexaRust-Handmade" }}> Agregar</Text>
+            <Text style={{ fontFamily: "nexaRust-Handmade" }}>
+              {" "}
+              {gameContext.language === "english" ? "Add" : "Agregar"}
+            </Text>
           </Feather>
         </View>
       </TouchableOpacity>
-      {props.players.length ? (
+      {gameContext.players.length ? (
         <View style={{ marginTop: 15 }}>
-          <Text style={styles.fontHeading}>Lista de jugadores</Text>
+          <Text style={styles.fontHeading}>
+            {gameContext.language === "english"
+              ? "Players List"
+              : "Lista de jugadores"}
+          </Text>
         </View>
       ) : null}
       {playersToPlay}
       <View style={{ alignItems: "center" }}>
         <Text style={{ marginVertical: 5, fontSize: 18, color: "yellow" }}>
-          {props.errMsg}
+          {gameContext.errMsg}
         </Text>
       </View>
-      {props.players.length > 2 ? (
-        <TouchableOpacity onPress={props.setScreenToCategoryScreen}>
+      {gameContext.players.length > 2 ? (
+        <TouchableOpacity
+          onPress={() => {
+            props.navigation.navigate({ routeName: "Category" });
+          }}
+        >
           <View style={{ alignItems: "center" }}>
             <AntDesign name="arrowdown" size={32} color={Colors.warning} />
             <View style={styles.buttonSelectCategory}>
               <Text style={styles.textOnButtonStartGame}>
-                SELECCIONAR CATEGORIA
+                {gameContext.language === "english"
+                  ? "SELECT CATEGORY"
+                  : "SELECCIONAR CATEGORIA"}
               </Text>
             </View>
           </View>
         </TouchableOpacity>
       ) : null}
-      {props.category !== "" ? (
+      {gameContext.category !== "" && gameContext.players.length > 2 ? (
         <View>
           <Modal
             animationType="slide"
             transparent={true}
-            visible={props.modalToStartGameVisible}
-            onRequestClose={() => props.setModalToStartGameVisible(false)}
+            visible={gameContext.modalToStartGameVisible}
+            onRequestClose={() => gameContext.setModalToStartGameVisible(false)}
           >
             <View style={styles.startGameContainerModal}>
               <View style={styles.closeBtnContainer}>
                 <Text
-                  onPress={() => props.setModalToStartGameVisible(false)}
+                  onPress={() => gameContext.setModalToStartGameVisible(false)}
                   style={styles.closeBtn}
                 >
-                  Cerrar
+                  {gameContext.language === "english" ? "Close" : "Cerrar"}
                 </Text>
               </View>
               <Text style={styles.textOnCategorySelectedModal}>
-                Categoría seleccionada:
-                <Text style={{ fontFamily: "nexaRust-Sans" }}>
-                  {" "}
-                  {props.category.toUpperCase()}
+                {gameContext.language === "english"
+                  ? "Selected Category: \n"
+                  : "Categoría seleccionada: \n"}
+                <Text style={{ fontFamily: "Abstract-Groovy", fontSize: 28 }}>
+                  {gameContext.category.toUpperCase()}
                 </Text>
               </Text>
-              <TouchableOpacity onPress={props.setScreenToGameScreen}>
+              <TouchableOpacity
+                onPress={() => {
+                  gameContext.startGame();
+                  props.navigation.navigate({ routeName: "Game" });
+                  gameContext.setModalToStartGameVisible(false);
+                }}
+              >
                 <View style={styles.buttonStartGame}>
                   <Text style={styles.textOnButtonSelectCategory}>
-                    EMPEZAR JUEGO
+                    {gameContext.language === "english"
+                      ? "START GAME"
+                      : "EMPEZAR JUEGO"}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -166,21 +198,32 @@ const SetupGameScreen = (props) => {
           </Modal>
           <View style={styles.startGameContainer}>
             <Text style={styles.textOnCategorySelected}>
-              Categoria seleccionada:{" "}
-              <Text
-                style={{
-                  backgroundColor: Colors.primary2,
-                  marginLeft: 15,
-                  fontFamily: "nexaRust-Slab",
-                }}
-              >
-                {props.category.toUpperCase()}
-              </Text>
+              {gameContext.language === "english"
+                ? "Selected Category:"
+                : "Categoría seleccionada:"}
             </Text>
-            <TouchableOpacity onPress={props.setScreenToGameScreen}>
+            <Text
+              style={{
+                ...styles.textOnCategorySelected,
+                backgroundColor: Colors.primary2,
+                fontFamily: "Abstract-Groovy",
+                color: "white",
+              }}
+            >
+              {gameContext.category.toUpperCase()}
+            </Text>
+            <TouchableOpacity
+              onPress={() => {
+                gameContext.startGame();
+                props.navigation.navigate({ routeName: "Game" });
+                gameContext.setModalToStartGameVisible(false);
+              }}
+            >
               <View style={styles.buttonStartGame}>
                 <Text style={styles.textOnButtonSelectCategory}>
-                  EMPEZAR JUEGO
+                  {gameContext.language === "english"
+                    ? "START GAME"
+                    : "EMPEZAR JUEGO"}
                 </Text>
               </View>
             </TouchableOpacity>

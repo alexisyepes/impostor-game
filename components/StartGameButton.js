@@ -32,9 +32,8 @@ const styles = StyleSheet.create({
   },
   textOnButton: {
     color: "white",
-    fontSize: 18,
-    // fontWeight: "700",
-    fontFamily: "nexaRust-Slab",
+    fontSize: 24,
+    fontFamily: "Abstract-Groovy",
   },
 });
 

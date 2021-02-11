@@ -1,13 +1,18 @@
-import React from "react";
-import { StyleSheet, Text, View, Image } from "react-native";
+import React, { useContext, useEffect, useState } from "react";
+import { GameContext } from "../context/PlayerContext";
+import { StyleSheet, Text, View, Button } from "react-native";
 import StartGameButton from "../components/StartGameButton";
 import Colors from "../constants/colors";
 import { Video } from "expo-av";
 
 export default function HomeScreen(props) {
-  const startGame = () => {
-    props.setScreenToSetupGameScreen();
-  };
+  const gameContext = useContext(GameContext);
+  const [openLanguageOptions, setOpenLanguageOptions] = useState(false);
+
+  useEffect(() => {
+    console.log(props);
+  }, []);
+
   return (
     <View style={styles.container}>
       <View style={{ flex: 1, justifyContent: "center" }}>
@@ -24,12 +29,47 @@ export default function HomeScreen(props) {
           rate={1.0}
         />
       </View>
-      <Text style={styles.fontHeading}>El Impostor</Text>
+      <Text style={styles.fontHeading}>Impostor</Text>
 
       <View style={{ marginTop: 20, zIndex: 2 }}>
-        <StartGameButton onPressProp={startGame}>JUGAR</StartGameButton>
-        <StartGameButton>Como se juega?</StartGameButton>
-        <StartGameButton>Categorias</StartGameButton>
+        <StartGameButton
+          onPressProp={() => {
+            props.navigation.navigate({ routeName: "Setup" });
+          }}
+        >
+          {gameContext.language === "english" ? "Play" : "Jugar"}
+        </StartGameButton>
+        <StartGameButton>
+          {gameContext.language === "english"
+            ? "How to play"
+            : "Como se juega?"}
+        </StartGameButton>
+        <StartGameButton
+          onPressProp={() => setOpenLanguageOptions(!openLanguageOptions)}
+        >
+          {gameContext.language === "english" ? "Language" : "Idioma"}
+        </StartGameButton>
+        {openLanguageOptions ? (
+          <View>
+            <Button
+              style={{ marginTop: 2 }}
+              title="English"
+              onPress={() => {
+                gameContext.setLanguage("english");
+                setOpenLanguageOptions(false);
+              }}
+              color="grey"
+            />
+            <Button
+              style={{ marginTop: 5 }}
+              title="Spanish"
+              onPress={() => {
+                gameContext.setLanguage("spanish");
+                setOpenLanguageOptions(false);
+              }}
+            />
+          </View>
+        ) : null}
       </View>
     </View>
   );
@@ -46,12 +86,12 @@ const styles = StyleSheet.create({
   },
   fontHeading: {
     color: "white",
-    fontSize: 30,
+    fontSize: 34,
     textAlign: "center",
     marginTop: -30,
     // fontWeight: "bold",
     zIndex: 2,
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
   },
   image: {
     marginBottom: 30,

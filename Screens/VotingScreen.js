@@ -1,18 +1,12 @@
 import React, { useContext, useState, useEffect } from "react";
-import {
-  View,
-  ScrollView,
-  Text,
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-} from "react-native";
+import { View, ScrollView, Text, Image, TouchableOpacity } from "react-native";
 import { GameContext } from "../context/PlayerContext";
 import Colors from "../constants/colors";
-import { Entypo } from "@expo/vector-icons";
+import { Entypo, Feather } from "@expo/vector-icons";
 import VotingResults from "../components/VotingResults";
+import styles from "../styles/votingScreen";
 
-const VotingScreen = () => {
+const VotingScreen = (props) => {
   const gameContext = useContext(GameContext);
   const [voter, setVoter] = useState("");
   const [showAllPlayers, setShowAllPlayers] = useState(false);
@@ -23,10 +17,6 @@ const VotingScreen = () => {
 
   useEffect(() => {
     findVoterRandomly();
-
-    // console.log(gameContext.players);
-
-    // return () => {};
   }, [gameContext.players, updateComponent]);
 
   const findVoterRandomly = () => {
@@ -72,10 +62,19 @@ const VotingScreen = () => {
   return (
     <ScrollView contentContainerStyle={styles.votingContainer}>
       {results ? (
-        <VotingResults />
+        <VotingResults
+          goToHomeScreen={() =>
+            props.navigation.navigate({ routeName: "Home" })
+          }
+          goToSetupGameScreen={() =>
+            props.navigation.navigate({ routeName: "Setup" })
+          }
+        />
       ) : (
         <View>
-          <Text style={styles.votingTitle}>VOTACIONES</Text>
+          <Text style={styles.votingTitle}>
+            {gameContext.language === "english" ? "VOTING TIME" : "VOTACIONES"}
+          </Text>
           <View
             style={{
               borderBottomColor: "white",
@@ -88,12 +87,13 @@ const VotingScreen = () => {
                 style={{
                   color: "yellow",
                   textAlign: "center",
-                  marginTop: 10,
-                  fontFamily: "nexaRust-Slab",
-                  fontSize: 20,
+                  marginTop: 20,
+                  fontFamily: "Abstract-Groovy",
+                  fontSize: 26,
                 }}
               >
-                Eres {voter.name}
+                {gameContext.language === "english" ? "You are " : "Eres "}
+                {voter.name}
               </Text>
               <Text
                 style={{
@@ -101,10 +101,12 @@ const VotingScreen = () => {
                   textAlign: "center",
                   marginTop: 10,
                   fontFamily: "nexaRust-Handmade",
-                  fontSize: 18,
+                  fontSize: 22,
                 }}
               >
-                Por quien votas?
+                {gameContext.language === "english"
+                  ? "Who are you voting for?"
+                  : "Por quien votas?"}
               </Text>
               {gameContext.players.map((player) => {
                 return (
@@ -125,19 +127,29 @@ const VotingScreen = () => {
                     <Text
                       style={{
                         color: Colors.warning,
-                        fontSize: 26,
-                        fontFamily: "nexaRust-Sans",
+                        fontSize: 32,
+                        fontFamily: "Abstract-Groovy",
                       }}
                     >
-                      Mi voto es por
+                      {gameContext.language === "english"
+                        ? "I vote for"
+                        : "Mi voto es por"}
                     </Text>
+                    <View style={{ alignItems: "center" }}>
+                      <Entypo
+                        name="arrow-bold-down"
+                        size={32}
+                        color={Colors.lightBlue}
+                      />
+                    </View>
                     <Text
                       style={{
                         color: Colors.limeGreen,
-                        fontSize: 35,
-                        fontFamily: "nexaRust-Slab",
+                        fontSize: 40,
+                        fontFamily: "Abstract-Groovy",
                         // borderColor: "white",
-                        paddingHorizontal: 10,
+                        marginTop: 10,
+                        padding: 10,
                         borderRadius: 5,
                         borderColor: "white",
                         borderWidth: 1,
@@ -152,14 +164,16 @@ const VotingScreen = () => {
                       <Text
                         style={{
                           color: "black",
-                          fontSize: 20,
+                          fontSize: 25,
                           // fontWeight: "bold",
                           padding: 5,
                           textAlign: "center",
-                          fontFamily: "nexaRust-Slab",
+                          fontFamily: "Abstract-Groovy",
                         }}
                       >
-                        Click para confirmar
+                        {gameContext.language === "english"
+                          ? "Confirm vote"
+                          : "Confirmar voto"}
                       </Text>
                     </View>
                   </TouchableOpacity>
@@ -168,9 +182,17 @@ const VotingScreen = () => {
             </ScrollView>
           ) : (
             <View style={styles.playerContainer}>
-              <Text style={styles.votingText}>Haz click en el</Text>
-              <Text style={styles.votingText}>botón verde si eres</Text>
-              <Text style={styles.names}> {voter.name}</Text>
+              <Text style={styles.votingText}>
+                {gameContext.language === "english"
+                  ? "Touch the green"
+                  : "Toca el boton"}
+              </Text>
+              <Text style={styles.votingText}>
+                {gameContext.language === "english"
+                  ? "button if you are"
+                  : "verde si tu eres"}
+              </Text>
+              <Text style={styles.names}>{voter.name}</Text>
               <View style={{ alignItems: "center" }}>
                 <Entypo
                   name="arrow-bold-down"
@@ -183,21 +205,20 @@ const VotingScreen = () => {
                   <Text
                     style={{
                       color: "black",
-                      fontSize: 24,
+                      fontSize: 30,
                       // padding: 5,
                       textAlign: "center",
-                      fontFamily: "nexaRust-Slab",
+                      fontFamily: "Abstract-Groovy",
                     }}
                   >
-                    Soy
+                    {gameContext.language === "english" ? "I'm" : "Soy"}
                   </Text>
                   <Text
                     style={{
                       color: "black",
-                      fontSize: 24,
-                      // padding: 5,
+                      fontSize: 30,
                       textAlign: "center",
-                      fontFamily: "nexaRust-Slab",
+                      fontFamily: "Abstract-Groovy",
                     }}
                   >
                     {voter.name}
@@ -218,81 +239,8 @@ const VotingScreen = () => {
           )}
         </View>
       )}
-      {/* <Button title="RESET" onPress={gameContext.resetGame} /> */}
     </ScrollView>
   );
 };
-
-const styles = StyleSheet.create({
-  votingContainer: {
-    backgroundColor: "black",
-    flex: 1,
-    padding: 5,
-    // justifyContent: "center",
-    alignContent: "center",
-    // width: 400,
-    alignSelf: "center",
-  },
-  playerContainer: {
-    padding: 20,
-  },
-  votingTitle: {
-    textAlign: "center",
-    color: Colors.warningLighter,
-    fontFamily: "nexaRust-Slab",
-    fontSize: 30,
-  },
-  votingText: {
-    color: "yellow",
-    fontFamily: "nexaRust-Sans",
-    fontSize: 18,
-    textAlign: "center",
-  },
-  names: {
-    fontFamily: "nexaRust-Sans",
-    fontSize: 40,
-    color: "white",
-    borderRadius: 5,
-    textAlign: "center",
-    marginVertical: 15,
-    backgroundColor: Colors.primary2,
-  },
-  nextBtnContainer: {
-    backgroundColor: Colors.limeGreen,
-    borderRadius: 5,
-    marginVertical: 15,
-    alignSelf: "center",
-    width: 150,
-  },
-  confirmBtn: {
-    backgroundColor: Colors.limeGreen,
-    borderRadius: 5,
-    borderWidth: 2,
-    borderColor: "yellow",
-  },
-  namesChoicesContainer: {
-    marginTop: 10,
-    alignSelf: "center",
-  },
-  votingNamesChoices: {
-    color: "white",
-    fontFamily: "nexaRust-Sans",
-    fontSize: 20,
-    backgroundColor: Colors.primary2,
-    width: 200,
-    borderRadius: 5,
-    textAlign: "center",
-  },
-  allPlayersContainer: {
-    paddingBottom: 20,
-  },
-  error: {
-    color: Colors.warning,
-    fontSize: 20,
-    textAlign: "center",
-    marginVertical: 10,
-    fontFamily: "nexaRust-Handmade",
-  },
-});
 
 export default VotingScreen;

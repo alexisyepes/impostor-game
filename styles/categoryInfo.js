@@ -6,12 +6,12 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   title: {
-    fontSize: 30,
+    fontSize: 34,
     color: "white",
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
   },
   text: {
-    fontSize: 24,
+    fontSize: 23,
     color: "white",
     textAlign: "center",
     fontFamily: "nexaRust-Sans",

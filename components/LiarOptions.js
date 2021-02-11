@@ -17,7 +17,7 @@ import ropaAnswers from "../constants/answers/ropa";
 import Colors from "../constants/colors";
 import ScreenResults from "../Screens/ResultsScreen";
 
-const LiarOptions = () => {
+const LiarOptions = (props) => {
   const gameContext = useContext(GameContext);
   const [possibleAnswers, setPossibleAnswers] = useState([
     gameContext.hiddenTrue,
@@ -52,12 +52,27 @@ const LiarOptions = () => {
       setShowFinalSecret(true);
     }
 
-    if (gameContext.category === "animales") {
-      const filteredArr = animalesAnswers.filter(
-        (answer) => answer !== gameContext.hiddenTrue
-      );
-      const randomAnswer =
-        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+    if (
+      gameContext.category === "animales" ||
+      gameContext.category === "animals"
+    ) {
+      let filteredArr;
+      let randomAnswer;
+      if (gameContext.language === "english") {
+        filteredArr = animalesAnswers.filter(
+          (answer) => answer.language.english !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .english;
+      } else {
+        filteredArr = animalesAnswers.filter(
+          (answer) => answer.language.spanish !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .spanish;
+      }
 
       if (possibleAnswers.length < 5) {
         const checkForDuplicates = possibleAnswers.filter(
@@ -66,12 +81,25 @@ const LiarOptions = () => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
-    if (gameContext.category === "comida") {
-      const filteredArr = comidaAnswers.filter(
-        (answer) => answer !== gameContext.hiddenTrue
-      );
-      const randomAnswer =
-        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+
+    if (gameContext.category === "comida" || gameContext.category === "food") {
+      let filteredArr;
+      let randomAnswer;
+      if (gameContext.language === "english") {
+        filteredArr = comidaAnswers.filter(
+          (answer) => answer.language.english !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .english;
+      } else {
+        filteredArr = comidaAnswers.filter(
+          (answer) => answer.language.spanish !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .spanish;
+      }
 
       if (possibleAnswers.length < 5) {
         const checkForDuplicates = possibleAnswers.filter(
@@ -80,6 +108,7 @@ const LiarOptions = () => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
+
     if (gameContext.category === "frutas") {
       const filteredArr = frutasAnswers.filter(
         (answer) => answer !== gameContext.hiddenTrue
@@ -154,11 +183,17 @@ const LiarOptions = () => {
   };
 
   return (
-    <ScrollView contentContainerStyle={{ width: 300, marginBottom: 10 }}>
+    <ScrollView contentContainerStyle={{ marginBottom: 10 }}>
       {!liarChoosing ? (
         <ScrollView>
-          <Text style={styles.title}>{gameContext.liar.name}</Text>
-          <Text style={styles.title}>Qué crees que era?</Text>
+          <Text style={{ ...styles.title, color: "white", marginBottom: 15 }}>
+            {gameContext.liar.name}
+          </Text>
+          <Text style={styles.title}>
+            {gameContext.language === "english"
+              ? "What do you think it was?"
+              : "Que crees que era?"}
+          </Text>
           <ScrollView contentContainerStyle={{ marginBottom: 30 }}>
             {possibleAnswers.map((answer, index) => {
               return (
@@ -173,10 +208,17 @@ const LiarOptions = () => {
             {chosenAnswer ? (
               <ScrollView contentContainerStyle={styles.confirmContainer}>
                 <Text style={styles.chosenAnswer}>
-                  {"Escoges " + chosenAnswer + "?"}
+                  {gameContext.language === "english"
+                    ? "Do you choose\n"
+                    : "Escoges "}
+                  {chosenAnswer + "?"}
                 </Text>
                 <TouchableOpacity onPress={checkLiarAnswer}>
-                  <Text style={styles.confirmBtn}>Confirmar</Text>
+                  <Text style={styles.confirmBtn}>
+                    {gameContext.language === "english"
+                      ? "Confirm"
+                      : "Confirmar"}
+                  </Text>
                 </TouchableOpacity>
               </ScrollView>
             ) : null}
@@ -186,7 +228,10 @@ const LiarOptions = () => {
         <ScrollView contentContainerStyle={styles.trueRevealedContainer}>
           {screenResults ? (
             <View>
-              <ScreenResults />
+              <ScreenResults
+                goToHomeScreen={props.goToHomeScreen}
+                goToSetupGameScreen={props.goToSetupGameScreen}
+              />
             </View>
           ) : (
             <View>
@@ -199,7 +244,9 @@ const LiarOptions = () => {
                       color: Colors.primary2,
                     }}
                   >
-                    Y en realidad es...
+                    {gameContext.language === "english"
+                      ? "And the secret\nwas..."
+                      : "Y en realidad es..."}
                   </Text>
                   <Image
                     style={{
@@ -210,12 +257,20 @@ const LiarOptions = () => {
                     source={require("../assets/emoticonFinal.png")}
                     resizeMode="cover"
                   />
-                  <Text style={styles.chosenAnswer}>
+                  <Text
+                    style={{
+                      ...styles.chosenAnswer,
+                      fontSize: 32,
+                      backgroundColor: "white",
+                    }}
+                  >
                     {gameContext.hiddenTrue}
                   </Text>
                   <TouchableOpacity onPress={() => setScreenResults(true)}>
                     <Text style={{ ...styles.confirmBtn, marginTop: 10 }}>
-                      Ver Puntuación
+                      {gameContext.language === "english"
+                        ? "See Scoreboard"
+                        : "Ver Puntuacion"}
                     </Text>
                   </TouchableOpacity>
                 </View>
@@ -228,7 +283,10 @@ const LiarOptions = () => {
                       color: "black",
                     }}
                   >
-                    {gameContext.liar.name} cree que es...
+                    {gameContext.liar.name}
+                    {gameContext.language === "english"
+                      ? " thinks the\nsecret is..."
+                      : " cree que es..."}
                   </Text>
                   <Text style={styles.chosenAnswer}>{chosenAnswer}</Text>
                   <Text style={styles.timer}>{initialTime}</Text>
@@ -246,8 +304,8 @@ const styles = StyleSheet.create({
   title: {
     color: "yellow",
     textAlign: "center",
-    fontSize: 22,
-    fontFamily: "nexaRust-Slab",
+    fontSize: 27,
+    fontFamily: "Abstract-Groovy",
   },
   confirmContainer: {
     marginTop: 20,
@@ -256,45 +314,45 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     borderColor: "white",
     borderWidth: 3,
-    alignItems: "center",
+    // alignItems: "center",
   },
   answers: {
     color: "black",
     textAlign: "center",
-    fontSize: 22,
+    fontSize: 27,
     backgroundColor: "white",
     marginTop: 15,
     borderRadius: 5,
-    fontFamily: "nexaRust-Slab",
-    width: 300,
+    fontFamily: "Abstract-Groovy",
+    // width: 300,
   },
   chosenAnswer: {
     color: "black",
     textAlign: "center",
-    fontSize: 22,
-    backgroundColor: "yellow",
+    fontSize: 27,
+    backgroundColor: Colors.warning,
     marginTop: 15,
     borderRadius: 5,
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
     borderColor: "black",
-    borderWidth: 1,
-    paddingHorizontal: 2,
+    borderWidth: 2,
+    padding: 5,
     marginVertical: 20,
   },
   confirmBtn: {
     color: "black",
     textAlign: "center",
-    fontSize: 24,
+    fontSize: 30,
     backgroundColor: Colors.limeGreen,
-    marginTop: 15,
+    marginTop: 5,
     borderRadius: 5,
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
     borderColor: "black",
     borderWidth: 1,
-    paddingHorizontal: 2,
+    // paddingHorizontal: 2,
   },
   trueRevealedContainer: {
-    marginTop: 20,
+    // marginTop: 20,
     paddingVertical: 20,
   },
   image: {
@@ -302,13 +360,13 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
   timer: {
-    fontSize: 100,
+    fontSize: 140,
     color: "black",
     width: 150,
     borderRadius: 5,
     alignSelf: "center",
     textAlign: "center",
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
     backgroundColor: "white",
     marginTop: 20,
   },

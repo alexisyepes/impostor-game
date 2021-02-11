@@ -11,7 +11,7 @@ import Colors from "../constants/colors";
 import { GameContext } from "../context/PlayerContext";
 import LiarOptions from "../components/LiarOptions";
 
-const VotingResults = () => {
+const VotingResults = (props) => {
   const gameContext = useContext(GameContext);
   const [mostVoted, setMostVoted] = useState("");
   const [showAnswerOptions, setShowAnswerOptions] = useState(false);
@@ -79,7 +79,9 @@ const VotingResults = () => {
                   fontFamily: "nexaRust-Handmade",
                 }}
               >
-                Ver Resultados
+                {gameContext.language === "english"
+                  ? "See Results"
+                  : "Ver Resultados"}
               </Text>
             </View>
           </TouchableOpacity>
@@ -97,13 +99,18 @@ const VotingResults = () => {
       ) : (
         <View>
           {showLiarOptions ? (
-            <LiarOptions />
+            <LiarOptions
+              goToHomeScreen={props.goToHomeScreen}
+              goToSetupGameScreen={props.goToSetupGameScreen}
+            />
           ) : (
             <View>
               {showAnswerOptions ? (
                 <View>
                   <Text style={styles.title}>
-                    Pero realmente el Impostor es...
+                    {gameContext.language === "english"
+                      ? "But the real Impostor is..."
+                      : "Pero realmente el Impostor es..."}
                   </Text>
                   {showLiar ? (
                     <View>
@@ -130,10 +137,13 @@ const VotingResults = () => {
                               fontSize: 20,
                               padding: 5,
                               textAlign: "center",
-                              fontFamily: "nexaRust-Handmade",
+                              fontFamily: "Abstract-Groovy",
                             }}
                           >
-                            Continuar si eres {gameContext.liar.name}
+                            {gameContext.language === "english"
+                              ? "Continue if you are "
+                              : " Continuar si eres "}
+                            {gameContext.liar.name}
                           </Text>
                         </View>
                       </TouchableOpacity>
@@ -144,7 +154,11 @@ const VotingResults = () => {
                 </View>
               ) : (
                 <View>
-                  <Text style={styles.title}>La mayoría votó por</Text>
+                  <Text style={styles.title}>
+                    {gameContext.language === "english"
+                      ? "The majority voted for"
+                      : "La moyoría votó por"}
+                  </Text>
                   <Text style={styles.subtitle}>
                     {typeof mostVoted === "object" ? mostVoted.name : mostVoted}
                   </Text>
@@ -163,13 +177,15 @@ const VotingResults = () => {
                       <Text
                         style={{
                           color: "black",
-                          fontSize: 24,
+                          fontSize: 31,
                           padding: 5,
                           textAlign: "center",
-                          fontFamily: "nexaRust-Slab",
+                          fontFamily: "Abstract-Groovy",
                         }}
                       >
-                        Continuar
+                        {gameContext.language === "english"
+                          ? "Continue"
+                          : "Continuar"}
                       </Text>
                     </View>
                   </TouchableOpacity>
@@ -191,30 +207,31 @@ const styles = StyleSheet.create({
     // width: 400,
   },
   title: {
-    fontSize: 24,
+    fontSize: 26,
     color: "yellow",
     textAlign: "center",
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "nexaRust-Handmade",
   },
   timer: {
-    fontSize: 100,
+    fontSize: 140,
     color: "black",
     width: 150,
     borderRadius: 5,
     alignSelf: "center",
     textAlign: "center",
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
     backgroundColor: "white",
     marginTop: 20,
   },
   subtitle: {
-    fontSize: 24,
+    paddingHorizontal: 5,
+    fontSize: 39,
     color: Colors.primary2,
     backgroundColor: "white",
     marginVertical: 20,
     borderRadius: 5,
     textAlign: "center",
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
   },
   nextBtnContainer: {
     backgroundColor: Colors.limeGreen,

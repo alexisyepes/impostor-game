@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
+import { GameContext } from "../context/PlayerContext";
 import { Text, View, Button, Modal } from "react-native";
 import { FontAwesome5, Ionicons, MaterialIcons } from "@expo/vector-icons";
 import styles from "../styles/categoryOptions";
@@ -11,13 +12,15 @@ import DeportesInfo from "../components/CategoryInfo/Deportes";
 import FrutasInfo from "../components/CategoryInfo/Frutas";
 
 const CategoryOptions = (props) => {
-  const [category, setCategory] = useState(props.category);
+  const gameContext = useContext(GameContext);
+  const [category, setCategory] = useState(gameContext.category);
   const [modalCategory, setModalCategory] = useState(false);
 
   const confirmCategoryAndStartGame = () => {
-    props.setCategory(category);
-    props.setScreenToSetupGameScreen();
-    props.setModalToStartGameVisible();
+    gameContext.setCategory(category);
+    props.backToSetupScreen();
+    // gameContext.setScreenToSetupGameScreen();
+    gameContext.setModalToStartGameVisible();
   };
 
   const toggleModal = (category) => {
@@ -41,22 +44,30 @@ const CategoryOptions = (props) => {
             onPress={() => toggleModal("comida")}
             style={styles.textUnderBtns}
           >
-            COMIDA
+            {gameContext.language === "english" ? "FOOD" : "COMIDA"}
           </Text>
         </View>
         <View style={styles.singleBtnContainerAnimal}>
           <FontAwesome5
-            onPress={() => toggleModal("animales")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "animals" : "animales"
+              )
+            }
             name="dog"
             backgroundColor={Colors.animalesBg}
             size={40}
             color="white"
           />
           <Text
-            onPress={() => toggleModal("animales")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "animals" : "animales"
+              )
+            }
             style={styles.textUnderBtns}
           >
-            ANIMALES
+            {gameContext.language === "english" ? "ANIMALS" : "ANIMALES"}
           </Text>
         </View>
       </View>
@@ -64,32 +75,48 @@ const CategoryOptions = (props) => {
       <View style={styles.buttonContainer}>
         <View style={styles.singleBtnContainerRopa}>
           <Ionicons
-            onPress={() => toggleModal("ropa")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "clothing" : "ropa"
+              )
+            }
             name="shirt"
             size={40}
             color="white"
             backgroundColor={Colors.ropaBg}
           />
           <Text
-            onPress={() => toggleModal("ropa")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "clothing" : "ropa"
+              )
+            }
             style={styles.textUnderBtns}
           >
-            ROPA
+            {gameContext.language === "english" ? "CLOTHING" : "ROPA"}
           </Text>
         </View>
         <View style={styles.singleBtnContainerLugares}>
           <Ionicons
-            onPress={() => toggleModal("países")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "countries" : "países"
+              )
+            }
             name="earth"
             size={40}
             color="white"
             backgroundColor={Colors.lugaresBg}
           />
           <Text
-            onPress={() => toggleModal("países")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "countries" : "países"
+              )
+            }
             style={styles.textUnderBtns}
           >
-            PAISES
+            {gameContext.language === "english" ? "COUNTRIES" : "PAISES"}
           </Text>
         </View>
       </View>
@@ -97,32 +124,48 @@ const CategoryOptions = (props) => {
       <View style={styles.buttonContainer}>
         <View style={styles.singleBtnContainerDeportes}>
           <MaterialIcons
-            onPress={() => toggleModal("deportes")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "sports" : "deportes"
+              )
+            }
             name="sports-soccer"
             size={40}
             color="white"
             backgroundColor={Colors.deportesBg}
           />
           <Text
-            onPress={() => toggleModal("deportes")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "sports" : "deportes"
+              )
+            }
             style={styles.textUnderBtns}
           >
-            DEPORTES
+            {gameContext.language === "english" ? "SPORTS" : "DEPORTES"}
           </Text>
         </View>
         <View style={styles.singleBtnContainerFrutas}>
           <FontAwesome5
             color="white"
             size={40}
-            onPress={() => toggleModal("frutas")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "fruits" : "frutas"
+              )
+            }
             name="apple-alt"
             backgroundColor={Colors.frutasBg}
           />
           <Text
-            onPress={() => toggleModal("frutas")}
+            onPress={() =>
+              toggleModal(
+                gameContext.language === "english" ? "fruits" : "frutas"
+              )
+            }
             style={styles.textUnderBtns}
           >
-            FRUTAS
+            {gameContext.language === "english" ? "FRUITS" : "FRUTAS"}
           </Text>
         </View>
       </View>
@@ -133,15 +176,15 @@ const CategoryOptions = (props) => {
             style={{
               ...styles.modalContainer,
               backgroundColor:
-                category === "animales"
+                category === "animales" || category === "animals"
                   ? Colors.animalesBg
-                  : category === "comida"
+                  : category === "comida" || category === "food"
                   ? Colors.comidaBg
-                  : category === "ropa"
+                  : category === "ropa" || category === "clothing"
                   ? Colors.ropaBg
-                  : category === "países"
+                  : category === "países" || category === "countries"
                   ? Colors.lugaresBg
-                  : category === "deportes"
+                  : category === "deportes" || category === "sports"
                   ? Colors.deportesBg
                   : Colors.frutasBg,
             }}
@@ -151,7 +194,7 @@ const CategoryOptions = (props) => {
                 onPress={() => setModalCategory(false)}
                 style={styles.closeBtn}
               >
-                Cerrar
+                {gameContext.language === "english" ? "Close" : "Cerrar"}
               </Text>
             </View>
             {category !== "" ? (
@@ -169,19 +212,21 @@ const CategoryOptions = (props) => {
                 <Button
                   onPress={confirmCategoryAndStartGame}
                   color={Colors.primary2}
-                  title="Confirmar"
+                  title={
+                    gameContext.language === "english" ? "Confirm" : "Confirmar"
+                  }
                 />
               </View>
             ) : null}
-            {category === "animales" ? (
+            {category === "animales" || category === "animals" ? (
               <AnimalesInfo />
-            ) : category === "comida" ? (
+            ) : category === "comida" || category === "food" ? (
               <ComidaInfo />
-            ) : category === "ropa" ? (
+            ) : category === "ropa" || category === "clothing" ? (
               <RopaInfo />
-            ) : category === "países" ? (
+            ) : category === "países" || category === "countries" ? (
               <LugaresInfo />
-            ) : category === "deportes" ? (
+            ) : category === "deportes" || category === "sports" ? (
               <DeportesInfo />
             ) : (
               <FrutasInfo />

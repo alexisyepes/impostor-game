@@ -9,7 +9,7 @@ export default [
   "Al jugador de tu izquierda, le gusta este deporte?",
   "Si un genio te convertiera en el mejor del mundo en este deporte, pero sin poder comer tu comida favorita, aceptarías?",
   "Podrías practicar este deporte sin usar los brazos?",
-  "Esta en tus top5 de deporte favoritos?",
+  "Esta en tus top 5 de deporte favoritos?",
   "De 1 a 10, qué tanto sabes de este deporte?",
   "El jugador de tu izquierda lo ha practicado alguna vez?",
   "Cuantas veces a la semana te gustaría practicarlo?",

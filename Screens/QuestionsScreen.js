@@ -20,7 +20,7 @@ import styles from "../styles/questionsScreen";
 const QuestionsScreen = (props) => {
   const gameContext = useContext(GameContext);
   const [startAsking, setStartAsking] = useState(false);
-  const [happyWithAnswer, setHappyWithAnswer] = useState(false);
+  // const [happyWithAnswer, setHappyWithAnswer] = useState(false);
   const [asker, setAsker] = useState({});
   const [answerer, setAnswerer] = useState({});
   const [noMoreQuestions, setNoMoreQuestions] = useState("");
@@ -55,6 +55,9 @@ const QuestionsScreen = (props) => {
       case "animales":
         questionsSetTo = QuestionsAnimales;
         break;
+      case "animals":
+        questionsSetTo = QuestionsAnimales;
+        break;
       case "comida":
         questionsSetTo = QuestionsComida;
         break;
@@ -75,7 +78,11 @@ const QuestionsScreen = (props) => {
     }
 
     setQuestionToAsk(
-      questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
+      gameContext.language === "english"
+        ? questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
+            .language.english
+        : questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
+            .language.spanish
     );
 
     return () => {
@@ -133,14 +140,14 @@ const QuestionsScreen = (props) => {
       (player) => player.key === answerer.key
     );
     answererToUpdate.wasAsked = true;
-    setHappyWithAnswer(!happyWithAnswer);
+    // setHappyWithAnswer(!happyWithAnswer);
 
     useForceUpdate();
   };
 
-  const setNextQuestionToShowButton = () => {
-    setHappyWithAnswer(!happyWithAnswer);
-  };
+  // const setNextQuestionToShowButton = () => {
+  //   setHappyWithAnswer(!happyWithAnswer);
+  // };
 
   const toggleModalToShowSummary = () => {
     setModalToShowSummary(!modalToShowSummary);
@@ -162,14 +169,15 @@ const QuestionsScreen = (props) => {
             <Text style={{ color: "white" }}>
               <Text style={{ color: "yellow", fontWeight: "700" }}>
                 {summaryObj.asker}
-              </Text>{" "}
-              preguntó a{" "}
+              </Text>
+              {gameContext.language === "english" ? " asked " : " preguntó a "}
               <Text style={{ color: Colors.limeGreen, fontWeight: "700" }}>
                 {summaryObj.answerer}
               </Text>
             </Text>
             <Text style={{ color: "white" }}>
-              Pregunta: {summaryObj.questionToAsk}
+              {gameContext.language === "english" ? "Question: " : "Pregunta: "}
+              {summaryObj.questionToAsk}
             </Text>
             <View
               style={{
@@ -190,7 +198,9 @@ const QuestionsScreen = (props) => {
             fontSize: 18,
           }}
         >
-          No se han hecho preguntas todavía
+          {gameContext.language === "english"
+            ? "No questions have been asked yet!"
+            : "No se han hecho preguntas todavía!"}
         </Text>
       </View>
     );
@@ -198,7 +208,7 @@ const QuestionsScreen = (props) => {
   return (
     <View style={styles.container}>
       {!startAsking ? (
-        <View style={{ marginVertical: 200 }}>
+        <View style={{ marginVertical: 180 }}>
           <Image
             style={{
               marginBottom: 20,
@@ -214,24 +224,28 @@ const QuestionsScreen = (props) => {
               <Text
                 style={{
                   color: "black",
-                  fontSize: 24,
-                  fontFamily: "nexaRust-Slab",
+                  fontSize: 30,
+                  fontFamily: "Abstract-Groovy",
                   padding: 5,
                   textAlign: "center",
                 }}
               >
-                EMPEZAR
+                {gameContext.language === "english" ? "START" : "EMPEZAR"}
               </Text>
             </View>
           </TouchableOpacity>
         </View>
       ) : (
-        <View style={styles.questionContainer}>
+        <View>
           {noMoreQuestions === "ready" ? (
             <View>
-              <Text style={styles.title}>Tiempo para debatir</Text>
+              <Text style={styles.title}>
+                {gameContext.language === "english"
+                  ? "Discussion time"
+                  : "Tiempo para debatir"}
+              </Text>
               <CountDown />
-              <TouchableOpacity onPress={gameContext.setScreenToVotingScreen}>
+              <TouchableOpacity onPress={props.goToVotingScreen}>
                 <View style={styles.nextBtnContainer}>
                   <Text
                     style={{
@@ -243,7 +257,9 @@ const QuestionsScreen = (props) => {
                       fontFamily: "nexaRust-Handmade",
                     }}
                   >
-                    Estamos listos para Votar
+                    {gameContext.language === "english"
+                      ? "We are ready to vote"
+                      : "Estamos listos para votar"}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -258,7 +274,9 @@ const QuestionsScreen = (props) => {
                       textAlign: "center",
                     }}
                   >
-                    Resumen de preguntas
+                    {gameContext.language === "english"
+                      ? "Questions Summary"
+                      : "Resumen de preguntas"}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -268,8 +286,12 @@ const QuestionsScreen = (props) => {
               <Text style={styles.names}>
                 {asker ? asker.name : "no hay nada en estado"}
               </Text>
-              <Text style={styles.namesAndQuestions}>le pregunta</Text>
-              <Text style={styles.namesAndQuestions}>a</Text>
+              <Text style={styles.namesAndQuestions}>
+                {gameContext.language === "english" ? "is" : "le pregunta"}
+              </Text>
+              <Text style={styles.namesAndQuestions}>
+                {gameContext.language === "english" ? "asking" : "a"}
+              </Text>
               <Text style={styles.names}>
                 {answerer ? answerer.name : "no hay nada en estado"}
               </Text>
@@ -285,40 +307,24 @@ const QuestionsScreen = (props) => {
               />
               <View style={styles.questionSubContainer}>
                 <Text style={styles.question}>{questionToAsk}</Text>
-                {!happyWithAnswer ? (
-                  <View style={{ marginTop: 10, alignSelf: "center" }}>
-                    <TouchableOpacity onPress={setNextQuestionToShowButton}>
-                      <View style={styles.btnContainer}>
-                        <Text
-                          style={{
-                            color: Colors.darkBlue,
-                            fontSize: 20,
-                            fontWeight: "bold",
-                            padding: 5,
-                          }}
-                        >
-                          Satisfechos con la respuesta?
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
+
+                <TouchableOpacity onPress={updatePlayersAskStatus}>
+                  <View style={styles.nextBtnContainer}>
+                    <Text
+                      style={{
+                        color: "black",
+                        fontSize: 20,
+                        fontFamily: "nexaRust-Sans",
+                        padding: 5,
+                        textAlign: "center",
+                      }}
+                    >
+                      {gameContext.language === "english"
+                        ? "NEXT"
+                        : "SIGUIENTE"}
+                    </Text>
                   </View>
-                ) : (
-                  <TouchableOpacity onPress={updatePlayersAskStatus}>
-                    <View style={styles.nextBtnContainer}>
-                      <Text
-                        style={{
-                          color: "black",
-                          fontSize: 20,
-                          fontFamily: "nexaRust-Sans",
-                          padding: 5,
-                          textAlign: "center",
-                        }}
-                      >
-                        SIGUIENTE
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                )}
+                </TouchableOpacity>
               </View>
               <TouchableOpacity onPress={toggleModalToShowSummary}>
                 <View style={styles.resumenPreguntasBtnContainer}>
@@ -331,7 +337,9 @@ const QuestionsScreen = (props) => {
                       textAlign: "center",
                     }}
                   >
-                    Resumen de preguntas
+                    {gameContext.language === "english"
+                      ? "Questions Summary"
+                      : "Resumen de preguntas"}
                   </Text>
                 </View>
               </TouchableOpacity>
@@ -347,11 +355,15 @@ const QuestionsScreen = (props) => {
         <ScrollView contentContainerStyle={styles.modalContainer}>
           <View style={styles.closeBtnContainer}>
             <Text onPress={toggleModalToShowSummary} style={styles.closeBtn}>
-              Cerrar
+              {gameContext.language === "english" ? "Close" : "Cerrar"}
             </Text>
           </View>
           <View style={styles.summaryContainer}>
-            <Text style={styles.summaryTitle}>Resumen de Preguntas</Text>
+            <Text style={styles.summaryTitle}>
+              {gameContext.language === "english"
+                ? "Questions Summary"
+                : "Resumen de preguntas"}
+            </Text>
             <View
               style={{
                 borderBottomColor: "white",

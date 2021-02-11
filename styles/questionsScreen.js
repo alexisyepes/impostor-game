@@ -4,11 +4,11 @@ import Colors from "../constants/colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
-    alignItems: "center",
-    padding: 20,
-    width: 800,
+    backgroundColor: Colors.backgroundDarkest,
+    // alignItems: "center",
+    // padding: 20,
     borderRadius: 15,
+    // justifyContent: "center",
   },
   btnContainer: {
     backgroundColor: Colors.lightBlue,
@@ -19,8 +19,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.limeGreen,
     borderRadius: 5,
     marginVertical: 15,
-    alignSelf: "center",
-    width: 150,
+    // alignSelf: "center",
   },
   resumenPreguntasBtnContainer: {
     backgroundColor: Colors.accent,
@@ -30,12 +29,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   questionContainer: {
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.backgroundDarkest,
     alignItems: "center",
-    paddingBottom: 30,
-    width: 380,
-    height: 650,
-    marginVertical: 5,
   },
   questionSubContainer: {
     backgroundColor: Colors.backgroundDarkest,
@@ -43,8 +38,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 10,
     borderRadius: 5,
-    width: 340,
-    // marginTop: 5,
     alignSelf: "center",
     justifyContent: "center",
     alignContent: "center",
@@ -64,12 +57,12 @@ const styles = StyleSheet.create({
   },
   title: {
     color: "yellow",
-    fontSize: 30,
-    width: 200,
+    fontSize: 34,
+    width: 250,
     textAlign: "center",
     alignSelf: "center",
     marginTop: 5,
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
   },
   question: {
     alignSelf: "center",
@@ -81,16 +74,14 @@ const styles = StyleSheet.create({
   },
   names: {
     color: "yellow",
-    fontSize: 28,
-    // fontWeight: "bold",
+    fontSize: 30,
     marginTop: 5,
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "Abstract-Groovy",
   },
   namesAndQuestions: {
-    fontFamily: "nexaRust-Slab",
+    fontFamily: "nexaRust-Handmade",
     color: "white",
     fontSize: 24,
-    // fontWeight: "bold",
     marginTop: 5,
   },
   modalContainer: {

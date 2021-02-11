@@ -4,13 +4,14 @@ import { GameContext } from "../context/PlayerContext";
 import Colors from "../constants/colors";
 import { AntDesign } from "@expo/vector-icons";
 
-const ResultsScreen = () => {
+const ResultsScreen = (props) => {
   const gameContext = useContext(GameContext);
   const [players, setPlayers] = useState(
     gameContext.players.sort((a, b) => {
       return b.totalScore - a.totalScore;
     })
   );
+  const [gameOver, setGameOver] = useState(false);
 
   useEffect(() => {
     gameContext.setPlayers(
@@ -25,8 +26,12 @@ const ResultsScreen = () => {
     );
 
     return () => {
+      if (gameOver) {
+        console.log("Game Over!");
+        return resetGame();
+      }
       console.log("cleanup");
-      console.log(theLiarArr.length);
+      // console.log(theLiarArr.length);
       gameContext.setPlayers(
         players.map(
           ({
@@ -56,24 +61,37 @@ const ResultsScreen = () => {
         )
       );
     };
-  }, []);
+  }, [gameOver]);
 
   const resetGame = () => {
-    gameContext.setPlayers([]);
+    setGameOver(true);
     gameContext.resetGame();
+    props.goToHomeScreen();
+  };
+
+  const playAgain = () => {
+    gameContext.playAgain();
+    props.goToSetupGameScreen();
+  };
+
+  const goHomeAndKeepData = () => {
+    gameContext.setScreenToHomeScreen();
+    props.goToHomeScreen();
   };
 
   return (
-    <ScrollView contentContainerStyle={{ marginVertical: 20 }}>
+    <ScrollView contentContainerStyle={{ marginVertical: 10 }}>
       <Text
         style={{
           color: "yellow",
-          fontSize: 20,
-          fontFamily: "nexaRust-Slab",
+          fontSize: 24,
+          fontFamily: "Abstract-Groovy",
           textAlign: "center",
         }}
       >
-        Tabla de Resultados
+        {gameContext.language === "english"
+          ? "Scoreboard"
+          : "Tabla de Resultados"}
       </Text>
       {players.map((player) => {
         return (
@@ -95,11 +113,11 @@ const ResultsScreen = () => {
               style={{
                 color: "black",
                 textAlign: "left",
-                fontSize: 20,
+                fontSize: 24,
                 backgroundColor: "white",
                 marginTop: 15,
                 borderRadius: 5,
-                fontFamily: "nexaRust-Slab",
+                fontFamily: "Abstract-Groovy",
               }}
             >
               {player.name}{" "}
@@ -108,11 +126,11 @@ const ResultsScreen = () => {
               style={{
                 color: "black",
                 textAlign: "center",
-                fontSize: 20,
+                fontSize: 24,
                 marginTop: 15,
                 borderRadius: 5,
                 marginLeft: 0,
-                fontFamily: "nexaRust-Slab",
+                fontFamily: "Abstract-Groovy",
               }}
             >
               {player.totalScore}
@@ -120,36 +138,56 @@ const ResultsScreen = () => {
           </View>
         );
       })}
-      <TouchableOpacity onPress={gameContext.playAgain}>
+      <TouchableOpacity onPress={playAgain}>
         <Text
           style={{
             color: "black",
-            fontFamily: "nexaRust-Slab",
+            fontFamily: "Abstract-Groovy",
             textAlign: "center",
-            fontSize: 18,
+            fontSize: 22,
             padding: 5,
             marginTop: 40,
             backgroundColor: Colors.limeGreen,
             borderRadius: 5,
           }}
         >
-          Continuar Jugando
+          {gameContext.language === "english"
+            ? "Continue playing"
+            : "Continuar Jugando"}
         </Text>
       </TouchableOpacity>
-      <TouchableOpacity onPress={gameContext.setScreenToHomeScreen}>
+      <TouchableOpacity onPress={goHomeAndKeepData}>
         <Text
           style={{
             color: "white",
-            fontFamily: "nexaRust-Slab",
+            fontFamily: "Abstract-Groovy",
             textAlign: "center",
-            fontSize: 18,
+            fontSize: 22,
+            marginTop: 40,
             padding: 5,
-            marginTop: 50,
             backgroundColor: Colors.comidaBg,
             borderRadius: 5,
           }}
         >
           <AntDesign name="home" size={30} color="white" />
+        </Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={resetGame}>
+        <Text
+          style={{
+            color: "white",
+            fontFamily: "Abstract-Groovy",
+            textAlign: "center",
+            fontSize: 22,
+            padding: 5,
+            marginTop: 10,
+            backgroundColor: Colors.delete,
+            borderRadius: 5,
+          }}
+        >
+          {gameContext.language === "english"
+            ? "Reset Game"
+            : "Reiniciar Juego"}
         </Text>
       </TouchableOpacity>
     </ScrollView>

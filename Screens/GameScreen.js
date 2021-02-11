@@ -2,7 +2,7 @@ import React, { useState, useEffect, useReducer, useContext } from "react";
 import {
   View,
   Text,
-  Button,
+  ScrollView,
   Image,
   Modal,
   TouchableOpacity,
@@ -14,16 +14,15 @@ import { Entypo } from "@expo/vector-icons";
 import styles from "../styles/gameScreen";
 
 const GameScreen = (props) => {
+  const gameContext = useContext(GameContext);
   const [revealHiddenTrue, setRevealHiddenTrue] = useState(false);
   const [playerToSeeSecret, setPlayerToSeeSecret] = useState({});
   const [updateComponent, setUpdateComponent] = useState(0);
   const [showQuestions, setShowQuestions] = useState(false);
   const [modalSecret, setModalSecret] = useState(false);
-  const gameContext = useContext(GameContext);
-  // const [showsQuestions, setShowsQuestions] = useState(false);
 
   useEffect(() => {
-    const filteredPlayers = props.players.filter(
+    const filteredPlayers = gameContext.players.filter(
       (player) => !player.hasSeenSecret
     );
     if (filteredPlayers.length === 0) {
@@ -31,10 +30,10 @@ const GameScreen = (props) => {
     } else {
       findPlayerRandomly();
     }
-  }, [props.players, updateComponent]);
+  }, [gameContext.players, updateComponent]);
 
   const findPlayerRandomly = () => {
-    const filteredPlayers = props.players.filter(
+    const filteredPlayers = gameContext.players.filter(
       (player) => !player.hasSeenSecret
     );
     let randomPlayer =
@@ -47,7 +46,7 @@ const GameScreen = (props) => {
   };
 
   const updatePlayerToChangeSecret = () => {
-    let playerToUpdate = props.players.find(
+    let playerToUpdate = gameContext.players.find(
       (player) => player.key === playerToSeeSecret.key
     );
 
@@ -64,10 +63,14 @@ const GameScreen = (props) => {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       {!showQuestions ? (
-        <View>
-          <Text style={styles.fontHeading}>Oculta la pantalla</Text>
+        <ScrollView>
+          <Text style={styles.fontHeading}>
+            {gameContext.language === "english"
+              ? "Hide this screen"
+              : "Oculta la pantalla"}
+          </Text>
           {
             <View style={styles.trueContainer} key={playerToSeeSecret.key}>
               <Image
@@ -80,7 +83,9 @@ const GameScreen = (props) => {
                 resizeMode="cover"
               />
               <Text style={styles.fontHeadingSecond}>
-                Haz click sobre el botón si tú eres
+                {gameContext.language === "english"
+                  ? "Select the green button if you are"
+                  : "Haz click sobre el boton si tu eres"}
               </Text>
               <View style={{ alignItems: "center" }}>
                 <Entypo
@@ -103,7 +108,9 @@ const GameScreen = (props) => {
                         padding: 5,
                       }}
                     >
-                      Mostrar Secreto
+                      {gameContext.language === "english"
+                        ? "Show secret"
+                        : "Mostrar Secreto"}
                     </Text>
                   </View>
                 </TouchableOpacity>
@@ -123,7 +130,10 @@ const GameScreen = (props) => {
                       }}
                     >
                       <Text style={styles.categoryTitle}>
-                        Categoría: {gameContext.category.toUpperCase()}
+                        {gameContext.language === "english"
+                          ? "Category: "
+                          : "Categoría: "}
+                        {gameContext.category.toUpperCase()}
                       </Text>
                     </View>
                     <View
@@ -133,25 +143,94 @@ const GameScreen = (props) => {
                       }}
                     >
                       <Text style={styles.categoryTitle}>
-                        Jugador: {playerToSeeSecret.name.toUpperCase()}
+                        {gameContext.language === "english"
+                          ? "Player: "
+                          : "Jugador: "}
+                        {playerToSeeSecret.name.toUpperCase()}
                       </Text>
                     </View>
-                    <Text style={styles.fontHeadingSecond}>
-                      <Text
-                        style={{ color: "yellow", fontFamily: "nexaRust-Slab" }}
-                      >
-                        {!playerToSeeSecret.isLiar
-                          ? props.hiddenTrue.toUpperCase()
-                          : "Tú eres el impostor, actúa como si supieras!"}
-                      </Text>
-                    </Text>
+                    <View>
+                      {playerToSeeSecret.isLiar ? (
+                        <View>
+                          <Image
+                            style={{
+                              alignSelf: "center",
+                              width: 105,
+                              height: 105,
+                            }}
+                            source={require("../assets/emoticonShh.png")}
+                          />
+                          <Text
+                            style={{
+                              color: "yellow",
+                              fontFamily: "Abstract-Groovy",
+                              fontSize: 26,
+                              width: 300,
+                              textAlign: "center",
+                              alignSelf: "center",
+                            }}
+                          >
+                            {gameContext.language === "english"
+                              ? "You are the Impostor, act as if you know what the secret is!"
+                              : "Tu eres el impostor, actua como si supieras!"}
+                          </Text>
+                        </View>
+                      ) : (
+                        <View>
+                          <Image
+                            style={{
+                              alignSelf: "center",
+                              width: 105,
+                              height: 105,
+                            }}
+                            source={require("../assets/emoticonShh.png")}
+                          />
+                          <Text
+                            style={{
+                              color: "white",
+                              fontFamily: "Abstract-Groovy",
+                              fontSize: 26,
+                              width: 300,
+                              textAlign: "center",
+                              alignSelf: "center",
+                              marginTop: 10,
+                            }}
+                          >
+                            {gameContext.language === "english"
+                              ? "The Secret is"
+                              : "El secreto es"}
+                            {"\n"}
+                            {"\n"}
+                            <View style={{ alignItems: "center" }}>
+                              <Entypo
+                                name="arrow-bold-down"
+                                size={32}
+                                color={Colors.lightBlue}
+                              />
+                            </View>
+                          </Text>
+                          <Text
+                            style={{
+                              color: "yellow",
+                              fontFamily: "Abstract-Groovy",
+                              fontSize: 26,
+                              width: 300,
+                              textAlign: "center",
+                              alignSelf: "center",
+                              marginTop: 10,
+                            }}
+                          >
+                            {gameContext.hiddenTrue.toUpperCase()}
+                          </Text>
+                        </View>
+                      )}
+                    </View>
                     <View
                       style={{
-                        width: 250,
                         alignSelf: "center",
                       }}
                     >
-                      <View style={{ marginTop: 10, alignSelf: "center" }}>
+                      <View style={{ marginTop: 10 }}>
                         <TouchableOpacity onPress={updatePlayerToChangeSecret}>
                           <View style={styles.btnContainerContinue}>
                             <Text
@@ -162,7 +241,9 @@ const GameScreen = (props) => {
                                 padding: 5,
                               }}
                             >
-                              Click para continuar
+                              {gameContext.language === "english"
+                                ? "Continue"
+                                : "Click para continuar"}
                             </Text>
                           </View>
                         </TouchableOpacity>
@@ -173,11 +254,15 @@ const GameScreen = (props) => {
               </Modal>
             </View>
           }
-        </View>
+        </ScrollView>
       ) : (
-        <QuestionsScreen />
+        <QuestionsScreen
+          goToVotingScreen={() =>
+            props.navigation.navigate({ routeName: "Voting" })
+          }
+        />
       )}
-    </View>
+    </ScrollView>
   );
 };
 

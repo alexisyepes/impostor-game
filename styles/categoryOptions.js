@@ -60,10 +60,10 @@ const styles = StyleSheet.create({
     flex: 0.49,
   },
   textUnderBtns: {
-    fontSize: 22,
+    fontSize: 26,
     color: "white",
-    // fontWeight: "700",
-    fontFamily: "nexaRust-Slab",
+    marginTop: 5,
+    fontFamily: "Abstract-Groovy",
   },
   buttons: {
     paddingVertical: 50,
