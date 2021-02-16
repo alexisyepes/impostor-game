@@ -37,11 +37,9 @@ const LiarOptions = (props) => {
   };
 
   useEffect(() => {
-    shuffleArray(possibleAnswers);
-
     if (initialTime > 0) {
       setTimeout(() => {
-        console.log("startTime, ", initialTime);
+        // console.log("startTime, ", initialTime);
         setInitialTime(initialTime - 1);
       }, 1000);
     }
@@ -106,6 +104,7 @@ const LiarOptions = (props) => {
           (answer) => answer !== randomAnswer
         );
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
+        shuffleArray(possibleAnswers);
       }
     }
 
@@ -138,13 +137,27 @@ const LiarOptions = (props) => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
-
-    if (gameContext.category === "frutas") {
-      const filteredArr = frutasAnswers.filter(
-        (answer) => answer !== gameContext.hiddenTrue
-      );
-      const randomAnswer =
-        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+    if (
+      gameContext.category === "frutas" ||
+      gameContext.category === "fruits"
+    ) {
+      let filteredArr;
+      let randomAnswer;
+      if (gameContext.language === "english") {
+        filteredArr = frutasAnswers.filter(
+          (answer) => answer.language.english !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .english;
+      } else {
+        filteredArr = frutasAnswers.filter(
+          (answer) => answer.language.spanish !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .spanish;
+      }
 
       if (possibleAnswers.length < 5) {
         const checkForDuplicates = possibleAnswers.filter(
@@ -168,12 +181,28 @@ const LiarOptions = (props) => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
-    if (gameContext.category === "ropa") {
-      const filteredArr = ropaAnswers.filter(
-        (answer) => answer !== gameContext.hiddenTrue
-      );
-      const randomAnswer =
-        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+
+    if (
+      gameContext.category === "ropa" ||
+      gameContext.category === "clothing"
+    ) {
+      let filteredArr;
+      let randomAnswer;
+      if (gameContext.language === "english") {
+        filteredArr = ropaAnswers.filter(
+          (answer) => answer.language.english !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .english;
+      } else {
+        filteredArr = ropaAnswers.filter(
+          (answer) => answer.language.spanish !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .spanish;
+      }
 
       if (possibleAnswers.length < 5) {
         const checkForDuplicates = possibleAnswers.filter(
@@ -182,7 +211,7 @@ const LiarOptions = (props) => {
         setPossibleAnswers([...checkForDuplicates, randomAnswer]);
       }
     }
-  }, [possibleAnswers, initialTime, startTimer, liarChoosing]);
+  }, [possibleAnswers, initialTime, startTimer]);
 
   const checkLiarAnswer = () => {
     setLiarChoosing(true);

@@ -58,6 +58,8 @@ const QuestionsScreen = (props) => {
         break;
       case "comida":
       case "food":
+      case "frutas":
+      case "fruits":
         questionsSetTo = QuestionsComida;
         break;
       case "ropa":
@@ -71,10 +73,6 @@ const QuestionsScreen = (props) => {
       case "deportes":
       case "sports":
         questionsSetTo = QuestionsDeportes;
-        break;
-      case "frutas":
-      case "fruits":
-        questionsSetTo = QuestionsComida;
         break;
       default:
         questionsSetTo = "comida";

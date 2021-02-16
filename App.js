@@ -9,7 +9,6 @@ import RopaOptions from "./constants/answers/ropa";
 import { GameContext } from "./context/PlayerContext";
 import * as Font from "expo-font";
 import AppLoading from "expo-app-loading";
-import LiarOptions from "./components/LiarOptions";
 import HomeNavigator from "./components/Menu/HomeNavigator";
 
 LogBox.ignoreAllLogs();
@@ -34,12 +33,11 @@ export default function App() {
   const [errMsg, setErrMsg] = useState("");
   const [modalToStartGameVisible, setModalToStartGameVisible] = useState(false);
   const [loadedFonts, setLoadedFonts] = useState(false);
-  const [updateComponent, setUpdateComponent] = useState(0);
   const [language, setLanguage] = useState("english");
 
   // const [_, forceUpdate] = useReducer((x) => x + 1, 0);
 
-  useEffect(() => {}, [players, LiarOptions]);
+  useEffect(() => {}, [players]);
 
   if (!loadedFonts) {
     return (
@@ -50,10 +48,6 @@ export default function App() {
       />
     );
   }
-
-  const useForceUpdate = () => {
-    setUpdateComponent(updateComponent + 1);
-  };
 
   const addPlayersToGame = (newPlayer) => {
     const newPlayerObj = {

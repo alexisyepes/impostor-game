@@ -33,41 +33,48 @@ export default function HomeScreen(props) {
 
       <View style={{ marginTop: 20, zIndex: 2 }}>
         <StartGameButton
+          bgColor={Colors.primary2}
           onPressProp={() => {
             props.navigation.navigate({ routeName: "Setup" });
           }}
         >
           {gameContext.language === "english" ? "Play" : "Jugar"}
         </StartGameButton>
-        <StartGameButton>
+        <StartGameButton bgColor={"orange"}>
           {gameContext.language === "english"
             ? "How to play"
             : "Como se juega?"}
         </StartGameButton>
         <StartGameButton
+          bgColor={Colors.comidaBg}
           onPressProp={() => setOpenLanguageOptions(!openLanguageOptions)}
         >
           {gameContext.language === "english" ? "Language" : "Idioma"}
         </StartGameButton>
         {openLanguageOptions ? (
           <View>
-            <Button
-              style={{ marginTop: 2 }}
-              title="English"
-              onPress={() => {
-                gameContext.setLanguage("english");
-                setOpenLanguageOptions(false);
-              }}
-              color="grey"
-            />
-            <Button
-              style={{ marginTop: 5 }}
-              title="Spanish"
-              onPress={() => {
-                gameContext.setLanguage("spanish");
-                setOpenLanguageOptions(false);
-              }}
-            />
+            <View>
+              <Button
+                style={{ marginTop: 2 }}
+                title="English"
+                onPress={() => {
+                  gameContext.setLanguage("english");
+                  setOpenLanguageOptions(false);
+                }}
+                color={Colors.darkBlue}
+              />
+            </View>
+            <View style={{ marginTop: 3 }}>
+              <Button
+                style={{ marginTop: 5 }}
+                title="Spanish"
+                onPress={() => {
+                  gameContext.setLanguage("spanish");
+                  setOpenLanguageOptions(false);
+                }}
+                color={Colors.darkBlue}
+              />
+            </View>
           </View>
         ) : null}
       </View>

@@ -5,7 +5,10 @@ import Colors from "../constants/colors";
 const MainButton = (props) => {
   return (
     <TouchableOpacity onPress={props.onPressProp}>
-      <View style={styles.button} onPress={props.onPressProp}>
+      <View
+        style={{ ...styles.button, backgroundColor: props.bgColor }}
+        onPress={props.onPressProp}
+      >
         <Text style={styles.textOnButton}>{props.children}</Text>
       </View>
     </TouchableOpacity>
@@ -14,7 +17,6 @@ const MainButton = (props) => {
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: Colors.primary2,
     paddingVertical: 12,
     paddingHorizontal: 30,
     borderRadius: 7,

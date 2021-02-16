@@ -17,7 +17,6 @@ import { Video } from "expo-av";
 const SetupGameScreen = (props) => {
   const gameContext = useContext(GameContext);
   const [enteredValue, setEnteredValue] = useState("");
-  const [showsQuestions, setShowsQuestions] = useState(false);
 
   useEffect(() => {
     console.log(props);

@@ -15,7 +15,7 @@ export default [
   {
     language: {
       spanish: "Cuanto tiempo duraría fresca?",
-      english: "How long would last outside the fridge?",
+      english: "How long would it last outside the fridge?",
     },
   },
   {
@@ -130,7 +130,7 @@ export default [
   {
     language: {
       spanish: "La llevarías a un paseo de campo?",
-      english: "Would you bring it to a picnic?",
+      english: "Would you bring it over to a picnic?",
     },
   },
   {

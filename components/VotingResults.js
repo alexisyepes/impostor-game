@@ -33,13 +33,12 @@ const VotingResults = (props) => {
     }
 
     if (initialTime === 0 && startTimer) {
-      console.log("done");
       setStartTimer(false);
       setInitialTime("");
       setShowLiar(true);
     }
 
-    console.log(gameContext.players);
+    // console.log(gameContext.players);
   }, [mostVoted, initialTime, startTimer]);
 
   const findTheMostVotedPlayer = () => {
@@ -67,7 +66,7 @@ const VotingResults = (props) => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       {!showVoteResults ? (
-        <View>
+        <View style={{ marginTop: 60 }}>
           <TouchableOpacity onPress={showVoteResultsHandler}>
             <View style={styles.nextBtnContainer}>
               <Text
@@ -106,7 +105,7 @@ const VotingResults = (props) => {
           ) : (
             <View>
               {showAnswerOptions ? (
-                <View>
+                <View style={{ marginTop: 40 }}>
                   <Text style={styles.title}>
                     {gameContext.language === "english"
                       ? "But the real Impostor is..."
