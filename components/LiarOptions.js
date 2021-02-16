@@ -1,12 +1,5 @@
 import React, { useContext, useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  Image,
-} from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Image } from "react-native";
 import { GameContext } from "../context/PlayerContext";
 import animalesAnswers from "../constants/answers/animales";
 import comidaAnswers from "../constants/answers/comida";
@@ -16,6 +9,7 @@ import lugaresAnswers from "../constants/answers/lugares";
 import ropaAnswers from "../constants/answers/ropa";
 import Colors from "../constants/colors";
 import ScreenResults from "../Screens/ResultsScreen";
+import styles from "../styles/liarOptions";
 
 const LiarOptions = (props) => {
   const gameContext = useContext(GameContext);
@@ -167,12 +161,27 @@ const LiarOptions = (props) => {
       }
     }
 
-    if (gameContext.category === "países") {
-      const filteredArr = lugaresAnswers.filter(
-        (answer) => answer !== gameContext.hiddenTrue
-      );
-      const randomAnswer =
-        filteredArr[Math.floor(Math.random() * filteredArr.length)];
+    if (
+      gameContext.category === "países" ||
+      gameContext.category === "countries"
+    ) {
+      let filteredArr;
+      let randomAnswer;
+      if (gameContext.language === "english") {
+        filteredArr = lugaresAnswers.filter(
+          (answer) => answer.language.english !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .english;
+      } else {
+        filteredArr = lugaresAnswers.filter(
+          (answer) => answer.language.spanish !== gameContext.hiddenTrue
+        );
+        randomAnswer =
+          filteredArr[Math.floor(Math.random() * filteredArr.length)].language
+            .spanish;
+      }
 
       if (possibleAnswers.length < 5) {
         const checkForDuplicates = possibleAnswers.filter(
@@ -342,77 +351,5 @@ const LiarOptions = (props) => {
     </ScrollView>
   );
 };
-
-const styles = StyleSheet.create({
-  title: {
-    color: "yellow",
-    textAlign: "center",
-    fontSize: 27,
-    fontFamily: "Abstract-Groovy",
-  },
-  confirmContainer: {
-    marginTop: 20,
-    backgroundColor: Colors.fog,
-    padding: 5,
-    borderRadius: 5,
-    borderColor: "white",
-    borderWidth: 3,
-    // alignItems: "center",
-  },
-  answers: {
-    color: "black",
-    textAlign: "center",
-    fontSize: 27,
-    backgroundColor: "white",
-    marginTop: 15,
-    borderRadius: 5,
-    fontFamily: "Abstract-Groovy",
-    // width: 300,
-  },
-  chosenAnswer: {
-    color: "black",
-    textAlign: "center",
-    fontSize: 27,
-    backgroundColor: "yellow",
-    marginTop: 15,
-    borderRadius: 5,
-    fontFamily: "Abstract-Groovy",
-    borderColor: "black",
-    borderWidth: 2,
-    padding: 5,
-    marginVertical: 20,
-  },
-  confirmBtn: {
-    color: "black",
-    textAlign: "center",
-    fontSize: 30,
-    backgroundColor: Colors.limeGreen,
-    marginTop: 5,
-    borderRadius: 5,
-    fontFamily: "Abstract-Groovy",
-    borderColor: "black",
-    borderWidth: 1,
-    // paddingHorizontal: 2,
-  },
-  trueRevealedContainer: {
-    // marginTop: 20,
-    paddingVertical: 20,
-  },
-  image: {
-    alignSelf: "center",
-    marginVertical: 20,
-  },
-  timer: {
-    fontSize: 140,
-    color: "black",
-    width: 150,
-    borderRadius: 5,
-    alignSelf: "center",
-    textAlign: "center",
-    fontFamily: "Abstract-Groovy",
-    backgroundColor: "white",
-    marginTop: 20,
-  },
-});
 
 export default LiarOptions;

@@ -2,8 +2,7 @@ export default [
   {
     language: {
       spanish: "De 1 a 10 (1 = Poco, 10 = Mucho), cuanto te gusta este animal?",
-      english:
-        "From 1 to 10, 1 being the least, and 10 the most, How much do you like this animal?",
+      english: "In a scale from 1 to 10, how much do you like this animal?",
     },
   },
   {
@@ -83,7 +82,7 @@ export default [
     language: {
       spanish:
         "Que marca o compañía conocida mundialmente tendría este animal como su logo?",
-      english: "Which known brand could have this animal in its logo?",
+      english: "Which known brand could have this animal on its logo?",
     },
   },
   {
@@ -113,7 +112,7 @@ export default [
   {
     language: {
       spanish: "Lo podrías entrenar?",
-      english: "Could you train it?",
+      english: "Could it be trained?",
     },
   },
   {
@@ -131,7 +130,7 @@ export default [
   {
     language: {
       spanish: "Dormirías a su lado sin temor a que te lastime?",
-      english: "Could you sleep by its side with no fear of being hurt?",
+      english: "Could you sleep by its side with no fear of getting hurt?",
     },
   },
   {

@@ -27,7 +27,7 @@ const Ropa = () => {
       <View style={{ padding: 10 }}>
         <Text style={styles.text}>
           {gameContext.language === "english"
-            ? "What piece of clothing or accessory is the mysterious item? A task that the Impostor will achieve only if he or she can convince the others, making them think the Impostor is someone else."
+            ? "What piece of clothing or accessory is the mysterious item? A task that the Impostor will achieve only if he or she can convince the others, by making them think the Impostor is someone else."
             : " Cual prenda de vestir o accesorio es el misterioso objeto? Una tarea que podrá lograr el impostor únicamente si puede convencer a los demás que Sí conoce el secreto."}
         </Text>
       </View>

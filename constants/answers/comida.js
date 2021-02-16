@@ -15,7 +15,7 @@ export default [
     language: { spanish: "ensalada de frutas", english: "fruit salad" },
   },
   {
-    language: { spanish: "palomitas de maíz", english: "popcorn" },
+    language: { spanish: "palomitas de maiz", english: "popcorn" },
   },
   {
     language: { spanish: "hamburguesa", english: "hamburguer" },
@@ -24,7 +24,7 @@ export default [
     language: { spanish: "perro caliente", english: "hot dog" },
   },
   {
-    language: { spanish: "pastel de cumpleaños", english: "birthday cake" },
+    language: { spanish: "PASTEL DE CUMPLEAÑOS", english: "birthday cake" },
   },
   {
     language: { spanish: "pastel de chocolate", english: "chocolate cake" },

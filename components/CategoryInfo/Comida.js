@@ -26,7 +26,7 @@ const Comida = () => {
       <View style={{ padding: 10 }}>
         <Text style={styles.text}>
           {gameContext.language === "english"
-            ? "In this category, the Impostor must gather clues from the other players, without letting them know, so he or she can find the truth that hides behind the mysterious secret.."
+            ? "In this category, the Impostor must gather clues from the other players, without letting them know, so he or she can find the truth that hides behind the mysterious secret..."
             : "El impostor tendrá que reunir pistas de los demás jugadores sin que ellos lo noten, para así adivinar qué comida se esconde tras el misterioso secreto."}
         </Text>
       </View>

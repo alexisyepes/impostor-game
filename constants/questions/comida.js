@@ -2,8 +2,7 @@ export default [
   {
     language: {
       spanish: "De 1 a 10, 1 = Poco, 10 = Mucho, cuanto te gusta?",
-      english:
-        "From 1 to 10, 1 being the least, and 10 the most, How much do you like it?",
+      english: "In a scale from 1 to 10, how much do you like it?",
     },
   },
   {
@@ -21,7 +20,7 @@ export default [
   {
     language: {
       spanish: "Invitarías a tu jefe a comer esto el día de su cumpleaños?",
-      english: "Would you invite your boss to eat it on his or her birthday?",
+      english: "Would you invite your boss to eat it on his/her birthday?",
     },
   },
   {
@@ -73,14 +72,14 @@ export default [
     language: {
       spanish: "Te sorprendería saber que alguien no la haya probado nunca?",
       english:
-        "Would you be surprised to know of someone who has never tried it before?",
+        "Would you be surprised to know someone who has never tried it before?",
     },
   },
   {
     language: {
       spanish: "Que tan sorprendido estarías al ver a alguien que no le guste?",
       english:
-        "How surprised would you be, to see someone who doesn't like it?",
+        "How surprised would you be, to know someone who doesn't like it?",
     },
   },
   {
@@ -88,7 +87,7 @@ export default [
       spanish:
         "Si la vendieran justo al frente de tu casa, que tan seguido la comerías?",
       english:
-        "If there was a restaurant serving it in front of your house, how often would you eat it?",
+        "If it was being sold in front of your house, how often would you eat it?",
     },
   },
   {
@@ -100,7 +99,7 @@ export default [
   {
     language: {
       spanish: "En que evento no la ofrecerías?",
-      english: "In which event wouldn't you offer it?",
+      english: "In which event you wouldn't offer it?",
     },
   },
   {
@@ -112,7 +111,7 @@ export default [
   {
     language: {
       spanish: "Que es lo que menos la complementa?",
-      english: "What does it Not accompany it well?",
+      english: "What does it not accompany it well?",
     },
   },
   {
@@ -158,7 +157,7 @@ export default [
   {
     language: {
       spanish: "Le pondrías helado de chocolate?",
-      english: "Would you add chocolate ice cream to it?",
+      english: "Would you put on chocolate ice cream?",
     },
   },
   {

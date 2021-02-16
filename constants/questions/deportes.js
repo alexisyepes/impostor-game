@@ -20,7 +20,7 @@ export default [
   {
     language: {
       spanish: "En qué país se practica más este deporte?",
-      english: "In which country is practiced the most?",
+      english: "In which country is it practiced the most?",
     },
   },
   {
@@ -60,7 +60,7 @@ export default [
       spanish:
         "Si un genio te convertiera en el mejor del mundo en este deporte, pero sin poder comer tu comida favorita, aceptarías?",
       english:
-        "A genie turns you into the best in this sport, but in exchange, you won't ever be able to eat your favorite food again?",
+        "A genie turns you into the best in this sport, but in exchange, you won't ever be able to eat your favorite food again, would you accept it?",
     },
   },
   {
@@ -135,7 +135,7 @@ export default [
   {
     language: {
       spanish: "Necesitas una pelota para practicar este deporte?",
-      english: "Is a ball needed in this sport?",
+      english: "Is a ball needed to play this sport?",
     },
   },
   {
@@ -153,7 +153,7 @@ export default [
   {
     language: {
       spanish: "Puedes practicar este deporte solo?",
-      english: "Can you practice this sport alone?",
+      english: "Can you practice this sport by yourself?",
     },
   },
   {
@@ -161,7 +161,7 @@ export default [
       spanish:
         "Si se juega en equipo, a cuales dos mejores jugadores presentes escogerías para formar parte de tu equipo?",
       english:
-        "If played in a team, which 2 best players would you call to join your team?",
+        "If played in a team, which 2 best players would you choose to join your team?",
     },
   },
   {
@@ -175,7 +175,7 @@ export default [
   {
     language: {
       spanish: "Lo practican más comunnmente las mujeres o los hombres?",
-      english: "Who practice it the most, men or women?",
+      english: "Who practices it the most, men or women?",
     },
   },
 ];
