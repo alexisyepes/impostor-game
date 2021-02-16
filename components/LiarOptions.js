@@ -373,7 +373,7 @@ const styles = StyleSheet.create({
     color: "black",
     textAlign: "center",
     fontSize: 27,
-    backgroundColor: Colors.warning,
+    backgroundColor: "yellow",
     marginTop: 15,
     borderRadius: 5,
     fontFamily: "Abstract-Groovy",

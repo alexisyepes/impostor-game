@@ -6,69 +6,66 @@ export default [
     language: { spanish: "PIÑA", english: "pineapple" },
   },
   {
-    language: { spanish: "papaya", english: "scarf" },
+    language: { spanish: "papaya", english: "papaya" },
   },
   {
-    language: { spanish: "banano", english: "hat" },
+    language: { spanish: "banano", english: "banana" },
   },
   {
-    language: { spanish: "naranja", english: "shorts" },
+    language: { spanish: "naranja", english: "orange" },
   },
   {
-    language: { spanish: "mandarina", english: "jean" },
+    language: { spanish: "mandarina", english: "tangerine" },
   },
   {
-    language: { spanish: "fresas", english: "jacket" },
+    language: { spanish: "fresas", english: "strawberry" },
   },
   {
-    language: { spanish: "uvas", english: "socks" },
+    language: { spanish: "uvas", english: "grapes" },
   },
   {
-    language: { spanish: "moras", english: "pajamas" },
+    language: { spanish: "moras", english: "blackberry" },
   },
   {
-    language: { spanish: "manzana", english: "shawl" },
+    language: { spanish: "manzana", english: "apple" },
   },
   {
-    language: { spanish: "limon", english: "shirt" },
+    language: { spanish: "limon", english: "lemon" },
   },
   {
-    language: { spanish: "lima", english: "t-shirt" },
+    language: { spanish: "lima", english: "lime" },
   },
   {
-    language: { spanish: "patilla o sandia", english: "skirt" },
+    language: { spanish: "patilla o sandia", english: "watermelon" },
   },
   {
-    language: { spanish: "mango", english: "dress" },
+    language: { spanish: "mango", english: "mango" },
   },
   {
-    language: { spanish: "pera", english: "vest" },
+    language: { spanish: "pera", english: "pear" },
   },
   {
-    language: { spanish: "cereza", english: "underwear" },
+    language: { spanish: "cereza", english: "cherry" },
   },
   {
-    language: { spanish: "melon", english: "boots" },
+    language: { spanish: "melon", english: "cantaloupe" },
   },
   {
-    language: { spanish: "kiwi", english: "suit" },
+    language: { spanish: "kiwi", english: "kiwi" },
   },
   {
-    language: { spanish: "guayaba", english: "bathrobe" },
+    language: { spanish: "guayaba", english: "guava" },
   },
   {
-    language: { spanish: "fruta de la pasion", english: "blouse" },
+    language: { spanish: "aguacate", english: "avocado" },
   },
   {
-    language: { spanish: "aguacate", english: "apron" },
+    language: { spanish: "ciruela", english: "plum" },
   },
   {
-    language: { spanish: "ciruela", english: "bowtie" },
+    language: { spanish: "maracuya", english: "passion fruit" },
   },
   {
-    language: { spanish: "maracuya", english: "tie" },
-  },
-  {
-    language: { spanish: "tomate", english: "trench coat" },
+    language: { spanish: "tomate", english: "tomato" },
   },
 ];

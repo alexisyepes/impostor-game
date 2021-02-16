@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginVertical: 10,
     alignItems: "center",
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: Colors.fog,
   },
 });
