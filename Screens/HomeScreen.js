@@ -9,10 +9,6 @@ export default function HomeScreen(props) {
   const gameContext = useContext(GameContext);
   const [openLanguageOptions, setOpenLanguageOptions] = useState(false);
 
-  useEffect(() => {
-    console.log(props);
-  }, []);
-
   return (
     <View style={styles.container}>
       <View style={{ flex: 1, justifyContent: "center" }}>
@@ -40,7 +36,12 @@ export default function HomeScreen(props) {
         >
           {gameContext.language === "english" ? "Play" : "Jugar"}
         </StartGameButton>
-        <StartGameButton bgColor={"orange"}>
+        <StartGameButton
+          onPressProp={() => {
+            props.navigation.navigate({ routeName: "HowToPlay" });
+          }}
+          bgColor={"orange"}
+        >
           {gameContext.language === "english"
             ? "How to play"
             : "Como se juega?"}

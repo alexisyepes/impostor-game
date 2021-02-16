@@ -6,6 +6,7 @@ import SetupGameScreen from "../../Screens/SetupGameScreen";
 import GameScreen from "../../Screens/GameScreen";
 import CategoryScreen from "../../Screens/CategoryScreen";
 import VotingScreen from "../../Screens/VotingScreen";
+import HowToPlayScreen from "../../Screens/HowToPlayScreen";
 // import { NavigationContainer } from "@react-navigation/native";
 
 const HomeNavigator = createStackNavigator(
@@ -15,6 +16,7 @@ const HomeNavigator = createStackNavigator(
     Game: GameScreen,
     Category: CategoryScreen,
     Voting: VotingScreen,
+    HowToPlay: HowToPlayScreen,
   },
   {
     headerMode: "none",
