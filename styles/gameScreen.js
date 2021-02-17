@@ -50,10 +50,11 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   categoryTitle: {
-    fontWeight: "bold",
+    // fontWeight: "bold",
     color: "white",
     fontSize: 22,
     textAlign: "center",
+    fontFamily: "Abstract-Groovy",
   },
   btnContainer: {
     backgroundColor: Colors.darkBlue,

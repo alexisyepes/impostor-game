@@ -1,9 +1,10 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import { GameContext } from "../context/PlayerContext";
 import { StyleSheet, Text, View, Button } from "react-native";
 import StartGameButton from "../components/StartGameButton";
 import Colors from "../constants/colors";
 import { Video } from "expo-av";
+import FadeInView from "../components/FadeInView";
 
 export default function HomeScreen(props) {
   const gameContext = useContext(GameContext);
@@ -11,7 +12,7 @@ export default function HomeScreen(props) {
 
   return (
     <View style={styles.container}>
-      <View style={{ flex: 1, justifyContent: "center" }}>
+      <View style={{ flex: 1, justifyContent: "center", borderRadius: 150 }}>
         <Video
           style={{
             zIndex: 1,
@@ -32,6 +33,7 @@ export default function HomeScreen(props) {
           bgColor={Colors.primary2}
           onPressProp={() => {
             props.navigation.navigate({ routeName: "Setup" });
+            setOpenLanguageOptions(false);
           }}
         >
           {gameContext.language === "english" ? "Play" : "Jugar"}
@@ -39,6 +41,7 @@ export default function HomeScreen(props) {
         <StartGameButton
           onPressProp={() => {
             props.navigation.navigate({ routeName: "HowToPlay" });
+            setOpenLanguageOptions(false);
           }}
           bgColor={"orange"}
         >
@@ -53,7 +56,7 @@ export default function HomeScreen(props) {
           {gameContext.language === "english" ? "Language" : "Idioma"}
         </StartGameButton>
         {openLanguageOptions ? (
-          <View>
+          <FadeInView duration={1000}>
             <View>
               <Button
                 style={{ marginTop: 2 }}
@@ -76,7 +79,7 @@ export default function HomeScreen(props) {
                 color={Colors.darkBlue}
               />
             </View>
-          </View>
+          </FadeInView>
         ) : null}
       </View>
     </View>

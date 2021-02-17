@@ -13,14 +13,13 @@ import { AntDesign, FontAwesome, Feather, Entypo } from "@expo/vector-icons";
 import styles from "../styles/setupGameScreen";
 import Colors from "../constants/colors";
 import { Video } from "expo-av";
+import FadeInView from "../components/FadeInView";
 
 const SetupGameScreen = (props) => {
   const gameContext = useContext(GameContext);
   const [enteredValue, setEnteredValue] = useState("");
 
-  useEffect(() => {
-    console.log(props);
-  }, [GameContext.players, GameContext.category]);
+  useEffect(() => {}, [GameContext.players, GameContext.category]);
 
   const nameInputHandler = (inputText) => {
     setEnteredValue(inputText);
@@ -38,20 +37,23 @@ const SetupGameScreen = (props) => {
 
   const playersToPlay = gameContext.players.length ? (
     <FlatList
+      style={styles.flatList}
       data={gameContext.players}
       renderItem={(itemData) => (
-        <View style={styles.playerContainer}>
-          <Text style={styles.playersNames}>
-            {itemData.item.name}
-            <TouchableOpacity
-              onPress={() => gameContext.deletePlayer(itemData.item.key)}
-            >
-              <View style={styles.deleteBtn}>
-                <FontAwesome name="trash" size={12} color="white" />
-              </View>
-            </TouchableOpacity>
-          </Text>
-        </View>
+        <FadeInView duration={500}>
+          <View style={styles.playerContainer}>
+            <Text style={styles.playersNames}>
+              {itemData.item.name}
+              <TouchableOpacity
+                onPress={() => gameContext.deletePlayer(itemData.item.key)}
+              >
+                <View style={styles.deleteBtn}>
+                  <FontAwesome name="trash" size={12} color="white" />
+                </View>
+              </TouchableOpacity>
+            </Text>
+          </View>
+        </FadeInView>
       )}
     />
   ) : (
@@ -68,6 +70,8 @@ const SetupGameScreen = (props) => {
           width: 300,
           height: 300,
           alignSelf: "center",
+          marginTop: 10,
+          borderRadius: 150,
         }}
         shouldPlay
         source={require("../assets/handMoving.mp4")}
@@ -91,7 +95,7 @@ const SetupGameScreen = (props) => {
       </TouchableOpacity>
       <Text style={styles.fontHeading}>
         {gameContext.language === "english" ? "Add Players" : "Añade jugadores"}
-        <Text style={{ fontFamily: "open-sans" }}> (</Text>max. 8
+        <Text style={{ fontFamily: "open-sans" }}> (</Text>max. 10
         <Text style={{ fontFamily: "open-sans" }}>)</Text>
       </Text>
       <View style={{ alignItems: "center" }}>

@@ -131,8 +131,8 @@ const GameScreen = (props) => {
                     >
                       <Text style={styles.categoryTitle}>
                         {gameContext.language === "english"
-                          ? "Category: "
-                          : "Categoría: "}
+                          ? "Category\n"
+                          : "Categoría\n"}
                         {gameContext.category.toUpperCase()}
                       </Text>
                     </View>
@@ -144,8 +144,8 @@ const GameScreen = (props) => {
                     >
                       <Text style={styles.categoryTitle}>
                         {gameContext.language === "english"
-                          ? "Player: "
-                          : "Jugador: "}
+                          ? "Player\n"
+                          : "Jugador\n"}
                         {playerToSeeSecret.name.toUpperCase()}
                       </Text>
                     </View>

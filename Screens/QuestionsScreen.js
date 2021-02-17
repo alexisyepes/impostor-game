@@ -158,11 +158,10 @@ const QuestionsScreen = (props) => {
     summary.length > 0 ? (
       summary.map((summaryObj) => {
         return (
-          <View
-            style={{
-              marginVertical: 2,
+          <ScrollView
+            contentContainerStyle={{
               borderRadius: 5,
-              padding: 10,
+              padding: 5,
               backgroundColor: Colors.backgroundDarkest,
             }}
             key={summaryObj.key}
@@ -186,7 +185,7 @@ const QuestionsScreen = (props) => {
                 borderBottomWidth: 1,
               }}
             />
-          </View>
+          </ScrollView>
         );
       })
     ) : (
@@ -359,7 +358,7 @@ const QuestionsScreen = (props) => {
               {gameContext.language === "english" ? "Close" : "Cerrar"}
             </Text>
           </View>
-          <View style={styles.summaryContainer}>
+          <ScrollView contentContainerStyle={styles.summaryContainer}>
             <Text style={styles.summaryTitle}>
               {gameContext.language === "english"
                 ? "Questions Summary"
@@ -373,7 +372,7 @@ const QuestionsScreen = (props) => {
               }}
             />
             {summaryOfQuestionsList}
-          </View>
+          </ScrollView>
         </ScrollView>
       </Modal>
     </View>

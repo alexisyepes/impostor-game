@@ -54,7 +54,7 @@ export default [
     language: { spanish: "canada", english: "canada" },
   },
   {
-    language: { spanish: "españa", english: "spain" },
+    language: { spanish: "ESPAÑA", english: "spain" },
   },
   {
     language: { spanish: "francia", english: "france" },

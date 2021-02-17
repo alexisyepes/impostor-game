@@ -1,5 +1,6 @@
 export default {
   backgroundDarkest: "black",
+  backgroundDarkTransparent: "rgba(0,0,0,0.38)",
   background: "#010f15",
   primary: "#304040",
   accent: "#5B7065",

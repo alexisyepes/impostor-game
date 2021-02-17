@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 40,
     paddingHorizontal: 10,
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.backgroundDarkest,
   },
   fontHeading: {
     color: Colors.fog,
@@ -14,13 +14,20 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontFamily: "nexaRust-Handmade",
   },
+  flatList: {
+    // height: 200,
+    padding: 5,
+    backgroundColor: Colors.limeGreen,
+    flexGrow: 0,
+    borderRadius: 5,
+  },
   playerContainer: {
-    marginTop: 10,
+    marginVertical: 2,
     backgroundColor: "white",
     borderRadius: 5,
     alignItems: "center",
-    borderColor: Colors.primary2,
-    borderWidth: 3,
+    borderColor: Colors.background,
+    borderWidth: 1,
   },
   playersNames: {
     fontFamily: "Abstract-Groovy",
@@ -34,7 +41,7 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 18,
     textAlign: "center",
-    marginTop: 5,
+    marginVertical: 5,
   },
   buttonMenu: {
     // backgroundColor: Colors.primary2,

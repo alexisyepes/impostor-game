@@ -64,8 +64,8 @@ export default function App() {
       votesReceived: 0,
       hasBeenLiarThisManyTimes: 0,
     };
-    if (players.length > 7) {
-      return setErrMsg("Máximo 8 Jugadores!");
+    if (players.length > 9) {
+      return setErrMsg("Máximo 10 Jugadores!");
     }
     setPlayers([...players, newPlayerObj]);
   };
@@ -159,6 +159,7 @@ export default function App() {
       }
     }
     setHiddenTrue(actualTrue);
+    setErrMsg("");
   };
 
   const setScreenToHomeScreen = () => {

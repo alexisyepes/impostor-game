@@ -127,8 +127,8 @@ const VotingScreen = (props) => {
                   }}
                 >
                   {gameContext.language === "english"
-                    ? "Who are you voting for?"
-                    : "Por quien votas?"}
+                    ? "Who do you think \nthe Impostor is?"
+                    : "Quien crees que \nes el Impostor?"}
                 </Text>
                 {gameContext.players.map((player) => {
                   return (

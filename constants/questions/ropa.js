@@ -60,7 +60,7 @@ export default [
   {
     language: {
       spanish: "Cuando fue la última vez que compraste uno?",
-      english: "When was the las time you bought it?",
+      english: "When was the last time you bought it?",
     },
   },
   {

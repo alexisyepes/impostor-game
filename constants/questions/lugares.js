@@ -112,13 +112,6 @@ export default [
   },
   {
     language: {
-      spanish: "De 1 a 10, qué tan comodo estarías usando esta prenda?",
-      english:
-        "In a scale from 1 to 10, how comfortable would you be wearing it?",
-    },
-  },
-  {
-    language: {
       spanish: "Ha caído nieve en la capital de este país?",
       english: "Has the capital of this country ever had snow before?",
     },

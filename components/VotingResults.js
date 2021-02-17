@@ -47,7 +47,9 @@ const VotingResults = (props) => {
         return prev.votesReceived > current.votesReceived
           ? prev
           : prev.votesReceived === current.votesReceived
-          ? "Es un empate"
+          ? gameContext.language === "english"
+            ? "It's a tie"
+            : "Es un empate"
           : current;
       })
     );
