@@ -28,7 +28,7 @@ const QuestionsScreen = (props) => {
 	// const [happyWithAnswer, setHappyWithAnswer] = useState(false);
 	const [asker, setAsker] = useState({});
 	const [answerer, setAnswerer] = useState({});
-	const [noMoreQuestions, setNoMoreQuestions] = useState("");
+	const [noMoreQuestions, setNoMoreQuestions] = useState(false);
 	const [questionToAsk, setQuestionToAsk] = useState("");
 	const [updateComponent, setUpdateComponent] = useState(0);
 	const [summary, setSummary] = useState([]);
@@ -55,7 +55,7 @@ const QuestionsScreen = (props) => {
 			} else if (lastCheckAnswerer) {
 				checkForAnswerer();
 			}
-			return setNoMoreQuestions("ready");
+			return setNoMoreQuestions(true);
 		}
 
 		//define category
@@ -140,6 +140,7 @@ const QuestionsScreen = (props) => {
 		};
 
 		setSummary([...summary, summaryOfQuestionsAndPlayers]);
+		gameContext.setQuestionsSummary([...summary, summaryOfQuestionsAndPlayers]);
 
 		let askerToUpdate = gameContext.players.find(
 			(player) => player.key === asker.key
@@ -257,7 +258,7 @@ const QuestionsScreen = (props) => {
 				) : (
 					// Show Countdown and button to start voting
 					<View>
-						{noMoreQuestions === "ready" ? (
+						{noMoreQuestions ? (
 							<View>
 								<Text style={styles.title}>
 									{gameContext.language === "english"

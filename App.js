@@ -29,7 +29,9 @@ export default function App() {
 	const [screenMode, setScreenMode] = useState("home");
 	const [category, setCategory] = useState("");
 	const [players, setPlayers] = useState([]);
+	const [questionsSummary, setQuestionsSummary] = useState([]);
 	const [hiddenTrue, setHiddenTrue] = useState("");
+	const [secretImg, setSecretImg] = useState("");
 	const [liar, setLiar] = useState("");
 	const [errMsg, setErrMsg] = useState("");
 	const [modalToStartGameVisible, setModalToStartGameVisible] = useState(false);
@@ -37,8 +39,6 @@ export default function App() {
 	const [language, setLanguage] = useState("english");
 
 	// const [_, forceUpdate] = useReducer((x) => x + 1, 0);
-
-	useEffect(() => {}, [players]);
 
 	if (!loadedFonts) {
 		return (
@@ -91,6 +91,7 @@ export default function App() {
 		theLiar.isLiar = true;
 		theLiar.hasBeenLiarThisManyTimes = theLiar.hasBeenLiarThisManyTimes + 1;
 		let actualTrue;
+		let image;
 		setLiar(theLiar);
 		if (category === "animales" || category === "animals") {
 			if (language === "english") {
@@ -102,6 +103,11 @@ export default function App() {
 					AnimalesOptions[Math.floor(Math.random() * AnimalesOptions.length)]
 						.language.spanish;
 			}
+			image = AnimalesOptions.find(
+				(animal) =>
+					animal.language.spanish === actualTrue ||
+					animal.language.english === actualTrue
+			).img;
 		}
 
 		if (category === "comida" || category === "food") {
@@ -114,6 +120,11 @@ export default function App() {
 					ComidaOptions[Math.floor(Math.random() * ComidaOptions.length)]
 						.language.spanish;
 			}
+			image = ComidaOptions.find(
+				(animal) =>
+					animal.language.spanish === actualTrue ||
+					animal.language.english === actualTrue
+			).img;
 		}
 		if (category === "deportes" || category === "sports") {
 			if (language === "english") {
@@ -159,6 +170,7 @@ export default function App() {
 						.spanish;
 			}
 		}
+		setSecretImg(image);
 		setHiddenTrue(actualTrue);
 		setErrMsg("");
 	};
@@ -234,14 +246,17 @@ export default function App() {
 	return (
 		<GameContext.Provider
 			value={{
+				questionsSummary,
 				screenMode,
 				category,
 				players,
 				hiddenTrue,
+				secretImg,
 				liar,
 				errMsg,
 				modalToStartGameVisible,
 				language,
+				setQuestionsSummary,
 				setLanguage,
 				resetGame,
 				setScreenToHomeScreen,

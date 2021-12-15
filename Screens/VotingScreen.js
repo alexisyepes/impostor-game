@@ -1,10 +1,19 @@
 import React, { useContext, useState, useEffect, useCallback } from "react";
-import { View, ScrollView, Text, Image, TouchableOpacity } from "react-native";
+import {
+	View,
+	ScrollView,
+	Text,
+	Image,
+	TouchableOpacity,
+	BackHandler,
+	Modal,
+} from "react-native";
 import { GameContext } from "../context/PlayerContext";
 import Colors from "../constants/colors";
-import { Entypo, Feather } from "@expo/vector-icons";
+import { Entypo, FontAwesome5 } from "@expo/vector-icons";
 import VotingResults from "../components/VotingResults";
 import styles from "../styles/votingScreen";
+import modalStyles from "../styles/questionsScreen";
 import {
 	ScrollIntoView, // enhanced View container
 	wrapScrollView, // simple wrapper, no config
@@ -30,7 +39,17 @@ const VotingScreen = (props) => {
 	const [updateComponent, setUpdateComponent] = useState(0);
 	const [errVoter, setErrVoter] = useState("");
 	const [results, setResults] = useState(false);
+	const [modalForQuestionsSummary, setModalForQuestionsSummary] =
+		useState(false);
 	const [mostVoted, setMostVoted] = useState("");
+
+	useEffect(() => {
+		const backHandler = BackHandler.addEventListener(
+			"hardwareBackPress",
+			() => true
+		);
+		return () => backHandler.remove();
+	}, []);
 
 	useEffect(() => {
 		findVoterRandomly();
@@ -92,6 +111,57 @@ const VotingScreen = (props) => {
 		setShowAllPlayers(false);
 		setErrVoter("");
 	};
+
+	const summaryOfQuestionsList =
+		gameContext.questionsSummary.length > 0 ? (
+			gameContext.questionsSummary.map((summaryObj) => {
+				return (
+					<ScrollView
+						contentContainerStyle={{
+							borderRadius: 5,
+							padding: 5,
+							backgroundColor: Colors.backgroundDarkest,
+						}}
+						key={summaryObj.key}
+					>
+						<Text style={{ color: "white" }}>
+							<Text style={{ color: "yellow", fontWeight: "700" }}>
+								{summaryObj.asker}
+							</Text>
+							{gameContext.language === "english" ? " asked " : " preguntó a "}
+							<Text style={{ color: Colors.limeGreen, fontWeight: "700" }}>
+								{summaryObj.answerer}
+							</Text>
+						</Text>
+						<Text style={{ color: "white" }}>
+							{gameContext.language === "english" ? "Question: " : "Pregunta: "}
+							{summaryObj.questionToAsk}
+						</Text>
+						<View
+							style={{
+								borderBottomColor: "white",
+								borderBottomWidth: 1,
+							}}
+						/>
+					</ScrollView>
+				);
+			})
+		) : (
+			<View>
+				<Text
+					style={{
+						color: "yellow",
+						textAlign: "center",
+						marginTop: 30,
+						fontSize: 18,
+					}}
+				>
+					{gameContext.language === "english"
+						? "No questions have been asked yet!"
+						: "No se han hecho preguntas todavía!"}
+				</Text>
+			</View>
+		);
 
 	return (
 		<ScrollView contentContainerStyle={styles.votingContainer}>
@@ -298,11 +368,73 @@ const VotingScreen = (props) => {
 									source={require("../assets/emoticonHappy.png")}
 									resizeMode="cover"
 								/>
+								<TouchableOpacity
+									onPress={() =>
+										setModalForQuestionsSummary(!modalForQuestionsSummary)
+									}
+								>
+									<View style={modalStyles.resumenPreguntasBtnContainer}>
+										<Text
+											style={{
+												color: "white",
+												fontSize: 14,
+												fontFamily: "nexaRust-Handmade",
+												padding: 5,
+												textAlign: "center",
+											}}
+										>
+											{gameContext.language === "english"
+												? "Questions Summary"
+												: "Resumen de preguntas"}
+											<Text>{"\n"}</Text>
+											<FontAwesome5
+												name="question-circle"
+												size={20}
+												color="white"
+											/>
+										</Text>
+									</View>
+								</TouchableOpacity>
 							</View>
 						)}
 					</ScrollView>
 				)}
 			</CustomScrollView>
+
+			{/* Modal to show summary of questions */}
+			<Modal
+				animationType="slide"
+				visible={modalForQuestionsSummary}
+				transparent={true}
+			>
+				<ScrollView contentContainerStyle={modalStyles.modalContainer}>
+					<View style={modalStyles.closeBtnContainer}>
+						<Text
+							onPress={() =>
+								setModalForQuestionsSummary(!modalForQuestionsSummary)
+							}
+							style={modalStyles.closeBtn}
+						>
+							{gameContext.language === "english" ? "Close" : "Cerrar"}
+						</Text>
+					</View>
+					<ScrollView contentContainerStyle={modalStyles.summaryContainer}>
+						<Text style={modalStyles.summaryTitle}>
+							{gameContext.language === "english"
+								? "Questions Summary"
+								: "Resumen de preguntas"}
+						</Text>
+						<View
+							style={{
+								borderBottomColor: "white",
+								borderBottomWidth: 1,
+								marginBottom: 5,
+							}}
+						/>
+						{summaryOfQuestionsList}
+					</ScrollView>
+				</ScrollView>
+			</Modal>
 		</ScrollView>
 	);
 };

@@ -31,11 +31,7 @@ const FakeQuestionsScreen = ({
 				<Text style={styles.names}>{question.answerer}</Text>
 				<Text style={styles.question}>{question.questionToAsk}</Text>
 				<Text>{"\n"}</Text>
-				<FontAwesome5
-					name="question-circle"
-					size={220}
-					color="rgb(39, 27, 72)"
-				/>
+				<FontAwesome5 name="question-circle" size={220} color="#1e5962" />
 			</View>
 		</>
 	);

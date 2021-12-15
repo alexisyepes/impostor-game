@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
+import { Text, View, StyleSheet, TouchableOpacity, Image } from "react-native";
 import Colors from "../constants/colors";
 
 const MainButton = (props) => {
@@ -10,6 +10,7 @@ const MainButton = (props) => {
 				onPress={props.onPressProp}
 			>
 				<Text style={styles.textOnButton}>{props.children}</Text>
+				{props.imagePath ? props.imagePath : null}
 			</View>
 		</TouchableOpacity>
 	);

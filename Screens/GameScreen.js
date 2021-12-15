@@ -7,6 +7,7 @@ import {
 	ImageBackground,
 	Modal,
 	TouchableOpacity,
+	BackHandler,
 } from "react-native";
 import Colors from "../constants/colors";
 import { GameContext } from "../context/PlayerContext";
@@ -22,6 +23,15 @@ const GameScreen = (props) => {
 	const [updateComponent, setUpdateComponent] = useState(0);
 	const [showQuestions, setShowQuestions] = useState(false);
 	const [modalSecret, setModalSecret] = useState(false);
+
+	useEffect(() => {
+		console.log("IMG: ", gameContext.secretImg);
+		const backHandler = BackHandler.addEventListener(
+			"hardwareBackPress",
+			() => true
+		);
+		return () => backHandler.remove();
+	}, []);
 
 	useEffect(() => {
 		const filteredPlayers = gameContext.players.filter(
@@ -220,7 +230,6 @@ const GameScreen = (props) => {
 																? "The Secret is"
 																: "El secreto es"}
 															{"\n"}
-															{"\n"}
 															<View style={{ alignItems: "center" }}>
 																<Entypo
 																	name="arrow-bold-down"
@@ -229,12 +238,23 @@ const GameScreen = (props) => {
 																/>
 															</View>
 														</Text>
+														<Image
+															style={{
+																marginTop: 0,
+																width: 140,
+																height: 100,
+																alignSelf: "center",
+																borderRadius: 3,
+															}}
+															source={{ uri: gameContext.secretImg }}
+															onError={() => console.log("No image")}
+														/>
 														<FadeInView duration={7000}>
 															<Text
 																style={{
 																	color: "yellow",
 																	fontFamily: "Abstract-Groovy",
-																	fontSize: 40,
+																	fontSize: 38,
 																	width: 300,
 																	textAlign: "center",
 																	alignSelf: "center",

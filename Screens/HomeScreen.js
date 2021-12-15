@@ -1,10 +1,18 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { GameContext } from "../context/PlayerContext";
-import { StyleSheet, Text, View, Button } from "react-native";
+import {
+	StyleSheet,
+	Text,
+	View,
+	Button,
+	Image,
+	TouchableOpacity,
+} from "react-native";
 import StartGameButton from "../components/StartGameButton";
 import Colors from "../constants/colors";
 import { Video } from "expo-av";
 import FadeInView from "../components/FadeInView";
+import { Entypo } from "@expo/vector-icons";
 
 export default function HomeScreen(props) {
 	const gameContext = useContext(GameContext);
@@ -55,30 +63,45 @@ export default function HomeScreen(props) {
 					onPressProp={() => setOpenLanguageOptions(!openLanguageOptions)}
 				>
 					{gameContext.language === "english" ? "Language" : "Idioma"}
+					{!openLanguageOptions ? (
+						<Entypo name="chevron-small-down" size={24} color="black" />
+					) : (
+						<Entypo name="chevron-small-up" size={24} color="black" />
+					)}
 				</StartGameButton>
 				{openLanguageOptions ? (
 					<FadeInView duration={1000}>
 						<View>
-							<Button
-								style={{ marginTop: 2 }}
-								title="English"
+							<TouchableOpacity
 								onPress={() => {
 									gameContext.setLanguage("english");
 									setOpenLanguageOptions(false);
 								}}
-								color={Colors.darkBlue}
-							/>
+								style={styles.buttonWrapper}
+							>
+								<Text>ENGLISH</Text>
+								<Image
+									style={styles.image}
+									source={require("../assets/uk.png")}
+									resizeMode="cover"
+								/>
+							</TouchableOpacity>
 						</View>
 						<View style={{ marginTop: 3 }}>
-							<Button
-								style={{ marginTop: 5 }}
-								title="Spanish"
+							<TouchableOpacity
 								onPress={() => {
 									gameContext.setLanguage("spanish");
 									setOpenLanguageOptions(false);
 								}}
-								color={Colors.darkBlue}
-							/>
+								style={styles.buttonWrapper}
+							>
+								<Text>SPANISH</Text>
+								<Image
+									style={styles.image}
+									source={require("../assets/spain.png")}
+									resizeMode="cover"
+								/>
+							</TouchableOpacity>
 						</View>
 					</FadeInView>
 				) : null}
@@ -109,6 +132,16 @@ const styles = StyleSheet.create({
 		textShadowRadius: 15,
 	},
 	image: {
-		marginBottom: 30,
+		marginLeft: 10,
+		width: 26,
+		height: 21,
+	},
+	buttonWrapper: {
+		borderRadius: 4,
+		backgroundColor: "beige",
+		height: 30,
+		flexDirection: "row",
+		alignItems: "center",
+		justifyContent: "center",
 	},
 });

@@ -6,6 +6,7 @@ import {
 	TouchableOpacity,
 	ScrollView,
 	Image,
+	BackHandler,
 } from "react-native";
 import Colors from "../constants/colors";
 import { GameContext } from "../context/PlayerContext";
@@ -20,6 +21,14 @@ const VotingResults = (props) => {
 
 	const [initialTime, setInitialTime] = useState("");
 	const [startTimer, setStartTimer] = useState(false);
+
+	useEffect(() => {
+		const backHandler = BackHandler.addEventListener(
+			"hardwareBackPress",
+			() => true
+		);
+		return () => backHandler.remove();
+	}, []);
 
 	useEffect(() => {
 		if (initialTime > 0) {

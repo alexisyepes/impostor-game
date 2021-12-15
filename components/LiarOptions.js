@@ -319,6 +319,16 @@ const LiarOptions = (props) => {
 									>
 										{gameContext.hiddenTrue}
 									</Text>
+									<Image
+										style={{
+											marginTop: 0,
+											width: 140,
+											height: 100,
+											alignSelf: "center",
+											borderRadius: 3,
+										}}
+										source={{ uri: gameContext.secretImg }}
+									/>
 									<TouchableOpacity onPress={() => setScreenResults(true)}>
 										<Text style={{ ...styles.confirmBtn, marginTop: 10 }}>
 											{gameContext.language === "english"

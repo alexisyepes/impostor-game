@@ -63,14 +63,14 @@ const SetupGameScreen = (props) => {
 					? "No players yet"
 					: " No hay Jugadores aun"}
 			</Text>
-
+			<Text>{"\n"}</Text>
 			<Video
 				style={{
 					zIndex: 0,
-					width: 300,
-					height: 300,
+					width: 220,
+					height: 220,
 					alignSelf: "center",
-					borderRadius: 150,
+					borderRadius: 10,
 				}}
 				shouldPlay
 				source={require("../assets/handMoving.mp4")}

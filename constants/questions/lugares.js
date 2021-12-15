@@ -2,13 +2,13 @@ export default [
 	{
 		language: {
 			spanish: "Alguna vez has estado en este país?",
-			english: "Have you ever been in this country?",
+			english: "Have you ever been to this country?",
 		},
 	},
 	{
 		language: {
 			spanish: "Necesitas visa para ir a este país?",
-			english: "Do you need a visa to get there?",
+			english: "Do you need a visa to visit this place?",
 		},
 	},
 	{
@@ -34,14 +34,14 @@ export default [
 	{
 		language: {
 			spanish: "Conoces a alguien que haya ido a este país?",
-			english: "Do you know someone who has been in this country?",
+			english: "Do you know someone who has been to this country before?",
 		},
 	},
 	{
 		language: {
 			spanish: "Si pudieras ir a este país, cuantas veces irías en un año?",
 			english:
-				"If you could go to this country, how many times a year would you go?",
+				"If you could visit this country at anytime, how many times a year would you go?",
 		},
 	},
 	{
@@ -62,13 +62,13 @@ export default [
 		language: {
 			spanish: "Durante cual estación te gustaría visitar este país?",
 			english:
-				"During which weather season you would like to travel to this country?",
+				"During which weather season you would prefer to travel to this country?",
 		},
 	},
 	{
 		language: {
 			spanish: "LLevarías un bebé a este país?",
-			english: "Would you bring a baby with you to this country?",
+			english: "Would you bring a baby along with you to this country?",
 		},
 	},
 	{
@@ -76,13 +76,13 @@ export default [
 			spanish:
 				"Si un genio te diera el poder de volar, cuantas veces irías a este país en un año?",
 			english:
-				"If you could fly, how many times a year you would travel to this country?",
+				"If you had the power to fly, how many times a year would you visit this country?",
 		},
 	},
 	{
 		language: {
 			spanish: "Este país tiene límites con algún océano?",
-			english: "Does this country limit with any ocean?",
+			english: "Does this country have borders with any ocean?",
 		},
 	},
 	{
@@ -101,20 +101,20 @@ export default [
 		language: {
 			spanish: "Menciona algo curioso que sepas de este país sin nombrarlo?",
 			english:
-				"Say an interesting fact about this country without mentioning it of course?",
+				"Say an interesting fact about this country without mentioning it, of course?",
 		},
 	},
 	{
 		language: {
 			spanish: "Tienes amigos que han vivido o viven en este país?",
 			english:
-				"Do you have any friend who currently lives or has lived in this country?",
+				"Do you have any friend who currently lives or has ever lived in this country?",
 		},
 	},
 	{
 		language: {
 			spanish: "Ha caído nieve en la capital de este país?",
-			english: "Has the capital of this country ever had snow before?",
+			english: "Has the capital of this country ever had any snow before?",
 		},
 	},
 	{
@@ -134,7 +134,7 @@ export default [
 		language: {
 			spanish:
 				"Han ocurrido desastres naturales en este país durante los últimos 3 años?",
-			english: "Have there been any natural disasters for the past 3 years?",
+			english: "Has there been any natural disasters in the past 3 years?",
 		},
 	},
 	{
@@ -146,7 +146,7 @@ export default [
 	{
 		language: {
 			spanish: "Que es lo que menos te gusta de este país?",
-			english: "What do you like the least about this country?",
+			english: "What is the least you like about this country?",
 		},
 	},
 	{
@@ -164,7 +164,7 @@ export default [
 	{
 		language: {
 			spanish: "Esta en tus top 5 países favoritos para conocer?",
-			english: "Is it positioned among your top 5 favorite countries to know?",
+			english: "Is it positioned among your top 5 favorite countries to visit?",
 		},
 	},
 	{
@@ -178,7 +178,8 @@ export default [
 	{
 		language: {
 			spanish: "Te gustaría ir tú solo a este país por un mes completo?",
-			english: "Would you like to be in this country for a month by yourself?",
+			english:
+				"Would you like to be in this country for a month just by yourself?",
 		},
 	},
 	{
