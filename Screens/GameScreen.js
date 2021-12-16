@@ -101,8 +101,8 @@ const GameScreen = (props) => {
 								<FadeInView duration={1500}>
 									<Text style={styles.fontHeadingSecond}>
 										{gameContext.language === "english"
-											? "Select the green button if you are"
-											: "Haz click sobre el boton si tu eres"}
+											? "Tap the green button if you are"
+											: "Toca el boton verde si tu eres"}
 									</Text>
 								</FadeInView>
 								<View style={{ alignItems: "center" }}>
@@ -129,7 +129,7 @@ const GameScreen = (props) => {
 												}}
 											>
 												{gameContext.language === "english"
-													? "Show secret"
+													? "Reveal secret"
 													: "Mostrar Secreto"}
 											</Text>
 										</View>

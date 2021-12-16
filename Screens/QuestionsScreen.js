@@ -392,29 +392,31 @@ const QuestionsScreen = (props) => {
 													</View>
 												</TouchableOpacity>
 											</View>
-											<TouchableOpacity onPress={toggleModalToShowSummary}>
-												<View style={styles.resumenPreguntasBtnContainer}>
-													<Text
-														style={{
-															color: "white",
-															fontSize: 14,
-															fontFamily: "nexaRust-Handmade",
-															padding: 5,
-															textAlign: "center",
-														}}
-													>
-														{gameContext.language === "english"
-															? "Questions Summary"
-															: "Resumen de preguntas"}
-														<Text>{"\n"}</Text>
-														<FontAwesome5
-															name="question-circle"
-															size={20}
-															color="white"
-														/>
-													</Text>
-												</View>
-											</TouchableOpacity>
+											{!gameContext.questionsSummary.length ? null : (
+												<TouchableOpacity onPress={toggleModalToShowSummary}>
+													<View style={styles.resumenPreguntasBtnContainer}>
+														<Text
+															style={{
+																color: "white",
+																fontSize: 14,
+																fontFamily: "nexaRust-Handmade",
+																padding: 5,
+																textAlign: "center",
+															}}
+														>
+															{gameContext.language === "english"
+																? "Questions Summary"
+																: "Resumen de preguntas"}
+															<Text>{"\n"}</Text>
+															<FontAwesome5
+																name="question-circle"
+																size={20}
+																color="white"
+															/>
+														</Text>
+													</View>
+												</TouchableOpacity>
+											)}
 										</ScrollView>
 									</>
 								)}

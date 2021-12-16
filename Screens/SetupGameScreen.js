@@ -149,7 +149,7 @@ const SetupGameScreen = (props) => {
 						<View style={styles.buttonSelectCategory}>
 							<Text style={styles.textOnButtonStartGame}>
 								{gameContext.language === "english"
-									? "SELECT CATEGORY"
+									? "CHOOSE CATEGORY"
 									: "SELECCIONAR CATEGORIA"}
 							</Text>
 						</View>

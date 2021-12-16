@@ -39,6 +39,9 @@ export default function App() {
 	const [language, setLanguage] = useState("english");
 
 	// const [_, forceUpdate] = useReducer((x) => x + 1, 0);
+	// useEffect(() => {
+	// 	console.log("PLAYERS: ", players);
+	// }, [players]);
 
 	if (!loadedFonts) {
 		return (
@@ -233,6 +236,7 @@ export default function App() {
 		);
 		setCategory("");
 		setLiar("");
+		setQuestionsSummary([]);
 	};
 
 	const deletePlayer = (playerIndex) => {

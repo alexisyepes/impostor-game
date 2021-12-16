@@ -14,7 +14,8 @@ export default [
 	{
 		language: {
 			spanish: "Cuanto tiempo duraría fresca?",
-			english: "How long would it last outside the fridge?",
+			english:
+				"How long would it last in an edible condition outside the fridge?",
 		},
 	},
 	{
@@ -87,7 +88,7 @@ export default [
 			spanish:
 				"Si la vendieran justo al frente de tu casa, que tan seguido la comerías?",
 			english:
-				"If it was being sold in front of your house, how often would you eat it?",
+				"If it were being sold in front of your house, how often would you eat it?",
 		},
 	},
 	{

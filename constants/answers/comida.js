@@ -1,7 +1,7 @@
 export default [
 	{
 		language: { spanish: "gelatina", english: "jelly" },
-		img: "https://res.cloudinary.com/bootcamp2019/image/upload/v1639502891/impostor-game/food/soup-6565426_640.jpg",
+		img: "https://res.cloudinary.com/bootcamp2019/image/upload/v1639506477/impostor-game/food/jam-3489306_640.jpg",
 	},
 	{
 		language: { spanish: "sopa de pollo", english: "chicken soup" },
