@@ -10,17 +10,17 @@ import HowToPlayScreen from "../../Screens/HowToPlayScreen";
 // import { NavigationContainer } from "@react-navigation/native";
 
 const HomeNavigator = createStackNavigator(
-  {
-    Home: HomeScreen,
-    Setup: SetupGameScreen,
-    Game: GameScreen,
-    Category: CategoryScreen,
-    Voting: VotingScreen,
-    HowToPlay: HowToPlayScreen,
-  },
-  {
-    headerMode: "none",
-  }
+	{
+		Home: HomeScreen,
+		Setup: SetupGameScreen,
+		Game: GameScreen,
+		Category: CategoryScreen,
+		Voting: VotingScreen,
+		HowToPlay: HowToPlayScreen,
+	},
+	{
+		headerMode: "none",
+	}
 );
 
 // const MainNavigator = createDrawerNavigator({

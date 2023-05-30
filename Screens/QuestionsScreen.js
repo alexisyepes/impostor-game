@@ -330,8 +330,8 @@ const QuestionsScreen = (props) => {
 													<FontAwesome5
 														name="angle-double-left"
 														size={35}
-														color="yellow"
-														backgroundColor={"yellow"}
+														color="white"
+														// backgroundColor={"yellow"}
 													/>
 												</TouchableHighlight>
 											)}

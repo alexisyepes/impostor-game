@@ -1,6 +1,13 @@
 import React, { useState, useReducer, useEffect } from "react";
-import { LogBox } from "react-native";
+import {
+	LogBox,
+	TouchableOpacity,
+	View,
+	Image,
+	StyleSheet,
+} from "react-native";
 import AnimalesOptions from "./constants/answers/animales";
+import Colors from "./constants/colors";
 import ComidaOptions from "./constants/answers/comida";
 import DeportesOptions from "./constants/answers/deportes";
 import FrutasOptions from "./constants/answers/frutas";
@@ -274,7 +281,61 @@ export default function App() {
 			}}
 		>
 			<StatusBar style="dark" />
-			<HomeNavigator />
+			<TouchableOpacity onPress={() => console.log("Clicked")}>
+				<View style={styles.flagsContainer}>
+					<TouchableOpacity
+						onPress={() => {
+							setLanguage("spanish");
+						}}
+						style={styles.buttonWrapper}
+					>
+						<Image
+							style={styles.image}
+							source={require("./assets/spain.png")}
+							resizeMode="cover"
+						/>
+					</TouchableOpacity>
+					<TouchableOpacity
+						onPress={() => {
+							setLanguage("english");
+							if (hiddenTrue) {
+								console.log(category);
+							}
+						}}
+						style={styles.buttonWrapper}
+					>
+						<Image
+							style={styles.image}
+							source={require("./assets/uk.png")}
+							resizeMode="cover"
+						/>
+					</TouchableOpacity>
+				</View>
+			</TouchableOpacity>
+			<View style={styles.container}>
+				<HomeNavigator />
+			</View>
 		</GameContext.Provider>
 	);
 }
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+		marginTop: 0,
+	},
+	flagsContainer: {
+		paddingTop: 5,
+		backgroundColor: Colors.background,
+		marginTop: 20,
+		paddingBottom: 0,
+		flexDirection: "row", // Display children in a row
+		alignItems: "center", // Align items vertically at the center
+		justifyContent: "center", // Align items horizontally at the center
+	},
+	image: {
+		width: 26,
+		height: 21,
+		marginLeft: 20,
+	},
+});

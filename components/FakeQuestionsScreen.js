@@ -15,8 +15,8 @@ const FakeQuestionsScreen = ({
 					<FontAwesome5
 						name="angle-double-right"
 						size={35}
-						color="yellow"
-						backgroundColor={"yellow"}
+						color="white"
+						// backgroundColor={"yellow"}
 					/>
 				</TouchableHighlight>
 			</View>

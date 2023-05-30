@@ -25,7 +25,6 @@ const GameScreen = (props) => {
 	const [modalSecret, setModalSecret] = useState(false);
 
 	useEffect(() => {
-		console.log("IMG: ", gameContext.secretImg);
 		const backHandler = BackHandler.addEventListener(
 			"hardwareBackPress",
 			() => true
