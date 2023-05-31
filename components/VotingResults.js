@@ -152,7 +152,10 @@ const VotingResults = (props) => {
 									<Text style={styles.subtitle}>
 										{typeof props.mostVoted === "object"
 											? props.mostVoted.name
-											: props.mostVoted}
+											: gameContext.language === "english" &&
+											  props.mostVoted === "It's a tie"
+											? props.mostVoted
+											: "Es un empate"}
 									</Text>
 									<Image
 										style={{

@@ -33,7 +33,9 @@ const ModalQuestionsSummary = () => {
 						</Text>
 						<Text style={{ color: "white" }}>
 							{gameContext.language === "english" ? "Question: " : "Pregunta: "}
-							{summaryObj.questionToAsk}
+							{gameContext.language === "english"
+								? summaryObj.questionToAsk.english
+								: summaryObj.questionToAsk.spanish}
 						</Text>
 						<View
 							style={{

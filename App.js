@@ -97,89 +97,51 @@ export default function App() {
 		);
 
 		let theLiar = theLiarArr[Math.floor(Math.random() * theLiarArr.length)];
-
 		theLiar.isLiar = true;
-		theLiar.hasBeenLiarThisManyTimes = theLiar.hasBeenLiarThisManyTimes + 1;
-		let actualTrue;
-		let image;
+		theLiar.hasBeenLiarThisManyTimes += 1;
+
 		setLiar(theLiar);
-		if (category === "animales" || category === "animals") {
-			if (language === "english") {
-				actualTrue =
-					AnimalesOptions[Math.floor(Math.random() * AnimalesOptions.length)]
-						.language.english;
-			} else {
-				actualTrue =
-					AnimalesOptions[Math.floor(Math.random() * AnimalesOptions.length)]
-						.language.spanish;
-			}
-			image = AnimalesOptions.find(
-				(animal) =>
-					animal.language.spanish === actualTrue ||
-					animal.language.english === actualTrue
-			).img;
+
+		let options = [];
+		switch (category) {
+			case "animales":
+			case "animals":
+				options = AnimalesOptions;
+				break;
+
+			case "comida":
+			case "food":
+				options = ComidaOptions;
+				break;
+
+			case "deportes":
+			case "sports":
+				options = DeportesOptions;
+				break;
+
+			case "frutas":
+			case "fruits":
+				options = FrutasOptions;
+				break;
+
+			case "países":
+			case "countries":
+				options = LugaresOptions;
+				break;
+
+			case "ropa":
+			case "clothing":
+				options = RopaOptions;
+				break;
+
+			default:
+				break;
 		}
 
-		if (category === "comida" || category === "food") {
-			if (language === "english") {
-				actualTrue =
-					ComidaOptions[Math.floor(Math.random() * ComidaOptions.length)]
-						.language.english;
-			} else {
-				actualTrue =
-					ComidaOptions[Math.floor(Math.random() * ComidaOptions.length)]
-						.language.spanish;
-			}
-			image = ComidaOptions.find(
-				(animal) =>
-					animal.language.spanish === actualTrue ||
-					animal.language.english === actualTrue
-			).img;
-		}
-		if (category === "deportes" || category === "sports") {
-			if (language === "english") {
-				actualTrue =
-					DeportesOptions[Math.floor(Math.random() * DeportesOptions.length)]
-						.language.english;
-			} else {
-				actualTrue =
-					DeportesOptions[Math.floor(Math.random() * DeportesOptions.length)]
-						.language.spanish;
-			}
-		}
-		if (category === "frutas" || category === "fruits") {
-			if (language === "english") {
-				actualTrue =
-					FrutasOptions[Math.floor(Math.random() * FrutasOptions.length)]
-						.language.english;
-			} else {
-				actualTrue =
-					FrutasOptions[Math.floor(Math.random() * FrutasOptions.length)]
-						.language.spanish;
-			}
-		}
-		if (category === "países" || category === "countries") {
-			if (language === "english") {
-				actualTrue =
-					LugaresOptions[Math.floor(Math.random() * LugaresOptions.length)]
-						.language.english;
-			} else {
-				actualTrue =
-					LugaresOptions[Math.floor(Math.random() * LugaresOptions.length)]
-						.language.spanish;
-			}
-		}
-		if (category === "ropa" || category === "clothing") {
-			if (language === "english") {
-				actualTrue =
-					RopaOptions[Math.floor(Math.random() * RopaOptions.length)].language
-						.english;
-			} else {
-				actualTrue =
-					RopaOptions[Math.floor(Math.random() * RopaOptions.length)].language
-						.spanish;
-			}
-		}
+		let randomIndex = Math.floor(Math.random() * options.length);
+		let actualTrue = options[randomIndex].language[language];
+		let image = options[randomIndex].img;
+
 		setSecretImg(image);
 		setHiddenTrue(actualTrue);
 		setErrMsg("");
@@ -254,6 +216,53 @@ export default function App() {
 		setErrMsg("");
 	};
 
+	const languageSwitchHandler = (language, gameCategory, hiddenSecret) => {
+		let options = [];
+
+		switch (gameCategory) {
+			case "countries":
+			case "países":
+				options = LugaresOptions;
+				break;
+
+			case "sports":
+			case "deportes":
+				options = DeportesOptions;
+				break;
+
+			case "fruits":
+			case "frutas":
+				options = FrutasOptions;
+				break;
+
+			case "clothing":
+			case "ropa":
+				options = RopaOptions;
+				break;
+
+			case "food":
+			case "comida":
+				options = ComidaOptions;
+				break;
+
+			case "animals":
+			case "animales":
+				options = AnimalesOptions;
+				break;
+
+			default:
+				break;
+		}
+
+		const hiddenTrueObj = options.find(
+			(item) =>
+				item.language.english.includes(hiddenSecret) ||
+				item.language.spanish.includes(hiddenSecret)
+		);
+
+		setHiddenTrue(hiddenTrueObj.language[language]);
+	};
+
 	return (
 		<GameContext.Provider
 			value={{
@@ -286,6 +295,9 @@ export default function App() {
 					<TouchableOpacity
 						onPress={() => {
 							setLanguage("spanish");
+							if (hiddenTrue) {
+								languageSwitchHandler("spanish", category, hiddenTrue);
+							}
 						}}
 						style={styles.buttonWrapper}
 					>
@@ -299,7 +311,7 @@ export default function App() {
 						onPress={() => {
 							setLanguage("english");
 							if (hiddenTrue) {
-								console.log(category);
+								languageSwitchHandler("english", category, hiddenTrue);
 							}
 						}}
 						style={styles.buttonWrapper}

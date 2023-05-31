@@ -87,11 +87,12 @@ const QuestionsScreen = (props) => {
 		}
 
 		setQuestionToAsk(
-			gameContext.language === "english"
-				? questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
-						.language.english
-				: questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
-						.language.spanish
+			questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)].language
+			// gameContext.language === "english"
+			// 	? questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
+			// 			.language.english
+			// 	: questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
+			// 			.language.spanish
 		);
 
 		return () => {
@@ -171,7 +172,7 @@ const QuestionsScreen = (props) => {
 
 	const summaryOfQuestionsList =
 		summary.length > 0 ? (
-			summary.map((summaryObj) => {
+			summary.map((summaryObj, index) => {
 				return (
 					<ScrollView
 						contentContainerStyle={{
@@ -179,7 +180,7 @@ const QuestionsScreen = (props) => {
 							padding: 5,
 							backgroundColor: Colors.backgroundDarkest,
 						}}
-						key={summaryObj.key}
+						key={index}
 					>
 						<Text style={{ color: "white" }}>
 							<Text style={{ color: "yellow", fontWeight: "700" }}>
@@ -192,7 +193,9 @@ const QuestionsScreen = (props) => {
 						</Text>
 						<Text style={{ color: "white" }}>
 							{gameContext.language === "english" ? "Question: " : "Pregunta: "}
-							{summaryObj.questionToAsk}
+							{gameContext.language === "english"
+								? summaryObj.questionToAsk.english
+								: summaryObj.questionToAsk.spanish}
 						</Text>
 						<View
 							style={{
@@ -368,7 +371,11 @@ const QuestionsScreen = (props) => {
 												resizeMode="cover"
 											/>
 											<View style={styles.questionSubContainer}>
-												<Text style={styles.question}>{questionToAsk}</Text>
+												<Text style={styles.question}>
+													{gameContext.language === "english"
+														? questionToAsk.english
+														: questionToAsk.spanish}
+												</Text>
 
 												{/* Button to go to the next question */}
 												<TouchableOpacity onPress={updatePlayersAskStatus}>

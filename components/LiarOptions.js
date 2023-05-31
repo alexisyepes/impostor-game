@@ -11,10 +11,30 @@ import Colors from "../constants/colors";
 import ScreenResults from "../Screens/ResultsScreen";
 import styles from "../styles/liarOptions";
 
+const categoryMappings = {
+	animales: animalesAnswers,
+	animals: animalesAnswers,
+	comida: comidaAnswers,
+	food: comidaAnswers,
+	deportes: deportesAnswers,
+	sports: deportesAnswers,
+	frutas: frutasAnswers,
+	fruits: frutasAnswers,
+	países: lugaresAnswers,
+	countries: lugaresAnswers,
+	ropa: ropaAnswers,
+	clothing: ropaAnswers,
+};
+
 const LiarOptions = (props) => {
 	const gameContext = useContext(GameContext);
+	const categoryOptions = categoryMappings[gameContext.category];
 	const [possibleAnswers, setPossibleAnswers] = useState([
-		gameContext.hiddenTrue,
+		categoryOptions.find(
+			(item) =>
+				item.language.english.includes(gameContext.hiddenTrue) ||
+				item.language.spanish.includes(gameContext.hiddenTrue)
+		).language,
 	]);
 	const [chosenAnswer, setChosenAnswer] = useState("");
 	const [liarChoosing, setLiarChoosing] = useState(false);
@@ -33,191 +53,29 @@ const LiarOptions = (props) => {
 	useEffect(() => {
 		if (initialTime > 0) {
 			setTimeout(() => {
-				// console.log("startTime, ", initialTime);
 				setInitialTime(initialTime - 1);
 			}, 1000);
-		}
-
-		if (initialTime === 0) {
+		} else if (initialTime === 0) {
 			setStartTimer(false);
 			setInitialTime("");
 			setShowFinalSecret(true);
 		}
 
-		if (
-			gameContext.category === "animales" ||
-			gameContext.category === "animals"
-		) {
-			let filteredArr;
-			let randomAnswer;
-			if (gameContext.language === "english") {
-				filteredArr = animalesAnswers.filter(
-					(answer) => answer.language.english !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.english;
-			} else {
-				filteredArr = animalesAnswers.filter(
-					(answer) => answer.language.spanish !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.spanish;
-			}
+		if (categoryOptions) {
+			let filteredArr = categoryOptions.filter(
+				(answer) =>
+					answer.language.english !== gameContext.hiddenTrue ||
+					answer.language.spanish !== gameContext.hiddenTrue
+			);
+			let randomAnswers =
+				filteredArr[Math.floor(Math.random() * filteredArr.length)].language;
 
 			if (possibleAnswers.length < 5) {
 				const checkForDuplicates = possibleAnswers.filter(
-					(answer) => answer !== randomAnswer
+					(answer) => answer !== randomAnswers
 				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswer]);
-			}
-		}
-
-		if (gameContext.category === "comida" || gameContext.category === "food") {
-			let filteredArr;
-			let randomAnswer;
-			if (gameContext.language === "english") {
-				filteredArr = comidaAnswers.filter(
-					(answer) => answer.language.english !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.english;
-			} else {
-				filteredArr = comidaAnswers.filter(
-					(answer) => answer.language.spanish !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.spanish;
-			}
-
-			if (possibleAnswers.length < 5) {
-				const checkForDuplicates = possibleAnswers.filter(
-					(answer) => answer !== randomAnswer
-				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswer]);
+				setPossibleAnswers([...checkForDuplicates, randomAnswers]);
 				shuffleArray(possibleAnswers);
-			}
-		}
-
-		if (
-			gameContext.category === "deportes" ||
-			gameContext.category === "sports"
-		) {
-			let filteredArr;
-			let randomAnswer;
-			if (gameContext.language === "english") {
-				filteredArr = deportesAnswers.filter(
-					(answer) => answer.language.english !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.english;
-			} else {
-				filteredArr = deportesAnswers.filter(
-					(answer) => answer.language.spanish !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.spanish;
-			}
-
-			if (possibleAnswers.length < 5) {
-				const checkForDuplicates = possibleAnswers.filter(
-					(answer) => answer !== randomAnswer
-				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswer]);
-			}
-		}
-		if (
-			gameContext.category === "frutas" ||
-			gameContext.category === "fruits"
-		) {
-			let filteredArr;
-			let randomAnswer;
-			if (gameContext.language === "english") {
-				filteredArr = frutasAnswers.filter(
-					(answer) => answer.language.english !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.english;
-			} else {
-				filteredArr = frutasAnswers.filter(
-					(answer) => answer.language.spanish !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.spanish;
-			}
-
-			if (possibleAnswers.length < 5) {
-				const checkForDuplicates = possibleAnswers.filter(
-					(answer) => answer !== randomAnswer
-				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswer]);
-			}
-		}
-
-		if (
-			gameContext.category === "países" ||
-			gameContext.category === "countries"
-		) {
-			let filteredArr;
-			let randomAnswer;
-			if (gameContext.language === "english") {
-				filteredArr = lugaresAnswers.filter(
-					(answer) => answer.language.english !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.english;
-			} else {
-				filteredArr = lugaresAnswers.filter(
-					(answer) => answer.language.spanish !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.spanish;
-			}
-
-			if (possibleAnswers.length < 5) {
-				const checkForDuplicates = possibleAnswers.filter(
-					(answer) => answer !== randomAnswer
-				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswer]);
-			}
-		}
-
-		if (
-			gameContext.category === "ropa" ||
-			gameContext.category === "clothing"
-		) {
-			let filteredArr;
-			let randomAnswer;
-			if (gameContext.language === "english") {
-				filteredArr = ropaAnswers.filter(
-					(answer) => answer.language.english !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.english;
-			} else {
-				filteredArr = ropaAnswers.filter(
-					(answer) => answer.language.spanish !== gameContext.hiddenTrue
-				);
-				randomAnswer =
-					filteredArr[Math.floor(Math.random() * filteredArr.length)].language
-						.spanish;
-			}
-
-			if (possibleAnswers.length < 5) {
-				const checkForDuplicates = possibleAnswers.filter(
-					(answer) => answer !== randomAnswer
-				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswer]);
 			}
 		}
 	}, [possibleAnswers, initialTime, startTimer]);
@@ -228,7 +86,10 @@ const LiarOptions = (props) => {
 		setStartTimer(true);
 		let findLiar = gameContext.players.find((player) => player.isLiar);
 
-		if (chosenAnswer === gameContext.hiddenTrue) {
+		if (
+			chosenAnswer.english === gameContext.hiddenTrue ||
+			chosenAnswer.spanish === gameContext.hiddenTrue
+		) {
 			findLiar.score = findLiar.score + 50;
 			findLiar.totalScore = findLiar.totalScore + 50;
 		} else {
@@ -250,23 +111,33 @@ const LiarOptions = (props) => {
 							: "Que crees que era?"}
 					</Text>
 					<ScrollView contentContainerStyle={{ marginBottom: 30 }}>
-						{possibleAnswers.map((answer, index) => {
-							return (
-								<TouchableOpacity
-									onPress={() => setChosenAnswer(answer)}
-									key={index}
-								>
-									<Text style={styles.answers}>{answer}</Text>
-								</TouchableOpacity>
-							);
-						})}
+						{possibleAnswers.length
+							? possibleAnswers.map((answer, index) => {
+									return (
+										<TouchableOpacity
+											onPress={() => setChosenAnswer(answer)}
+											key={index}
+										>
+											<Text style={styles.answers}>
+												{answer
+													? gameContext.language === "english"
+														? answer.english
+														: answer.spanish
+													: ""}
+											</Text>
+										</TouchableOpacity>
+									);
+							  })
+							: null}
 						{chosenAnswer ? (
 							<ScrollView contentContainerStyle={styles.confirmContainer}>
 								<Text style={styles.chosenAnswer}>
 									{gameContext.language === "english"
 										? "Do you choose\n"
 										: "Escoges "}
-									{chosenAnswer + "?"}
+									{gameContext.language === "english"
+										? chosenAnswer.english
+										: chosenAnswer.spanish + "?"}
 								</Text>
 								<TouchableOpacity onPress={checkLiarAnswer}>
 									<Text style={styles.confirmBtn}>
@@ -351,7 +222,11 @@ const LiarOptions = (props) => {
 											? " thinks the\nsecret is..."
 											: " cree que es..."}
 									</Text>
-									<Text style={styles.chosenAnswer}>{chosenAnswer}</Text>
+									<Text style={styles.chosenAnswer}>
+										{gameContext.language === "english"
+											? chosenAnswer.english
+											: chosenAnswer.spanish}
+									</Text>
 									<Text style={styles.timer}>{initialTime}</Text>
 								</View>
 							)}
