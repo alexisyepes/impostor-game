@@ -40,6 +40,10 @@ const VotingScreen = (props) => {
 	const findVoterRandomly = () => {
 		const votersArr = gameContext.players.filter((player) => !player.voted);
 		if (votersArr.length === 0) {
+			const liar = gameContext.players.find(player => player.isLiar)
+			if(liar && liar.votesReceived === 0) {
+				liar.totalScore = liar.score + 50
+			}
 			findTheMostVotedPlayer();
 			return setResults(true);
 		}

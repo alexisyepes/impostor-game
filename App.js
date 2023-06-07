@@ -178,6 +178,7 @@ export default function App() {
 	};
 
 	const playAgain = () => {
+		console.log("play again function")
 		setPlayers(
 			players.map(
 				({

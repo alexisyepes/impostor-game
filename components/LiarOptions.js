@@ -30,12 +30,15 @@ const LiarOptions = (props) => {
 	const gameContext = useContext(GameContext);
 	const categoryOptions = categoryMappings[gameContext.category];
 	const [possibleAnswers, setPossibleAnswers] = useState([
-		categoryOptions.find(
+		categoryOptions && categoryOptions.find(
 			(item) =>
 				item.language.english.includes(gameContext.hiddenTrue) ||
 				item.language.spanish.includes(gameContext.hiddenTrue)
 		).language,
 	]);
+	useEffect(() => {
+		console.log("category options", categoryOptions)
+	}, [categoryOptions])
 	const [chosenAnswer, setChosenAnswer] = useState("");
 	const [liarChoosing, setLiarChoosing] = useState(false);
 	const [showFinalSecret, setShowFinalSecret] = useState(false);
