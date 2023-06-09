@@ -1,194 +1,153 @@
-export default [
-	{
+export default [{
 		language: {
-			spanish: "De 1 a 10, 1 = Poco, 10 = Mucho, cuanto te gusta?",
-			english: "On a scale from 1 to 10, how much do you like it?",
+			spanish: "En una escala del 1 al 10, siendo 1 = Poco y 10 = Mucho, ¿cuánto te gusta?",
+			english: "On a scale from 1 to 10, with 1 being not much and 10 being a lot, how much do you like it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Cuantas veces al día la comerías?",
+			spanish: "¿Cuántas veces al día lo comerías?",
 			english: "How many times a day would you eat it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Cuanto tiempo duraría fresca?",
-			english:
-				"How long would it last in an edible condition outside the fridge?",
+			spanish: "¿Cuánto tiempo duraría fresco/a fuera del refrigerador?",
+			english: "How long would it stay fresh outside the fridge?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Invitarías a tu jefe a comer esto el día de su cumpleaños?",
-			english: "Would you invite your boss to eat it on his/her birthday?",
+			spanish: "¿Invitarías a tu jefe a comerlo en su cumpleaños?",
+			english: "Would you invite your boss to eat it on their birthday?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "A los niños menores de 5 años les gusta?",
+			spanish: "¿A los niños menores de 5 años les gusta?",
 			english: "Do kids under 5 like it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Se la darías a tu mascota?",
+			spanish: "¿Se lo darías a tu mascota?",
 			english: "Would you give it to your pet?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Al jugador de tu derecha, que tanto le gusta?",
+			spanish: "¿Cuánto le gusta al jugador de tu derecha?",
 			english: "How much does the player on your right like it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Al jugador de tu izquierda, que tanto le gusta?",
+			spanish: "¿Cuánto le gusta al jugador de tu izquierda?",
 			english: "How much does the player on your left like it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Alguna vez tú o alguien en tu casa la ha usado para algún plato en particular?",
-			english:
-				"Have you or anyone at home ever used it for a particular recipe?",
+			spanish: "¿Alguna vez tú o alguien en tu casa lo ha usado en alguna receta en particular?",
+			english: "Have you or anyone at home ever used it for a particular recipe?",
+		},
+	}, {
+		language: {
+			spanish: "¿Qué tan molesto sería para ti no poder volver a comer esto?",
+			english: "How much would it bother you to never be able to eat it again?",
+		},
+	}, {
+		language: {
+			spanish: "¿Conoces a alguien a quien no le guste?",
+			english: "Do you know someone who doesn't like it?",
+		},
+	}, {
+		language: {
+			spanish: "¿Te sorprendería saber que alguien nunca lo ha probado?",
+			english: "Would you be surprised to know someone who has never tried it?",
+		},
+	}, {
+		language: {
+			spanish: "¿Qué tan sorprendido estarías al ver a alguien que no le guste?",
+			english: "How surprised would you be to see someone who doesn't like it?",
+		},
+	}, {
+		language: {
+			spanish: "Si lo vendieran justo en frente de tu casa, ¿con qué frecuencia lo comerías?",
+			english: "If it were sold right in front of your house, how often would you eat it?",
+		},
+	}, {
+		language: {
+			spanish: "¿Cuántos puedes apilar uno encima de otro?",
+			english: "How many can you stack on top of each other?",
+		},
+	}, {
+		language: {
+			spanish: "¿En qué evento no lo ofrecerías?",
+			english: "In which event wouldn't you offer it?",
+		},
+	}, {
+		language: {
+			spanish: "¿Con qué combina muy bien?",
+			english: "What does it go really well with?",
 		},
 	},
 	{
 		language: {
-			spanish: "Que tanto te molestaría que no pudieras comer esto?",
-			english:
-				"How much would you hate the fact of never being able to eat it again?",
+			spanish: "¿Qué es lo que menos lo complementa?",
+			english: "What doesn't complement it well?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Conoces a alguien a quien no le guste?",
-			english: "Do you know someone who hates it?",
+			spanish: "¿Lo acompañarías con dulce de leche (arequipe)?",
+			english: "Would you accompany it with caramel (dulce de leche)?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Te sorprendería saber que alguien no la haya probado nunca?",
-			english:
-				"Would you be surprised to know someone who has never tried it before?",
+			spanish: "¿Qué tan emocionado/a estás por comerlo sin sal?",
+			english: "How excited are you to eat it without salt?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Que tan sorprendido estarías al ver a alguien que no le guste?",
-			english:
-				"How surprised would you be, to know someone who doesn't like it?",
+			spanish: "¿Lo llevarías a un paseo de campo?",
+			english: "Would you bring it to a picnic?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si la vendieran justo al frente de tu casa, que tan seguido la comerías?",
-			english:
-				"If it were being sold in front of your house, how often would you eat it?",
-		},
-	},
-	{
-		language: {
-			spanish: "Cuantos puedes poner uno encima de otro?",
-			english: "How many can you stack?",
-		},
-	},
-	{
-		language: {
-			spanish: "En que evento no la ofrecerías?",
-			english: "In which event you wouldn't offer it?",
-		},
-	},
-	{
-		language: {
-			spanish: "Que lo complementa muy bien?",
-			english: "What does it go well with it?",
-		},
-	},
-	{
-		language: {
-			spanish: "Que es lo que menos la complementa?",
-			english: "What does not accompany it well?",
-		},
-	},
-	{
-		language: {
-			spanish: "La complementarías con dulce de leche (arequipe)?",
-			english: "Would you accompany it with candy of milk?",
-		},
-	},
-	{
-		language: {
-			spanish: "Con cuanto gusto te la comerías sin sal?",
-			english: "How excited are you to eat it with no salt?",
-		},
-	},
-	{
-		language: {
-			spanish: "La llevarías a un paseo de campo?",
-			english: "Would you bring it over to a picnic?",
-		},
-	},
-	{
-		language: {
-			spanish: "Cuando fue la última vez que la comiste?",
+			spanish: "¿Cuándo fue la última vez que lo comiste?",
 			english: "When was the last time you ate it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si estuvieran a punto de sorprenderte llevandola a tu boca, lograrías esconderla facilmente?",
-			english:
-				"If you were about to be caught putting it in your mouth, could you hide it easily?",
+			spanish: "Si estuvieran a punto de sorprenderte llevándolo a tu boca, ¿podrías esconderlo fácilmente?",
+			english: "If you were about to be caught putting it in your mouth, could you hide it easily?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si un genio te diera el poder de volar por un día a cambio de no poder volver a comerla nunca más, lo aceptarías?",
-			english:
-				"A genie grants you the power to fly for a day, but in exchange, you will never be able to eat it again; would you accept it?",
+			spanish: "Si un genio te concediera el poder de volar por un día, pero a cambio no pudieras volver a comerlo nunca más, ¿lo aceptarías?",
+			english: "If a genie granted you the power to fly for a day, but in exchange, you could never eat it again, would you accept it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Le pondrías helado de chocolate?",
-			english: "Would you put on chocolate ice cream?",
+			spanish: "¿Le pondrías helado de chocolate?",
+			english: "Would you put chocolate ice cream on it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Normalmente, se come caliente? o Frío?",
-			english: "Is it normally served cold or hot?",
+			spanish: "¿Se come normalmente caliente o frío?",
+			english: "Is it normally served hot or cold?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "La agregarías a tu pastel de cumpleaños?",
+			spanish: "¿Lo añadirías a tu pastel de cumpleaños?",
 			english: "Would you add it to your birthday cake?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Sabe bien con ají (picante)?",
-			english: "Does it taste well with spicy sauce?",
+			spanish: "¿Sabe bien con ají (picante)?",
+			english: "Does it taste good with spicy sauce?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Se puede calentar en un horno microondas?",
+			spanish: "¿Se puede calentar en el microondas?",
 			english: "Can it be heated in a microwave?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Te daría vergüenza comer esto en un ascensor?",
+			spanish: "¿Te daría vergüenza comerlo en un ascensor?",
 			english: "Would you be embarrassed to eat it in an elevator?",
 		},
-	},
+	}
 ];

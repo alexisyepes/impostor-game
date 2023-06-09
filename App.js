@@ -76,7 +76,7 @@ export default function App() {
 			hasBeenLiarThisManyTimes: 0,
 		};
 		if (players.length > 9) {
-			return setErrMsg("Máximo 10 Jugadores!");
+			return setErrMsg(language === "english" ? "10 PLAYERS MAXIMUM" : "MAXIMO 10 JUGADORES");
 		}
 		setPlayers([...players, newPlayerObj]);
 	};
@@ -178,7 +178,6 @@ export default function App() {
 	};
 
 	const playAgain = () => {
-		console.log("play again function")
 		setPlayers(
 			players.map(
 				({
@@ -261,7 +260,7 @@ export default function App() {
 				item.language.spanish.includes(hiddenSecret)
 		);
 
-		setHiddenTrue(hiddenTrueObj.language[language]);
+		setHiddenTrue(hiddenTrueObj && hiddenTrueObj.language[language]);
 	};
 
 	return (
@@ -339,7 +338,7 @@ const styles = StyleSheet.create({
 	},
 	flagsContainer: {
 		paddingTop: 5,
-		backgroundColor: Colors.background,
+		backgroundColor: Colors.backgroundDarkest,
 		marginTop: 20,
 		paddingBottom: 0,
 		flexDirection: "row", // Display children in a row

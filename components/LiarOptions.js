@@ -36,9 +36,7 @@ const LiarOptions = (props) => {
 				item.language.spanish.includes(gameContext.hiddenTrue)
 		).language,
 	]);
-	useEffect(() => {
-		console.log("category options", categoryOptions)
-	}, [categoryOptions])
+	
 	const [chosenAnswer, setChosenAnswer] = useState("");
 	const [liarChoosing, setLiarChoosing] = useState(false);
 	const [showFinalSecret, setShowFinalSecret] = useState(false);

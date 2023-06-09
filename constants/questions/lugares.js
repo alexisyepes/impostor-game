@@ -1,192 +1,148 @@
-export default [
-	{
+export default [{
 		language: {
-			spanish: "Alguna vez has estado en este país?",
+			spanish: "¿Alguna vez has estado en este país?",
 			english: "Have you ever been to this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Necesitas visa para ir a este país?",
-			english: "Do you need a visa to visit this place?",
+			spanish: "¿Necesitas visa para ir a este país?",
+			english: "Do you need a visa to visit this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Entiendes el idioma que se habla en este país?",
-			english: "Can you speak this country's official languge?",
+			spanish: "¿Entiendes el idioma que se habla en este país?",
+			english: "Can you understand the language spoken in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "De 1 a 10, que tanto te gustaría ir a este país?",
-			english:
-				"On a scale from 1 to 10, how much would you like to travel to his country?",
+			spanish: "¿De 1 a 10, qué tanto te gustaría ir a este país?",
+			english: "On a scale from 1 to 10, how much would you like to travel to this country?",
 		},
-	},
-
-	{
+	}, {
 		language: {
-			spanish: "Tardarías más de 5 horas por aire en llegar a este país?",
+			spanish: "¿Tardarías más de 5 horas por aire en llegar a este país?",
 			english: "Would it take you more than 5 hours to fly to this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Conoces a alguien que haya ido a este país?",
+			spanish: "¿Conoces a alguien que haya ido a este país?",
 			english: "Do you know someone who has been to this country before?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Si pudieras ir a este país, cuantas veces irías en un año?",
-			english:
-				"If you could visit this country at anytime, how many times a year would you go?",
+			spanish: "¿Si pudieras ir a este país, cuántas veces irías en un año?",
+			english: "If you could visit this country, how many times a year would you go?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"De 1 a 10, qué tanto te gustaría ir durante tus próximas vacaciones?",
-			english:
-				"On a scale from 1 to 10, how much you would like to travel there for a vacation?",
+			spanish: "¿De 1 a 10, qué tanto te gustaría ir durante tus próximas vacaciones?",
+			english: "On a scale from 1 to 10, how much would you like to travel there for your next vacation?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Existen las 4 estaciones en este país?",
-			english: "Are there 4 weather seasons in this country?",
+			spanish: "¿Existen las 4 estaciones en este país?",
+			english: "Are there four seasons in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Durante cual estación te gustaría visitar este país?",
-			english:
-				"During which weather season you would prefer to travel to this country?",
+			spanish: "¿Durante qué estación del año te gustaría visitar este país?",
+			english: "During which season would you prefer to visit this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "LLevarías un bebé a este país?",
-			english: "Would you bring a baby along with you to this country?",
+			spanish: "¿Llevarías un bebé a este país?",
+			english: "Would you bring a baby to this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si un genio te diera el poder de volar, cuantas veces irías a este país en un año?",
-			english:
-				"If you had the power to fly, how many times a year would you visit this country?",
+			spanish: "¿Si un genio te diera el poder de volar, cuántas veces irías a este país en un año?",
+			english: "If a genie gave you the power to fly, how many times a year would you visit this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Este país tiene límites con algún océano?",
+			spanish: "¿Este país tiene límites con algún océano?",
 			english: "Does this country have borders with any ocean?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "El oso pardo vive naturalmente en este país?",
+			spanish: "¿El oso pardo vive naturalmente en este país?",
 			english: "Does the Brown bear exist naturally in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Hay playas en este país?",
+			spanish: "¿Hay playas en este país?",
 			english: "Are there any beaches in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Menciona algo curioso que sepas de este país sin nombrarlo?",
-			english:
-				"Say an interesting fact about this country without mentioning it, of course?",
+			spanish: "¿Menciona algo curioso que sepas de este país sin nombrarlo?",
+			english: "Mention an interesting fact about this country without naming it?",
+		},
+	}, {
+		language: {
+			spanish: "¿Tienes amigos que han vivido o viven en este país?",
+			english: "Do you have any friends who have lived or currently live in this country?",
 		},
 	},
 	{
 		language: {
-			spanish: "Tienes amigos que han vivido o viven en este país?",
-			english:
-				"Do you have any friend who currently lives or has ever lived in this country?",
-		},
-	},
-	{
-		language: {
-			spanish: "Ha caído nieve en la capital de este país?",
+			spanish: "¿Ha caído nieve en la capital de este país?",
 			english: "Has the capital of this country ever had any snow before?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Te gustaría haber nacido en este país?",
+			spanish: "¿Te gustaría haber nacido en este país?",
 			english: "Would you have loved the idea of being born in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "De 1 a 10, qué tanto sabes de este país?",
-			english:
-				"On a scale from 1 to 10, how much do you know about this country?",
+			spanish: "¿De 1 a 10, qué tanto sabes de este país?",
+			english: "On a scale from 1 to 10, how much do you know about this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Han ocurrido desastres naturales en este país durante los últimos 3 años?",
-			english: "Has there been any natural disasters in the past 3 years?",
+			spanish: "¿Han ocurrido desastres naturales en este país durante los últimos 3 años?",
+			english: "Have there been any natural disasters in this country in the past 3 years?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Que te llama más la atención de este país?",
-			english: "What does it catch your attention the most about this country?",
+			spanish: "¿Qué te llama más la atención de este país?",
+			english: "What catches your attention the most about this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Que es lo que menos te gusta de este país?",
-			english: "What is the least you like about this country?",
+			spanish: "¿Qué es lo que menos te gusta de este país?",
+			english: "What do you like the least about this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Conoces alguna celebridad que haya nacido en este país?",
-			english: "Do you know about a celebrity who was born in this country?",
+			spanish: "¿Conoces alguna celebridad que haya nacido en este país?",
+			english: "Do you know any celebrities who were born in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Tienes algún familiar que viva o haya vivido en este país?",
-			english: "Has any of your relatives ever lived in this country?",
+			spanish: "¿Tienes algún familiar que viva o haya vivido en este país?",
+			english: "Do you have any relatives who live or have lived in this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Esta en tus top 5 países favoritos para conocer?",
-			english: "Is it positioned among your top 5 favorite countries to visit?",
+			spanish: "¿Está en tu top 5 de países favoritos para visitar?",
+			english: "Is it among your top 5 favorite countries to visit?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Te sorprenderías de conocer a alguien que no conoce nada de este país?",
-			english:
-				"Would you be surprised to know someone who has no clue about this country?",
+			spanish: "¿Te sorprenderías conocer a alguien que no conoce nada de este país?",
+			english: "Would you be surprised to meet someone who knows nothing about this country?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Te gustaría ir tú solo a este país por un mes completo?",
-			english:
-				"Would you like to be in this country for a month just by yourself?",
+			spanish: "¿Te gustaría ir solo a este país por un mes completo?",
+			english: "Would you like to go alone to this country for a whole month?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Oficialmente, se habla más de un idioma en este país?",
-			english:
-				"Do they officially speak more than one language in this country?",
+			spanish: "¿Oficialmente, se habla más de un idioma en este país?",
+			english: "Is more than one language spoken officially in this country?",
 		},
-	},
+	}
 ];

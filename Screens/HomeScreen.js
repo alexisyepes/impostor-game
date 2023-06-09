@@ -39,7 +39,7 @@ export default function HomeScreen(props) {
 
 			<View style={{ marginTop: 20, zIndex: 2 }}>
 				<StartGameButton
-					bgColor={Colors.primary2}
+					bgColor={Colors.green}
 					onPressProp={() => {
 						props.navigation.replace({ routeName: "Setup" });
 						setOpenLanguageOptions(false);
@@ -113,7 +113,7 @@ export default function HomeScreen(props) {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		backgroundColor: Colors.background,
+		backgroundColor: "#060413",
 		alignItems: "center",
 		justifyContent: "center",
 		padding: 20,

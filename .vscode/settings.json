@@ -1,0 +1,7 @@
+{
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": null,
+    "pretty-formatter.formatObject": "indent",
+    "pretty-formatter.formatArray": "indent",
+    "html.format.maxPreserveNewLines": null
+}

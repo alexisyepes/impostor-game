@@ -1,181 +1,143 @@
-export default [
-	{
+export default [{
 		language: {
-			spanish: "Practicas este deporte?",
+			spanish: "¿Practicas este deporte?",
 			english: "Do you practice this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Has practicado este deporte alguna vez?",
+			spanish: "¿Has practicado este deporte alguna vez?",
 			english: "Have you ever practiced this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "De 1 a 10, cuanto te gusta este deporte?",
+			spanish: "¿De 1 a 10, cuánto te gusta este deporte?",
 			english: "On a scale from 1 to 10, how much do you like this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "En qué país se practica más este deporte?",
-			english: "In which country is it practiced the most?",
+			spanish: "¿En qué país se practica más este deporte?",
+			english: "In which country is this sport practiced the most?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Al jugador de tu derecha, le gusta este deporte?",
+			spanish: "¿Al jugador de tu derecha le gusta este deporte?",
 			english: "Does the player on your right like this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Al jugador de tu izquierda, le gusta este deporte?",
+			spanish: "¿Al jugador de tu izquierda le gusta este deporte?",
 			english: "Does the player on your left like this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"A tu mamá le hubiera gustado practicar este deporte cuando niña?",
-			english: "Did your mother practice this sport when she was a child?",
+			spanish: "¿A tu mamá le hubiera gustado practicar este deporte cuando era niña?",
+			english: "Would your mother have liked to practice this sport when she was a child?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "De 1 a 10 qué tan polular es este deporte en el mundo?",
-			english:
-				"On a scale from 1 to 10, how popular is this sport in the world?",
+			spanish: "¿De 1 a 10, qué tan popular es este deporte en el mundo?",
+			english: "On a scale from 1 to 10, how popular is this sport in the world?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "El jugador de tu izquierda lo ha practicado alguna vez?",
-			english: "How much does the player on your left like it?",
+			spanish: "¿El jugador de tu izquierda lo ha practicado alguna vez?",
+			english: "Has the player on your left ever practiced this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si un genio te convertiera en el mejor del mundo en este deporte, pero sin poder comer tu comida favorita, aceptarías?",
-			english:
-				"A genie turns you into the best in this sport, but in exchange, you won't ever be able to eat your favorite food again, would you accept it?",
+			spanish: "¿Si un genio te convirtiera en el mejor del mundo en este deporte, pero no pudieras volver a comer tu comida favorita, ¿lo aceptarías?",
+			english: "If a genie turned you into the best in the world at this sport, but you could never eat your favorite food again, would you accept it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Podrías practicar este deporte sin usar los brazos?",
+			spanish: "¿Podrías practicar este deporte sin usar los brazos?",
 			english: "Could you practice this sport without using your arms?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Esta en tus top 5 de deporte favoritos?",
-			english: "Is it one your top 5 favorite sports?",
+			spanish: "¿Está en tu top 5 de deportes favoritos?",
+			english: "Is this sport in your top 5 favorite sports?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "De 1 a 10, qué tanto sabes de este deporte?",
-			english:
-				"On a scale from 1 to 10, how much do you know about this sport?",
+			spanish: "¿De 1 a 10, qué tanto sabes sobre este deporte?",
+			english: "On a scale from 1 to 10, how much do you know about this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "El jugador de tu izquierda lo ha practicado alguna vez?",
-			english: "Has the player on your left ever practiced it before?",
+			spanish: "¿El jugador de tu izquierda lo ha practicado alguna vez?",
+			english: "Has the player on your left ever practiced this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Cuantas veces a la semana te gustaría practicarlo?",
+			spanish: "¿Cuántas veces a la semana te gustaría practicarlo?",
 			english: "How many times a week would you like to practice it?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Se practica más comunmente en clima frío o caliente?",
-			english: "In which weather is it practiced more commonly?",
+			spanish: "¿Se practica más comúnmente en clima frío o caliente?",
+			english: "Is this sport more commonly practiced in cold or hot weather?",
 		},
+	}, {
+		language: {
+			spanish: "¿Se podría practicar sin usar las piernas?",
+			english: "Could this sport be practiced without using your legs?",
+		}
 	},
 	{
 		language: {
-			spanish: "Se podría practicar sin usar las piernas?",
-			english: "Could it be practiced without using your legs?",
+			spanish: "¿Normalmente, se practica al aire libre?",
+			english: "Is this sport normally practiced outdoors?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Normalmente, se practica al aire libre?",
-			english: "Is it normally practiced outdoors?",
+			spanish: "¿Se puede practicar en un parque?",
+			english: "Can this sport be practiced in a public park?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Se puede practicar en un parque?",
-			english: "Can it be practiced in a public park?",
+			spanish: "¿Aguantarías 3 horas observando este deporte?",
+			english: "Would you be able to endure watching this sport for 3 hours?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Aguantarías 3 horas observando este deporte?",
-			english: "Would you enjoy watching this sport during 3 hours?",
+			spanish: "¿Te sorprenderías al conocer a alguien que no sabe qué es este deporte?",
+			english: "Would you be surprised to meet someone who has no idea what this sport is?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Te sorprenderías al conocer a alguien que no sabe qué es este deporte?",
-			english:
-				"Would you be surprised to meet someone who doesn't have a clue about this sport?",
+			spanish: "¿Necesitas una pelota para practicar este deporte?",
+			english: "Is a ball needed to practice this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Necesitas una pelota para practicar este deporte?",
-			english: "Is a ball needed to play this sport?",
+			spanish: "¿Entiendes las reglas de este deporte?",
+			english: "Do you understand the rules of this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Entiendes las reglas de este deporte?",
-			english: "Do you understand this sport's rules?",
+			spanish: "¿Servirías como juez de este deporte?",
+			english: "Would you be a good referee for this sport?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Servirías como juez de este deporte?",
-			english: "Would you be a good referee in this sport?",
-		},
-	},
-	{
-		language: {
-			spanish: "Puedes practicar este deporte solo?",
+			spanish: "¿Puedes practicar este deporte solo?",
 			english: "Can you practice this sport by yourself?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si se juega en equipo, a cuales dos mejores jugadores presentes escogerías para formar parte de tu equipo?",
-			english:
-				"If played in a team, which 2 best players would you choose to join your team?",
+			spanish: "¿Si se juega en equipo, ¿a cuáles dos mejores jugadores presentes escogerías para formar parte de tu equipo?",
+			english: "If played in a team, which two best players present would you choose to join your team?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish:
-				"Si un miembro de tu familia fuera campeón mundial en este deporte, quien sería?",
-			english:
-				"If a member of your family was a world champion in this sport, who would it be?",
+			spanish: "¿Si un miembro de tu familia fuera campeón mundial en este deporte, ¿quién sería?",
+			english: "If a member of your family were a world champion in this sport, who would it be?",
 		},
-	},
-	{
+	}, {
 		language: {
-			spanish: "Lo practican más comunnmente las mujeres o los hombres?",
-			english: "Who practices it the most, men or women?",
+			spanish: "¿Lo practican más comúnmente las mujeres o los hombres?",
+			english: "Who practices it more commonly, women or men?",
 		},
-	},
+	}
 ];
