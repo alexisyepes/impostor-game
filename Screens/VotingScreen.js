@@ -14,6 +14,7 @@ import { Entypo } from "@expo/vector-icons";
 import VotingResults from "../components/VotingResults";
 import styles from "../styles/votingScreen";
 import ModalQuestionsSummary from "../components/ModalQuestionsSummary";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 const VotingScreen = (props) => {
 	const gameContext = useContext(GameContext);
@@ -104,6 +105,7 @@ const VotingScreen = (props) => {
 
 	return (
 		<ScrollView contentContainerStyle={styles.votingContainer}>
+			<LanguageSwitcher />
 			{results ? (
 				<VotingResults
 					mostVoted={mostVoted}

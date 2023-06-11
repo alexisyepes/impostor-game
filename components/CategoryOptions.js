@@ -17,6 +17,7 @@ import RopaInfo from "../components/CategoryInfo/Ropa";
 import LugaresInfo from "../components/CategoryInfo/Lugares";
 import DeportesInfo from "../components/CategoryInfo/Deportes";
 import FrutasInfo from "../components/CategoryInfo/Frutas";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const CategoryOptions = (props) => {
 	const gameContext = useContext(GameContext);
@@ -175,6 +176,7 @@ const CategoryOptions = (props) => {
 					}
 					style={{ flex: 1, resizeMode: "cover" }}
 				>
+					<LanguageSwitcher />
 					<View style={{ alignItems: "center" }}>
 						<View
 							style={{

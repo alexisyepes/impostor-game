@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
 		width: 50,
 		fontWeight: "bold",
 		textAlign: "right",
-		marginTop: 5,
+		marginTop: 15,
 		marginLeft: 300,
 		borderRadius: 3,
 		paddingHorizontal: 5,

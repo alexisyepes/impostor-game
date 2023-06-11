@@ -25,7 +25,6 @@ import FakeQuestionsScreen from "../components/FakeQuestionsScreen";
 const QuestionsScreen = (props) => {
 	const gameContext = useContext(GameContext);
 	const [startAsking, setStartAsking] = useState(false);
-	// const [happyWithAnswer, setHappyWithAnswer] = useState(false);
 	const [asker, setAsker] = useState({});
 	const [answerer, setAnswerer] = useState({});
 	const [noMoreQuestions, setNoMoreQuestions] = useState(false);
@@ -88,17 +87,8 @@ const QuestionsScreen = (props) => {
 
 		setQuestionToAsk(
 			questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)].language
-			// gameContext.language === "english"
-			// 	? questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
-			// 			.language.english
-			// 	: questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)]
-			// 			.language.spanish
 		);
 
-		return () => {
-			// console.log("ready");
-			// console.log(summary);
-		};
 	}, [gameContext.players, asker, updateComponent, summary]);
 
 	const checkForAsker = () => {
@@ -151,23 +141,18 @@ const QuestionsScreen = (props) => {
 			(player) => player.key === answerer.key
 		);
 		answererToUpdate.wasAsked = true;
-		// setHappyWithAnswer(!happyWithAnswer);
 
 		useForceUpdate();
 	};
-
-	// const setNextQuestionToShowButton = () => {
-	//   setHappyWithAnswer(!happyWithAnswer);
-	// };
 
 	const toggleModalToShowSummary = () => {
 		setModalToShowSummary(!modalToShowSummary);
 	};
 
 	const goToPreviousQuestion = () => {
-		setShowFakeQuestionScreen(true);
 		const findCurrentQuestion = summary.slice(-1)[0];
 		setCurrentQuestionInMemory(findCurrentQuestion);
+		setShowFakeQuestionScreen(true);
 	};
 
 	const summaryOfQuestionsList =

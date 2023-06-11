@@ -29,7 +29,7 @@ const FakeQuestionsScreen = ({
 					{language === "english" ? "asking" : "a"}
 				</Text>
 				<Text style={styles.names}>{question.answerer}</Text>
-				<Text style={styles.question}>{question.questionToAsk}</Text>
+				<Text style={styles.question}>{language === "english" ? question.questionToAsk.english : question.questionToAsk.spanish}</Text>
 				<Text>{"\n"}</Text>
 				<FontAwesome5 name="question-circle" size={220} color="#1e5962" />
 			</View>

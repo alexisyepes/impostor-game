@@ -4,7 +4,7 @@ import Colors from "../constants/colors";
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingVertical: 40,
+    paddingVertical: 10,
     paddingHorizontal: 10,
     backgroundColor: "#455A64",
   },
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     borderColor: "white",
   },
   startGameContainerModal: {
-    marginVertical: 30,
+    // marginVertical: 30,
     paddingHorizontal: 20,
     backgroundColor: "rgba(0,0,0,1)",
     borderRadius: 5,

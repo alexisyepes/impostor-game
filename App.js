@@ -18,6 +18,7 @@ import * as Font from "expo-font";
 import AppLoading from "expo-app-loading";
 import HomeNavigator from "./components/Menu/HomeNavigator";
 import { StatusBar } from "expo-status-bar";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
 
 LogBox.ignoreAllLogs();
 
@@ -287,43 +288,11 @@ export default function App() {
 				deletePlayer,
 				setModalToStartGameVisible,
 				startGame,
+				languageSwitchHandler
 			}}
 		>
 			<StatusBar style="dark" />
-			<TouchableOpacity onPress={() => console.log("Clicked")}>
-				<View style={styles.flagsContainer}>
-					<TouchableOpacity
-						onPress={() => {
-							setLanguage("spanish");
-							if (hiddenTrue) {
-								languageSwitchHandler("spanish", category, hiddenTrue);
-							}
-						}}
-						style={styles.buttonWrapper}
-					>
-						<Image
-							style={styles.image}
-							source={require("./assets/spain.png")}
-							resizeMode="cover"
-						/>
-					</TouchableOpacity>
-					<TouchableOpacity
-						onPress={() => {
-							setLanguage("english");
-							if (hiddenTrue) {
-								languageSwitchHandler("english", category, hiddenTrue);
-							}
-						}}
-						style={styles.buttonWrapper}
-					>
-						<Image
-							style={styles.image}
-							source={require("./assets/uk.png")}
-							resizeMode="cover"
-						/>
-					</TouchableOpacity>
-				</View>
-			</TouchableOpacity>
+			{/* <LanguageSwitcher /> */}
 			<View style={styles.container}>
 				<HomeNavigator />
 			</View>

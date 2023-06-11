@@ -6,6 +6,7 @@ import {
   Keyboard,
   FlatList,
   Modal,
+  Platform
 } from "react-native";
 import { AntDesign, FontAwesome, Feather, Entypo } from "@expo/vector-icons";
 import { Video } from "expo-av";
@@ -13,14 +14,12 @@ import FadeInView from "../components/FadeInView";
 import InputNames from "../components/InputNames";
 import { GameContext } from "../context/PlayerContext";
 import styles from "../styles/setupGameScreen";
-import Colors from "../constants/colors";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 const SetupGameScreen = (props) => {
+  const [modalToStartGameVisible, setModalToStartGameVisible] = useState(false)
   const gameContext = useContext(GameContext);
   const [enteredValue, setEnteredValue] = useState("");
-  const inputRef = useRef(null);
-
-  useEffect(() => {}, [gameContext.players, gameContext.category]);
 
   const nameInputHandler = (inputText) => {
     setEnteredValue(inputText);
@@ -32,8 +31,13 @@ const SetupGameScreen = (props) => {
     }
 
     gameContext.addPlayersToGame(enteredValue.toUpperCase());
-    setEnteredValue("");
-    inputRef.current.clear();
+	if(Platform.OS === "ios") {
+		setTimeout(() => {
+			setEnteredValue("");
+		}, 500)
+	} else {
+		setEnteredValue("");
+	}
     Keyboard.dismiss();
   };
 
@@ -85,6 +89,7 @@ const SetupGameScreen = (props) => {
 
   return (
     <View style={styles.container}>
+	  <LanguageSwitcher />	
       <TouchableOpacity
         onPress={() => {
           props.navigation.navigate({ routeName: "Home" });
@@ -103,7 +108,6 @@ const SetupGameScreen = (props) => {
         <AntDesign name="arrowdown" size={22} color="#79cdf8" />
       </View>
       <InputNames
-        ref={inputRef}
         style={styles.input}
         placeholder={
           gameContext.language === "english" ? "type here" : "escribe aca"
@@ -135,7 +139,7 @@ const SetupGameScreen = (props) => {
           </Text>
         </View>
       ) : null}
-      {playersToPlay}
+      	{playersToPlay}
       {gameContext.errMsg && (
         <View style={{ alignItems: "center" }}>
           <Text style={{ marginVertical: 5, fontSize: 18, color: "yellow" }}>
@@ -162,19 +166,20 @@ const SetupGameScreen = (props) => {
         </TouchableOpacity>
       ) : null}
       {gameContext.category !== "" && gameContext.players.length > 2 ? (
-        <View>
+		<>
           <Modal
             animationType="slide"
             transparent={true}
-            visible={gameContext.modalToStartGameVisible}
+            visible={modalToStartGameVisible}
             onRequestClose={() =>
-              gameContext.setModalToStartGameVisible(false)
+              setModalToStartGameVisible(false)
             }
           >
             <View style={styles.startGameContainerModal}>
+			  <LanguageSwitcher />	
               <View style={styles.closeBtnContainer}>
                 <Text
-                  onPress={() => gameContext.setModalToStartGameVisible(false)}
+                  onPress={() => setModalToStartGameVisible(false)}
                   style={styles.closeBtn}
                 >
                   {gameContext.language === "english" ? "Close" : "Cerrar"}
@@ -192,7 +197,7 @@ const SetupGameScreen = (props) => {
                 onPress={() => {
                   gameContext.startGame();
                   props.navigation.navigate({ routeName: "Game" });
-                  gameContext.setModalToStartGameVisible(false);
+                  setModalToStartGameVisible(false);
                 }}
               >
                 <View style={styles.buttonStartGame}>
@@ -213,7 +218,7 @@ const SetupGameScreen = (props) => {
               </Text>
             </Text>
             <TouchableOpacity
-              onPress={() => gameContext.setModalToStartGameVisible(true)}
+              onPress={() => setModalToStartGameVisible(true)}
             >
               <View style={styles.buttonStartGame}>
                 <Text style={styles.textOnButtonSelectCategory}>
@@ -224,7 +229,7 @@ const SetupGameScreen = (props) => {
               </View>
             </TouchableOpacity>
           </View>
-        </View>
+		</>
       ) : null}
     </View>
   );

@@ -8,6 +8,7 @@ import {
 	Modal,
 	TouchableOpacity,
 	BackHandler,
+	Platform
 } from "react-native";
 import Colors from "../constants/colors";
 import { GameContext } from "../context/PlayerContext";
@@ -15,6 +16,7 @@ import QuestionsScreen from "../Screens/QuestionsScreen";
 import { Entypo } from "@expo/vector-icons";
 import styles from "../styles/gameScreen";
 import FadeInView from "../components/FadeInView";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 const GameScreen = (props) => {
 	const gameContext = useContext(GameContext);
@@ -79,6 +81,8 @@ const GameScreen = (props) => {
 				source={require("../assets/spy.jpg")}
 				style={{ flex: 1, resizeMode: "cover" }}
 			>
+				<View style={{ height: 40 }}></View>
+				<LanguageSwitcher />
 				{!showQuestions ? (
 					<ScrollView>
 						<Text style={styles.fontHeading}>
@@ -142,7 +146,8 @@ const GameScreen = (props) => {
 								>
 									{revealHiddenTrue ? (
 										<View style={styles.modalContainer}>
-											<View
+											<LanguageSwitcher />
+											{/* <View
 												style={{
 													...styles.infoModalTextContainer,
 													backgroundColor: Colors.darkBlue,
@@ -154,7 +159,7 @@ const GameScreen = (props) => {
 														: "Categoría\n"}
 													{gameContext.category.toUpperCase()}
 												</Text>
-											</View>
+											</View> */}
 											<View
 												style={{
 													...styles.infoModalTextContainer,
@@ -228,15 +233,14 @@ const GameScreen = (props) => {
 															{gameContext.language === "english"
 																? "The Secret is"
 																: "El secreto es"}
-															{"\n"}
-															<View style={{ alignItems: "center" }}>
-																<Entypo
-																	name="arrow-bold-down"
-																	size={32}
-																	color={Colors.lightBlue}
-																/>
-															</View>
 														</Text>
+														<View style={{ alignItems: "center" }}>
+															<Entypo
+																name="arrow-bold-down"
+																size={32}
+																color={Colors.lightBlue}
+															/>
+														</View>
 														<Image
 															style={{
 																marginTop: 0,

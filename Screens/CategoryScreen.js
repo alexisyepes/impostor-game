@@ -11,6 +11,7 @@ import {
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import CategoryOptions from "../components/CategoryOptions";
 import Colors from "../constants/colors";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
 
 const CategoryScreen = (props) => {
 	const gameContext = useContext(GameContext);
@@ -26,6 +27,7 @@ const CategoryScreen = (props) => {
 				source={require("../assets/spy.jpg")}
 				resizeMode="cover"
 			>
+				<LanguageSwitcher />
 				<View style={styles.btnsContainer}>
 					<TouchableOpacity
 						onPress={() => props.navigation.navigate({ routeName: "Setup" })}
