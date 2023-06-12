@@ -104,7 +104,7 @@ export default function App() {
 		setLiar(theLiar);
 
 		let options = [];
-		switch (category) {
+		switch (language === "english" ? category.language.english : category.language.spanish) {
 			case "animales":
 			case "animals":
 				options = AnimalesOptions;
@@ -219,50 +219,53 @@ export default function App() {
 
 	const languageSwitchHandler = (language, gameCategory, hiddenSecret) => {
 		let options = [];
-
-		switch (gameCategory) {
+	  
+		if (gameCategory && gameCategory.language) {
+		  switch (language === "english" ? gameCategory.language.english : gameCategory.language.spanish) {
 			case "countries":
 			case "países":
-				options = LugaresOptions;
-				break;
-
+			  options = LugaresOptions;
+			  break;
+	  
 			case "sports":
 			case "deportes":
-				options = DeportesOptions;
-				break;
-
+			  options = DeportesOptions;
+			  break;
+	  
 			case "fruits":
 			case "frutas":
-				options = FrutasOptions;
-				break;
-
+			  options = FrutasOptions;
+			  break;
+	  
 			case "clothing":
 			case "ropa":
-				options = RopaOptions;
-				break;
-
+			  options = RopaOptions;
+			  break;
+	  
 			case "food":
 			case "comida":
-				options = ComidaOptions;
-				break;
-
+			  options = ComidaOptions;
+			  break;
+	  
 			case "animals":
 			case "animales":
-				options = AnimalesOptions;
-				break;
-
+			  options = AnimalesOptions;
+			  break;
+	  
 			default:
-				break;
+			  break;
+		  }
 		}
-
+	  
 		const hiddenTrueObj = options.find(
-			(item) =>
-				item.language.english.includes(hiddenSecret) ||
-				item.language.spanish.includes(hiddenSecret)
+		  (item) =>
+			item.language &&
+			(item.language.english.includes(hiddenSecret) || item.language.spanish.includes(hiddenSecret))
 		);
-
+	  
 		setHiddenTrue(hiddenTrueObj && hiddenTrueObj.language[language]);
-	};
+	  };
+	  
 
 	return (
 		<GameContext.Provider

@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     color: "black",
     fontSize: 14,
     backgroundColor: Colors.fog,
-    width: 50,
+    width: 60,
     fontWeight: "bold",
     textAlign: "right",
     marginTop: 5,

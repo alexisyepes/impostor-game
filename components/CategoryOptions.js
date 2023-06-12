@@ -1,4 +1,4 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import { GameContext } from "../context/PlayerContext";
 import {
 	Text,
@@ -21,8 +21,20 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const CategoryOptions = (props) => {
 	const gameContext = useContext(GameContext);
-	const [category, setCategory] = useState(gameContext.category);
+	const [category, setCategory] = useState({ language: {
+		english: "food",
+		spanish: "comida"
+	}});
 	const [modalCategory, setModalCategory] = useState(false);
+
+	useEffect(() => {
+		console.log("category", category)
+	}, [category])
+	useEffect(() => {
+		if(gameContext.category) {
+			setCategory(gameContext.category)
+		}
+	}, [])
 
 	const confirmCategoryAndStartGame = () => {
 		gameContext.setCategory(category);
@@ -32,8 +44,8 @@ const CategoryOptions = (props) => {
 	};
 
 	const toggleModal = (category) => {
-		setModalCategory(!modalCategory);
 		setCategory(category);
+		setModalCategory(!modalCategory);
 	};
 
 	return (
@@ -41,7 +53,14 @@ const CategoryOptions = (props) => {
 			<View style={styles.buttonContainer}>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(gameContext.language === "english" ? "food" : "comida")
+						toggleModal(
+							{
+								language: {
+									english: "food",
+									spanish: "comida"
+								}
+							}
+						)
 					}
 					style={styles.singleBtnContainerComida}
 				>
@@ -59,7 +78,12 @@ const CategoryOptions = (props) => {
 				<TouchableOpacity
 					onPress={() =>
 						toggleModal(
-							gameContext.language === "english" ? "animals" : "animales"
+							{
+								language: {
+									english: "animals",
+									spanish: "animales"
+								}
+							}
 						)
 					}
 					style={styles.singleBtnContainerAnimal}
@@ -80,7 +104,12 @@ const CategoryOptions = (props) => {
 				<TouchableOpacity
 					onPress={() =>
 						toggleModal(
-							gameContext.language === "english" ? "clothing" : "ropa"
+							{
+								language: {
+									english: "clothing",
+									spanish: "ropa"
+								}
+							}
 						)
 					}
 					style={styles.singleBtnContainerRopa}
@@ -98,7 +127,12 @@ const CategoryOptions = (props) => {
 				<TouchableOpacity
 					onPress={() =>
 						toggleModal(
-							gameContext.language === "english" ? "countries" : "países"
+							{
+								language: {
+									english: "countries",
+									spanish: "países"
+								}
+							}
 						)
 					}
 					style={styles.singleBtnContainerLugares}
@@ -119,7 +153,12 @@ const CategoryOptions = (props) => {
 				<TouchableOpacity
 					onPress={() =>
 						toggleModal(
-							gameContext.language === "english" ? "sports" : "deportes"
+							{
+								language: {
+									english: "sports",
+									spanish: "deportes"
+								}
+							}
 						)
 					}
 					style={styles.singleBtnContainerDeportes}
@@ -137,7 +176,12 @@ const CategoryOptions = (props) => {
 				<TouchableOpacity
 					onPress={() =>
 						toggleModal(
-							gameContext.language === "english" ? "fruits" : "frutas"
+							{
+								language: {
+									english: "fruits",
+									spanish: "frutas"
+								}
+							}
 						)
 					}
 					style={styles.singleBtnContainerFrutas}
@@ -162,15 +206,15 @@ const CategoryOptions = (props) => {
 			>
 				<ImageBackground
 					source={
-						category === "animales" || category === "animals"
+						category.language.spanish === "animales" || category.language.english === "animals"
 							? require("../assets/animalsBg.png")
-							: category === "comida" || category === "food"
+							: category.language.spanish === "comida" || category.language.english === "food"
 							? require("../assets/foodBg.png")
-							: category === "ropa" || category === "clothing"
+							: category.language.spanish === "ropa" || category.language.english === "clothing"
 							? require("../assets/clothingBg.png")
-							: category === "países" || category === "countries"
+							: category.language.spanish === "países" || category.language.english === "countries"
 							? require("../assets/countriesBg.png")
-							: category === "deportes" || category === "sports"
+							: category.language.spanish === "deportes" || category.language.english === "sports"
 							? require("../assets/sportsBg.png")
 							: require("../assets/fruitsBg.png")
 					}
@@ -193,7 +237,7 @@ const CategoryOptions = (props) => {
 							</View>
 							{category !== "" ? (
 								<View style={styles.categoryContainer}>
-									<Text
+									{/* <Text
 										style={{
 											color: Colors.primary2,
 											marginRight: 10,
@@ -202,7 +246,7 @@ const CategoryOptions = (props) => {
 										}}
 									>
 										{category.toUpperCase()}
-									</Text>
+									</Text> */}
 									<Button
 										onPress={confirmCategoryAndStartGame}
 										color={Colors.primary2}
@@ -214,15 +258,15 @@ const CategoryOptions = (props) => {
 									/>
 								</View>
 							) : null}
-							{category === "animales" || category === "animals" ? (
+							{category.language.spanish === "animales" || category.language.english === "animals" ? (
 								<AnimalesInfo />
-							) : category === "comida" || category === "food" ? (
+							) : category.language.spanish === "comida" || category.language.english === "food" ? (
 								<ComidaInfo />
-							) : category === "ropa" || category === "clothing" ? (
+							) : category.language.spanish === "ropa" || category.language.english === "clothing" ? (
 								<RopaInfo />
-							) : category === "países" || category === "countries" ? (
+							) : category.language.spanish === "países" || category.language.english === "countries" ? (
 								<LugaresInfo />
-							) : category === "deportes" || category === "sports" ? (
+							) : category.language.spanish === "deportes" || category.language.english === "sports" ? (
 								<DeportesInfo />
 							) : (
 								<FrutasInfo />

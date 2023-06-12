@@ -154,7 +154,7 @@ const VotingResults = (props) => {
 											? props.mostVoted.name
 											: gameContext.language === "english" &&
 											  props.mostVoted === "It's a tie"
-											? props.mostVoted
+											? "It's a tie"
 											: "Es un empate"}
 									</Text>
 									<Image

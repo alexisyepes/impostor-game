@@ -22,7 +22,7 @@ const VotingScreen = (props) => {
 	const [showAllPlayers, setShowAllPlayers] = useState(false);
 	const [votedFor, setVotedFor] = useState(false);
 	const [updateComponent, setUpdateComponent] = useState(0);
-	const [errVoter, setErrVoter] = useState("");
+	const [errVoter, setErrVoter] = useState(false);
 	const [results, setResults] = useState(false);
 	const [mostVoted, setMostVoted] = useState("");
 
@@ -61,9 +61,7 @@ const VotingScreen = (props) => {
 			(player) => player.votesReceived === maxValueOfY
 		);
 		if (checkForTies.length > 1) {
-			setMostVoted(
-				gameContext.language === "english" ? "It's a tie" : "Es un empate"
-			);
+			setMostVoted("It's a tie");
 		} else {
 			setMostVoted(checkForTies[0]);
 		}
@@ -71,11 +69,7 @@ const VotingScreen = (props) => {
 
 	const setVoteConfiguration = () => {
 		if (voter.key === votedFor.key) {
-			return setErrVoter(
-				gameContext.language === "english"
-					? "You cannot vote for yourself"
-					: "No puedes votar por tí"
-			);
+			return setErrVoter(true);
 		} else {
 			setVotedFor("");
 			let voterToUpdate = gameContext.players.find(
@@ -100,7 +94,7 @@ const VotingScreen = (props) => {
 	const useForceUpdate = () => {
 		setUpdateComponent(updateComponent + 1);
 		setShowAllPlayers(false);
-		setErrVoter("");
+		setErrVoter(false);
 	};
 
 	return (
@@ -218,7 +212,10 @@ const VotingScreen = (props) => {
 											{votedFor.name}
 										</Text>
 									</ScrollView>
-									<Text style={styles.error}>{errVoter}</Text>
+									<Text style={styles.error}>{
+									    gameContext.language === "english" && errVoter ? 
+										    "You cannot vote for yourself" : 
+											"No pudes votar por ti"}</Text>
 									<TouchableOpacity onPress={setVoteConfiguration}>
 										<View style={styles.confirmBtn}>
 											<Text

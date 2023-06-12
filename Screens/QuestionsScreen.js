@@ -58,7 +58,7 @@ const QuestionsScreen = (props) => {
 		}
 
 		//define category
-		switch (gameContext.category) {
+		switch (gameContext.language === " english" ? gameContext.category.language.english : gameContext.category.language.spanish) {
 			case "animales":
 			case "animals":
 				questionsSetTo = QuestionsAnimales;

@@ -25,6 +25,10 @@ const SetupGameScreen = (props) => {
     setEnteredValue(inputText);
   };
 
+  useEffect(() => {
+	console.log("CAT", gameContext.category)
+  }, [gameContext.category])
+
   const addPlayersToGame = () => {
     if (!enteredValue) {
       return;
@@ -165,7 +169,7 @@ const SetupGameScreen = (props) => {
           </View>
         </TouchableOpacity>
       ) : null}
-      {gameContext.category !== "" && gameContext.players.length > 2 ? (
+      {gameContext.category && (gameContext.category.language.english !== "" || gameContext.category.language.spanish !== "") && gameContext.players.length > 2 ? (
 		<>
           <Modal
             animationType="slide"
@@ -190,7 +194,10 @@ const SetupGameScreen = (props) => {
                   ? "Selected Category: \n"
                   : "Categoría seleccionada: \n"}
                 <Text style={{ fontFamily: "Abstract-Groovy", fontSize: 28 }}>
-                  {gameContext.category.toUpperCase()}
+                  {gameContext.language === "english" ? 
+				    gameContext.category.language.english.toUpperCase() 
+				    : gameContext.category.language.spanish.toUpperCase()
+				}
                 </Text>
               </Text>
               <TouchableOpacity
@@ -214,7 +221,10 @@ const SetupGameScreen = (props) => {
             <Text style={styles.textOnCategorySelected}>
               {gameContext.language === "english" ? "Selected Category: " : "Categoría seleccionada: "}
               <Text style={{ fontFamily: "Abstract-Groovy", fontSize: 28 }}>
-                {gameContext.category.toUpperCase()}
+                {gameContext.language === "english" ? 
+				  gameContext.category.language.english.toUpperCase()
+				  : gameContext.category.language.spanish.toUpperCase()
+				}
               </Text>
             </Text>
             <TouchableOpacity

@@ -28,7 +28,12 @@ const categoryMappings = {
 
 const LiarOptions = (props) => {
 	const gameContext = useContext(GameContext);
-	const categoryOptions = categoryMappings[gameContext.category];
+	const categoryOptions = categoryMappings[
+		gameContext.language === "english"
+		  ? gameContext.category && gameContext.category.language && gameContext.category.language.english
+		  : gameContext.category && gameContext.category.language && gameContext.category.language.spanish
+	  ];
+	  
 	const [possibleAnswers, setPossibleAnswers] = useState([
 		categoryOptions && categoryOptions.find(
 			(item) =>
