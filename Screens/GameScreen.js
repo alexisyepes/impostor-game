@@ -81,7 +81,7 @@ const GameScreen = (props) => {
 				source={require("../assets/spy.jpg")}
 				style={{ flex: 1, resizeMode: "stretch" }}
 			>
-				{Platform.OS === "android" && <View style={{ height: 20 }}></View>}
+				{Platform.OS === "android" && <View style={{ height: 30 }}></View>}
 				<LanguageSwitcher />
 				{!showQuestions ? (
 					<ScrollView>
@@ -95,8 +95,8 @@ const GameScreen = (props) => {
 								<Image
 									style={{
 										...styles.image,
-										width: 185,
-										height: 125,
+										width: 225,
+										height: 165,
 									}}
 									source={require("../assets/emoticonShh.png")}
 									resizeMode="cover"
