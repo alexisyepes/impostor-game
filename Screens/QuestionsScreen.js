@@ -58,7 +58,11 @@ const QuestionsScreen = (props) => {
 		}
 
 		//define category
-		switch (gameContext.language === " english" ? gameContext.category.language.english : gameContext.category.language.spanish) {
+		switch (
+			gameContext.language === " english"
+				? gameContext.category.language.english
+				: gameContext.category.language.spanish
+		) {
 			case "animales":
 			case "animals":
 				questionsSetTo = QuestionsAnimales;
@@ -88,7 +92,6 @@ const QuestionsScreen = (props) => {
 		setQuestionToAsk(
 			questionsSetTo[Math.floor(Math.random() * questionsSetTo.length)].language
 		);
-
 	}, [gameContext.players, asker, updateComponent, summary]);
 
 	const checkForAsker = () => {
@@ -220,8 +223,8 @@ const QuestionsScreen = (props) => {
 						<Image
 							style={{
 								marginBottom: 20,
-								width: 200,
-								height: 125,
+								width: 120,
+								height: 120,
 								alignSelf: "center",
 							}}
 							source={require("../assets/emoticonConfused.png")}
@@ -348,9 +351,9 @@ const QuestionsScreen = (props) => {
 											<Image
 												style={{
 													...styles.image,
-													width: 85,
-													height: 90,
-													marginVertical: 20,
+													width: 140,
+													height: 140,
+													marginVertical: 5,
 												}}
 												source={require("../assets/emoticonFace.png")}
 												resizeMode="cover"

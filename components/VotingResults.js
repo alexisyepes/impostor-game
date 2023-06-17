@@ -77,12 +77,12 @@ const VotingResults = (props) => {
 					</TouchableOpacity>
 					<Image
 						style={{
-							width: 250,
-							height: 220,
+							width: 280,
+							height: 260,
 							marginTop: 20,
 							alignSelf: "center",
 						}}
-						source={require("../assets/emoticonScared.png")}
+						source={require("../assets/emoticonFinal.png")}
 						resizeMode="cover"
 					/>
 				</View>
@@ -160,11 +160,11 @@ const VotingResults = (props) => {
 									<Image
 										style={{
 											width: 250,
-											height: 220,
+											height: 250,
 											marginBottom: 20,
 											alignSelf: "center",
 										}}
-										source={require("../assets/emoticonHope.png")}
+										source={require("../assets/emoticonConfused.png")}
 										resizeMode="cover"
 									/>
 									<TouchableOpacity onPress={showAnswerOptionsHandler}>
