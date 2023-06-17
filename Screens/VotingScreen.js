@@ -87,6 +87,7 @@ const VotingScreen = (props) => {
 			}
 
 			findVoterRandomly();
+			setErrVoter(false);
 			useForceUpdate();
 		}
 	};
@@ -212,10 +213,13 @@ const VotingScreen = (props) => {
 											{votedFor.name}
 										</Text>
 									</ScrollView>
-									<Text style={styles.error}>{
-									    gameContext.language === "english" && errVoter ? 
+									{errVoter && (
+										<Text style={styles.error}>{
+									    gameContext.language === "english" ? 
 										    "You cannot vote for yourself" : 
 											"No pudes votar por ti"}</Text>
+									)}
+									
 									<TouchableOpacity onPress={setVoteConfiguration}>
 										<View style={styles.confirmBtn}>
 											<Text

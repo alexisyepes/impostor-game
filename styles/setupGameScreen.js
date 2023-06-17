@@ -130,18 +130,20 @@ const styles = StyleSheet.create({
   },
   closeBtnContainer: {
     textAlign: "right",
+    borderRadius: 3
   },
   closeBtn: {
     color: "white",
     fontSize: 14,
     backgroundColor: "grey",
-    width: 50,
+    width: 60,
     fontWeight: "bold",
     textAlign: "right",
     marginTop: 15,
     marginLeft: 260,
     borderRadius: 3,
     paddingHorizontal: 5,
+    textAlign: "center"
   },
   textOnButtonDelete: {
     color: "white",

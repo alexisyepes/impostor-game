@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Platform } from "react-native";
 import Colors from "../constants/colors";
 
 const styles = StyleSheet.create({
@@ -13,9 +13,9 @@ const styles = StyleSheet.create({
 	trueContainer: {
 		// backgroundColor: Colors.backgroundDarkest,
 		alignItems: "center",
-		padding: 10,
+		padding: 5,
 		// width: 380,
-		marginVertical: 5,
+		marginVertical: 2,
 	},
 	fontHeading: {
 		paddingTop: 40,
@@ -31,14 +31,17 @@ const styles = StyleSheet.create({
 	},
 	fontHeadingSecond: {
 		color: Colors.primary3,
-		textShadowColor: "white",
-		textShadowOffset: { width: -1, height: 1 },
+		textShadowColor: Platform.OS === "ios" ? Colors.fog : "white",
+		textShadowOffset: {
+			width: Platform.OS === "ios" ? -0.5 : -5,
+			height: Platform.OS === "ios" ? -3 : 0.2,
+		},
 		textShadowRadius: 10,
-		fontSize: 30,
+		fontSize: Platform.OS === "ios" ? 23 : 30,
 		alignSelf: "center",
 		width: 300,
 		textAlign: "center",
-		marginVertical: 15,
+		marginVertical: 10,
 		fontFamily: "Abstract-Groovy",
 	},
 	fontHeadingSecondName: {
@@ -83,9 +86,9 @@ const styles = StyleSheet.create({
 	infoModalTextContainer: {
 		borderRadius: 5,
 		width: 250,
-		padding: 5,
+		padding: 2,
 		alignSelf: "center",
-		marginVertical: 10,
+		marginVertical: 5,
 		alignItems: "center",
 		borderWidth: 1,
 		borderColor: Colors.fog,

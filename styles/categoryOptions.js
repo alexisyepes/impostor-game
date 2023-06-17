@@ -3,13 +3,11 @@ import Colors from "../constants/colors";
 
 const styles = StyleSheet.create({
   mainContainer: {
-    // width: 390,
     marginTop: 10,
     marginBottom: 150,
     flex: 1,
   },
   buttonContainer: {
-    // marginTop: 10,
     alignItems: "center",
     textAlign: "center",
     flexDirection: "row",
@@ -83,7 +81,6 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   modalContainer: {
-    // backgroundColor: "rgba(4,13,32,0.93)",
     height: 600,
     width: 390,
     margin: "auto",
@@ -103,6 +100,7 @@ const styles = StyleSheet.create({
     marginLeft: 300,
     borderRadius: 3,
     paddingHorizontal: 5,
+    textAlign: "center"
   },
 });
 

@@ -8,7 +8,7 @@ import {
 	Modal,
 	TouchableOpacity,
 	BackHandler,
-	Platform
+	Platform,
 } from "react-native";
 import Colors from "../constants/colors";
 import { GameContext } from "../context/PlayerContext";
@@ -79,9 +79,9 @@ const GameScreen = (props) => {
 		<ScrollView contentContainerStyle={styles.container}>
 			<ImageBackground
 				source={require("../assets/spy.jpg")}
-				style={{ flex: 1, resizeMode: "cover" }}
+				style={{ flex: 1, resizeMode: "stretch" }}
 			>
-				<View style={{ height: 40 }}></View>
+				{Platform.OS === "android" && <View style={{ height: 20 }}></View>}
 				<LanguageSwitcher />
 				{!showQuestions ? (
 					<ScrollView>
@@ -144,22 +144,24 @@ const GameScreen = (props) => {
 									transparent={true}
 									visible={modalSecret}
 								>
+									<LanguageSwitcher />
 									{revealHiddenTrue ? (
 										<View style={styles.modalContainer}>
-											<LanguageSwitcher />
-											{/* <View
+											<View
 												style={{
 													...styles.infoModalTextContainer,
-													backgroundColor: Colors.darkBlue,
+													backgroundColor: Colors.primary2,
 												}}
 											>
 												<Text style={styles.categoryTitle}>
 													{gameContext.language === "english"
 														? "Category\n"
 														: "Categoría\n"}
-													{gameContext.category.toUpperCase()}
+													{gameContext.language === "english"
+														? gameContext.category.language.english.toUpperCase()
+														: gameContext.category.language.spanish.toUpperCase()}
 												</Text>
-											</View> */}
+											</View>
 											<View
 												style={{
 													...styles.infoModalTextContainer,
@@ -170,7 +172,7 @@ const GameScreen = (props) => {
 													{gameContext.language === "english"
 														? "Player\n"
 														: "Jugador\n"}
-													<Text style={{ fontSize: 40 }}>
+													<Text style={{ fontSize: 30 }}>
 														{playerToSeeSecret.name.toUpperCase()}
 													</Text>
 												</Text>
@@ -224,7 +226,7 @@ const GameScreen = (props) => {
 																width: 300,
 																textAlign: "center",
 																alignSelf: "center",
-																marginTop: 10,
+																marginTop: 20,
 																textShadowColor: "white",
 																textShadowOffset: { width: -1, height: 1 },
 																textShadowRadius: 10,
@@ -278,7 +280,7 @@ const GameScreen = (props) => {
 													alignSelf: "center",
 												}}
 											>
-												<View style={{ marginTop: 10 }}>
+												<View style={{ marginTop: 10, paddingBottom: 30 }}>
 													<TouchableOpacity
 														onPress={updatePlayerToChangeSecret}
 													>
@@ -293,7 +295,7 @@ const GameScreen = (props) => {
 															>
 																{gameContext.language === "english"
 																	? "Continue"
-																	: "Click para continuar"}
+																	: "Toca para continuar"}
 															</Text>
 														</View>
 													</TouchableOpacity>
