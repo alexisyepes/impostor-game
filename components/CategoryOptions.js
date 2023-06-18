@@ -21,20 +21,19 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const CategoryOptions = (props) => {
 	const gameContext = useContext(GameContext);
-	const [category, setCategory] = useState({ language: {
-		english: "food",
-		spanish: "comida"
-	}});
+	const [category, setCategory] = useState({
+		language: {
+			english: "food",
+			spanish: "comida",
+		},
+	});
 	const [modalCategory, setModalCategory] = useState(false);
 
 	useEffect(() => {
-		console.log("category", category)
-	}, [category])
-	useEffect(() => {
-		if(gameContext.category) {
-			setCategory(gameContext.category)
+		if (gameContext.category) {
+			setCategory(gameContext.category);
 		}
-	}, [])
+	}, []);
 
 	const confirmCategoryAndStartGame = () => {
 		gameContext.setCategory(category);
@@ -53,14 +52,12 @@ const CategoryOptions = (props) => {
 			<View style={styles.buttonContainer}>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(
-							{
-								language: {
-									english: "food",
-									spanish: "comida"
-								}
-							}
-						)
+						toggleModal({
+							language: {
+								english: "food",
+								spanish: "comida",
+							},
+						})
 					}
 					style={styles.singleBtnContainerComida}
 				>
@@ -77,14 +74,12 @@ const CategoryOptions = (props) => {
 				</TouchableOpacity>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(
-							{
-								language: {
-									english: "animals",
-									spanish: "animales"
-								}
-							}
-						)
+						toggleModal({
+							language: {
+								english: "animals",
+								spanish: "animales",
+							},
+						})
 					}
 					style={styles.singleBtnContainerAnimal}
 				>
@@ -103,14 +98,12 @@ const CategoryOptions = (props) => {
 			<View style={styles.buttonContainer}>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(
-							{
-								language: {
-									english: "clothing",
-									spanish: "ropa"
-								}
-							}
-						)
+						toggleModal({
+							language: {
+								english: "clothing",
+								spanish: "ropa",
+							},
+						})
 					}
 					style={styles.singleBtnContainerRopa}
 				>
@@ -126,14 +119,12 @@ const CategoryOptions = (props) => {
 				</TouchableOpacity>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(
-							{
-								language: {
-									english: "countries",
-									spanish: "países"
-								}
-							}
-						)
+						toggleModal({
+							language: {
+								english: "countries",
+								spanish: "países",
+							},
+						})
 					}
 					style={styles.singleBtnContainerLugares}
 				>
@@ -152,14 +143,12 @@ const CategoryOptions = (props) => {
 			<View style={styles.buttonContainer}>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(
-							{
-								language: {
-									english: "sports",
-									spanish: "deportes"
-								}
-							}
-						)
+						toggleModal({
+							language: {
+								english: "sports",
+								spanish: "deportes",
+							},
+						})
 					}
 					style={styles.singleBtnContainerDeportes}
 				>
@@ -175,14 +164,12 @@ const CategoryOptions = (props) => {
 				</TouchableOpacity>
 				<TouchableOpacity
 					onPress={() =>
-						toggleModal(
-							{
-								language: {
-									english: "fruits",
-									spanish: "frutas"
-								}
-							}
-						)
+						toggleModal({
+							language: {
+								english: "fruits",
+								spanish: "frutas",
+							},
+						})
 					}
 					style={styles.singleBtnContainerFrutas}
 				>
@@ -206,15 +193,20 @@ const CategoryOptions = (props) => {
 			>
 				<ImageBackground
 					source={
-						category.language.spanish === "animales" || category.language.english === "animals"
+						category.language.spanish === "animales" ||
+						category.language.english === "animals"
 							? require("../assets/animalsBg.png")
-							: category.language.spanish === "comida" || category.language.english === "food"
+							: category.language.spanish === "comida" ||
+							  category.language.english === "food"
 							? require("../assets/foodBg.png")
-							: category.language.spanish === "ropa" || category.language.english === "clothing"
+							: category.language.spanish === "ropa" ||
+							  category.language.english === "clothing"
 							? require("../assets/clothingBg.png")
-							: category.language.spanish === "países" || category.language.english === "countries"
+							: category.language.spanish === "países" ||
+							  category.language.english === "countries"
 							? require("../assets/countriesBg.png")
-							: category.language.spanish === "deportes" || category.language.english === "sports"
+							: category.language.spanish === "deportes" ||
+							  category.language.english === "sports"
 							? require("../assets/sportsBg.png")
 							: require("../assets/fruitsBg.png")
 					}
@@ -258,15 +250,20 @@ const CategoryOptions = (props) => {
 									/>
 								</View>
 							) : null}
-							{category.language.spanish === "animales" || category.language.english === "animals" ? (
+							{category.language.spanish === "animales" ||
+							category.language.english === "animals" ? (
 								<AnimalesInfo />
-							) : category.language.spanish === "comida" || category.language.english === "food" ? (
+							) : category.language.spanish === "comida" ||
+							  category.language.english === "food" ? (
 								<ComidaInfo />
-							) : category.language.spanish === "ropa" || category.language.english === "clothing" ? (
+							) : category.language.spanish === "ropa" ||
+							  category.language.english === "clothing" ? (
 								<RopaInfo />
-							) : category.language.spanish === "países" || category.language.english === "countries" ? (
+							) : category.language.spanish === "países" ||
+							  category.language.english === "countries" ? (
 								<LugaresInfo />
-							) : category.language.spanish === "deportes" || category.language.english === "sports" ? (
+							) : category.language.spanish === "deportes" ||
+							  category.language.english === "sports" ? (
 								<DeportesInfo />
 							) : (
 								<FrutasInfo />

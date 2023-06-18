@@ -10,6 +10,7 @@ import ropaAnswers from "../constants/answers/ropa";
 import Colors from "../constants/colors";
 import ScreenResults from "../Screens/ResultsScreen";
 import styles from "../styles/liarOptions";
+import { Video } from "expo-av";
 
 const categoryMappings = {
 	animales: animalesAnswers,
@@ -54,12 +55,19 @@ const LiarOptions = (props) => {
 	const [screenResults, setScreenResults] = useState(false);
 	const [initialTime, setInitialTime] = useState("");
 	const [startTimer, setStartTimer] = useState(false);
+	const [resultImg, setResultImg] = useState("");
+	const [showVictory, setShowVictory] = useState(false);
 
 	const shuffleArray = (array) => {
-		for (let i = array.length - 1; i > 0; i--) {
+		let shuffledArray = [...array]; // Create a copy of the array
+		for (let i = shuffledArray.length - 1; i > 0; i--) {
 			const j = Math.floor(Math.random() * (i + 1));
-			[array[i], array[j]] = [array[j], array[i]];
+			[shuffledArray[i], shuffledArray[j]] = [
+				shuffledArray[j],
+				shuffledArray[i],
+			];
 		}
+		return shuffledArray; // Return the shuffled array
 	};
 
 	useEffect(() => {
@@ -86,8 +94,11 @@ const LiarOptions = (props) => {
 				const checkForDuplicates = possibleAnswers.filter(
 					(answer) => answer !== randomAnswers
 				);
-				setPossibleAnswers([...checkForDuplicates, randomAnswers]);
-				shuffleArray(possibleAnswers);
+				const shuffledAnswers = shuffleArray([
+					...checkForDuplicates,
+					randomAnswers,
+				]);
+				setPossibleAnswers(shuffledAnswers);
 			}
 		}
 	}, [possibleAnswers, initialTime, startTimer]);
@@ -102,9 +113,12 @@ const LiarOptions = (props) => {
 			chosenAnswer.english === gameContext.hiddenTrue ||
 			chosenAnswer.spanish === gameContext.hiddenTrue
 		) {
+			setShowVictory(true);
 			findLiar.score = findLiar.score + 50;
 			findLiar.totalScore = findLiar.totalScore + 50;
 		} else {
+			setResultImg(require("../assets/emoticonScared.png"));
+			setShowVictory(false);
 			findLiar.score = findLiar.score;
 			findLiar.totalScore = findLiar.totalScore;
 		}
@@ -184,15 +198,31 @@ const LiarOptions = (props) => {
 											? "And the secret\nwas..."
 											: "Y en realidad es..."}
 									</Text>
-									<Image
-										style={{
-											...styles.image,
-											width: 160,
-											height: 125,
-										}}
-										source={require("../assets/emoticonShh.png")}
-										resizeMode="cover"
-									/>
+
+									{!showVictory ? (
+										<Image
+											style={{
+												...styles.image,
+												width: 160,
+												height: 145,
+											}}
+											source={resultImg}
+											resizeMode="cover"
+										/>
+									) : (
+										<Video
+											style={{
+												zIndex: 1,
+												width: 360,
+												height: 145,
+											}}
+											shouldPlay
+											source={require("../assets/fireworks.mp4")}
+											isLooping
+											resizeMode="cover"
+											rate={1.0}
+										/>
+									)}
 									<Text
 										style={{
 											...styles.chosenAnswer,
