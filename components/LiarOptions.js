@@ -67,7 +67,7 @@ const LiarOptions = (props) => {
 				shuffledArray[i],
 			];
 		}
-		return shuffledArray; // Return the shuffled array
+		return shuffledArray; // Return the shuffled array...
 	};
 
 	useEffect(() => {
