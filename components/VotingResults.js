@@ -147,7 +147,7 @@ const VotingResults = (props) => {
 									<Text style={styles.title}>
 										{gameContext.language === "english"
 											? "The majority voted for"
-											: "La moyoría votó por"}
+											: "La mayoría votó por"}
 									</Text>
 									<Text style={styles.subtitle}>
 										{typeof props.mostVoted === "object"
